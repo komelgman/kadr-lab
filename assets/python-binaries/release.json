@@ -1,7 +1,7 @@
 {
   "order": 20,
   "title": "Python для Windows x64",
-  "summary": "CPython 3.14.11 с pip и venv для локальной установки.",
+  "summary": "Среда выполнения движка и лаборатории на базе CPython 3.14.11.",
   "tag": "python-v3.0.0",
   "files": [
     {

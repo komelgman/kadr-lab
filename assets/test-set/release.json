@@ -1,0 +1,18 @@
+{
+  "order": 50,
+  "title": "Диалоги и FLEURS",
+  "summary": "Две независимые проверки на четырёх языках.",
+  "tag": "test-sets-v1",
+  "files": [
+    {
+      "name": "kadr-dialogues-v1.zip",
+      "size": 79636895,
+      "sha256": "072aa5ee12ce12e1f4be535995edfe72d3057ec2ce127a0d0adb14e4672a5323"
+    },
+    {
+      "name": "kadr-fleurs-v1.zip",
+      "size": 17475360,
+      "sha256": "ccd50468f188130b8fa01cf714cf1342bacd552edc37e0a2f7ad41bae1570044"
+    }
+  ]
+}

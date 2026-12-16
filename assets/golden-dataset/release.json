@@ -1,0 +1,18 @@
+{
+  "order": 40,
+  "title": "Garden EN",
+  "summary": "Пять минут английской речи, 50 фраз и русский эталон.",
+  "tag": "garden-en-v1.0.0",
+  "files": [
+    {
+      "name": "kadr-golden-garden-en-1.0.0.zip",
+      "size": 25856662,
+      "sha256": "c5ceb7fcfbedb858194bd824465ffa93559fa8b8c75fce04af6054ca39d76011"
+    },
+    {
+      "name": "garden-en.mp4",
+      "size": 26009132,
+      "sha256": "b67b5b920ffe5a80b9c249647d89f54168655593c2e03bf3daed9249d695beac"
+    }
+  ]
+}

@@ -27,6 +27,15 @@ class Site(unittest.TestCase):
             self.assertIn("github.com/other/renamed/releases/download/v1/file.zip", page)
             self.assertNotIn("example/project", page)
             self.assertIn("example.html", (out / "index.html").read_text("utf8"))
+            description = folder / "release.json"
+            original = description.read_text()
+            description.write_text(original.replace("Example", "C:/local/file"))
+            with self.assertRaises(ValueError):
+                build(root, out)
+            description.write_text(original)
+            (folder / "README.md").write_text("# Test\n[missing](guide.md)")
+            with self.assertRaises(ValueError):
+                build(root, out)
             (folder / "README.md").write_text("# Test\n[bad](file:///C:/private)")
             with self.assertRaises(ValueError):
                 build(root, out)

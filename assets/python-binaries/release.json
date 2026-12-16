@@ -1,0 +1,13 @@
+{
+  "order": 20,
+  "title": "Python для Windows x64",
+  "summary": "CPython 3.14.11 с pip и venv для локальной установки.",
+  "tag": "python-v3.0.0",
+  "files": [
+    {
+      "name": "kadr-python-3.14.11-win-x64.zip",
+      "size": 42714536,
+      "sha256": "bd9904b2370fe19fad5314864d1318448698dfb56b0ffec91f1b8e4875f015a2"
+    }
+  ]
+}

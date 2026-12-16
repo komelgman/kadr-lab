@@ -1,0 +1,43 @@
+name: Python runtime
+on:
+  pull_request:
+    paths: ['assets/python-binaries/**', '.github/workflows/python-runtime.yml']
+  push:
+    branches: [main]
+    paths: ['assets/python-binaries/**', '.github/workflows/python-runtime.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Package CPython and check an isolated application environment
+        working-directory: assets/python-binaries
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $url = python -B -c "import pack; print(pack.URL)"
+          curl.exe --fail --location --proto '=https' --proto-redir '=https' --retry 3 $url -o python.nupkg
+          python -B pack.py python.nupkg dist
+          $asset = (Get-Content release.json -Raw | ConvertFrom-Json).files[0]
+          $zip = Join-Path dist $asset.name
+          if ((Get-FileHash $zip).Hash -ne $asset.sha256) { throw 'Archive hash mismatch' }
+          $root = Join-Path $env:RUNNER_TEMP 'Kadr Python'
+          Expand-Archive $zip -DestinationPath $root
+          $python = Join-Path $root 'python.exe'
+          $signature = Get-AuthenticodeSignature $python
+          if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Subject -notmatch 'Python Software Foundation') { throw 'Invalid interpreter signature' }
+          & $python -I -B -c "import sys,ssl,sqlite3,pip,struct; assert sys.version_info[:3]==(3,14,11) and struct.calcsize('P') == 8"
+          $venv = Join-Path $env:RUNNER_TEMP 'Kadr App'
+          & $python -I -B -m venv $venv
+          & "$venv/Scripts/python.exe" -I -B -c "import sys,ssl,sqlite3,pip; assert sys.prefix!=sys.base_prefix"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: python-win-x64
+          path: assets/python-binaries/dist/
+          retention-days: 7
+          if-no-files-found: error

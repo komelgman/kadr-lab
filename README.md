@@ -4,11 +4,11 @@
 
 **Windows x64 · версия 0.15 · ReAct V5**
 
-[Документация на сайте](https://komelgman.github.io/kadr-lab/) · [Сборка и установка](infra/setup/README.md#сборка) · [Справочник API](docs/api-reference/README.md) · [Результаты испытаний](docs/load-report.md)
+[**Скачать KadrSetup.exe**][setup] · [SHA-256][checksum] · [Документация][site] · [Установка](infra/setup/README.md) · [Справочник API](docs/api-reference/README.md) · [Результаты испытаний](docs/load-report.md)
 
 ## Как начать
 
-1. [Соберите `KadrSetup.exe`](infra/setup/README.md#сборка) из исходников. Для сборки нужны Python 3.11 или новее и Inno Setup 7.1.1.
+1. Скачайте установщик по ссылке выше и запустите его. Для установки нужен интернет.
 2. Для просмотра с переводом выберите **«Движок аудиоперевода» и «Лаборатория»** в одном мастере. Он автоматически загрузит выбранные компоненты. Для перевода нужны NVIDIA с поддержкой CUDA и BF16 и около 70 ГиБ свободного места с учётом кэша.
 3. Откройте **«Кадр Лаб»** из меню «Пуск», выберите локальное видео с речью и нажмите **«Смотреть с переводом»**. После просмотра откройте «Историю», чтобы разобрать отдельные реплики.
 
@@ -25,8 +25,12 @@
 | Качество и скорость | [Оценка перевода](docs/architecture.md#оценка-перевода-на-golden-dataset-v14) · [Паузы на 1×, 2× и 3×](docs/load-report.md#паузы-на-разных-скоростях) |
 | Код и диагностика | [Движок](src/engine/) · [Лаборатория](src/lab/) · [Тесты](src/README.md#тесты-приложения) · [Grafana](infra/observability/README.md) |
 
-[Все документы](docs/README.md) · [Проверка установки](infra/README.md#проверка-перевода)
+[Сборка установщика из исходников](infra/setup/README.md#сборка) · [Все документы](docs/README.md) · [Проверка установки](infra/README.md#проверка-перевода)
 
 ## Лицензии
 
 [MIT](LICENSE) распространяется на собственный код проекта. Условия использования данных, медиаматериалов и зависимостей приведены в [описаниях пакетов](assets/README.md).
+
+[site]: https://komelgman.github.io/kadr-lab/
+[setup]: https://github.com/komelgman/kadr-lab/releases/download/v0.15.0/KadrSetup.exe
+[checksum]: https://github.com/komelgman/kadr-lab/releases/download/v0.15.0/KadrSetup.exe.sha256

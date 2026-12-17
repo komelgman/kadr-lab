@@ -116,6 +116,36 @@ def verify_release(repo, meta):
             raise ValueError(f"Unverified public asset: {item['name']}")
 
 
+def windows_release(root, repo, verify=False):
+    manifest = root / "infra/setup/release.json"
+    if not manifest.is_file():
+        return None
+    meta = json.loads(manifest.read_text("utf8"))
+    tag = meta["tag"]
+    files = meta["files"]
+    if (not re.fullmatch(r"v\d+\.\d+\.\d+", tag) or
+            [f["name"] for f in files] != ["KadrSetup.exe", "KadrSetup.exe.sha256"] or
+            any(not re.fullmatch("[a-f0-9]{64}", f["sha256"]) or
+                type(f["size"]) is not int or f["size"] < 1 for f in files)):
+        raise ValueError("Invalid Windows release")
+    if verify:
+        verify_release(repo, meta)
+    base = f"https://github.com/{repo}/releases/download/{tag}/"
+    return tag, base + files[0]["name"], base + files[1]["name"]
+
+
+def update_readme(root, repo):
+    """Refresh GitHub Markdown references when the repository or release changes."""
+    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
+        raise ValueError("Invalid GitHub repository")
+    owner, project = repo.split("/")
+    _, setup, checksum = windows_release(root, repo)
+    path = root / "README.md"
+    source = re.sub(r"(?m)^\[(?:setup|checksum|site)\]: .*\n?", "", path.read_text("utf8"))
+    refs = f"[site]: https://{owner}.github.io/{project}/\n[setup]: {setup}\n[checksum]: {checksum}\n"
+    path.write_text(source.rstrip() + "\n\n" + refs, encoding="utf8", newline="\n")
+
+
 def artwork():
     bars = []
     for i in range(100):
@@ -131,6 +161,7 @@ def build(root, out, repo=None, verify=False):
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
         raise ValueError("Invalid GitHub repository")
     github = "https://github.com/" + repo
+    windows = windows_release(root, repo, verify)
     docs = root / "docs"
     routes = {}
     for pattern in ("*.md", "adr/*.md", "api-reference/*.md", "images/*.svg", "images/*.mmd"):
@@ -150,8 +181,9 @@ def build(root, out, repo=None, verify=False):
     records = [(json.loads(p.read_text("utf8")), p.parent) for p in (root/"assets").glob("*/release.json")]
     for _, folder in records:
         routes[folder/"README.md"] = folder.name + ".html"
-    pages = {"site.css", "packages.html", *routes.values()}
-    if len(pages) != len(routes) + 2:
+    static = ("site.css", "theme.js")
+    pages = {*static, "packages.html", *routes.values()}
+    if len(pages) != len(routes) + len(static) + 1:
         raise ValueError("Duplicate output name")
     if out.is_symlink():
         raise ValueError("Unexpected output link")
@@ -159,7 +191,8 @@ def build(root, out, repo=None, verify=False):
     for path in out.rglob("*"):
         if path.is_symlink() or (path.is_file() and path.relative_to(out).as_posix() not in pages):
             raise ValueError(f"Unexpected file in site output: {path}")
-    shutil.copyfile(Path(__file__).with_name("site.css"), out/"site.css")
+    for file in static:
+        shutil.copyfile(Path(__file__).with_name(file), out/file)
     anchors = {}
     navigation = [("install.html", "Установка"), ("architecture.html", "Архитектура"),
                   ("api-reference/index.html", "API"), ("load-report.html", "Испытания"),
@@ -170,6 +203,11 @@ def build(root, out, repo=None, verify=False):
             return relative(filename, dest)
         menu = "".join(f'<a href="{url(dest)}">{label}</a>' for dest, label in navigation if dest in pages)
         sidebar = ""
+        if windows and filename in {"index.html", "install.html", "setup.html"}:
+            version, setup, checksum = windows
+            download = (f'<div class="download"><a href="{setup}">↓ Скачать KadrSetup.exe</a>'
+                        f'<span>Windows x64 · {version}</span><a href="{checksum}">SHA-256</a></div>')
+            body = body.replace("</h1>", "</h1>" + download, 1)
         if filename == "index.html":
             title = "Аудиоперевод видео"
             intro, separator, rest = body.partition("<h2")
@@ -178,9 +216,13 @@ def build(root, out, repo=None, verify=False):
             sidebar = f'<aside><a href="{url("index.html")}">← Все документы</a>{toc}</aside>'
         html = f"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="{url('theme.js')}"></script>
 <title>{escape(title)} · Кадр</title><link rel="stylesheet" href="{url('site.css')}"></head>
 <body><header><nav><a class="logo" href="{url('index.html')}"><i>▶</i> Кадр</a>{menu}
-<a href="{github}">GitHub ↗</a></nav></header><main>{sidebar}<article>{body}</article></main>
+<a class="github" href="{github}">GitHub ↗</a>
+<select hidden id="theme" aria-label="Тема оформления">
+<option value="system">Как в системе</option><option value="light">Светлая</option><option value="dark">Тёмная</option>
+</select></nav></header><main>{sidebar}<article>{body}</article></main>
 <footer><span>Кадр · Windows x64</span><a href="{github}/releases">Все выпуски ↗</a></footer></body></html>"""
         dest = out / filename
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -243,4 +285,11 @@ def build(root, out, repo=None, verify=False):
 
 
 if __name__ == "__main__":
-    build(Path.cwd(), Path("_site"), os.getenv("GITHUB_REPOSITORY"), os.getenv("VERIFY_RELEASES") == "1")
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--update-readme", action="store_true")
+    args = parser.parse_args()
+    root = Path.cwd()
+    if args.update_readme:
+        update_readme(root, (root/"assets/repository.txt").read_text().strip())
+    build(root, root/"_site", os.getenv("GITHUB_REPOSITORY"), os.getenv("VERIFY_RELEASES") == "1")

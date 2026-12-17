@@ -1,0 +1,150 @@
+{
+  "files": [
+    {
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/config.json",
+      "sha256": "b0253ea6c0d3bea6b1e19e91a02acfd3b53f4467362efcb5a3e6b16c9b3a9b7e",
+      "path": "whisper-large-v3-turbo/config.json"
+    },
+    {
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/model.bin",
+      "sha256": "e76620f83d5f5b69efd3d87e3dc180c1bd21df9fbebacfd4335e5e1efcc018da",
+      "path": "whisper-large-v3-turbo/model.bin"
+    },
+    {
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/preprocessor_config.json",
+      "sha256": "7ccc62c6f2765af1f3b46c00c9b5894426835a05021c8b9c01eecb6dfb542711",
+      "path": "whisper-large-v3-turbo/preprocessor_config.json"
+    },
+    {
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/tokenizer.json",
+      "sha256": "297b13372ac43916285644fb9687add3cc62ee2a1adb60da3dc25cc94c1871fd",
+      "path": "whisper-large-v3-turbo/tokenizer.json"
+    },
+    {
+      "url": "https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo/resolve/0a363e9161cbc7ed1431c9597a8ceaf0c4f78fcf/vocabulary.json",
+      "sha256": "c69260f2ab26d659b7c398f9a2b2b48ed0df16c3b47d7326782fd9cba71690c1",
+      "path": "whisper-large-v3-turbo/vocabulary.json"
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-3-Diarization/resolve/52a432672732425e4c19765b9fec9b5810e6f4ba/config.json",
+      "sha256": "dd795ec07ffa09acf18d231aa3fa8642aa5c521760953754e02559a7413b6873",
+      "path": "nemotron/config.json"
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-3-Diarization/resolve/52a432672732425e4c19765b9fec9b5810e6f4ba/model.safetensors",
+      "sha256": "c074d86335b3b794f8fa5edc25594558f128bdb3914d27806a3a5a2e44963cb6",
+      "path": "nemotron/model.safetensors"
+    },
+    {
+      "url": "https://huggingface.co/nvidia/Nemotron-3-Diarization/resolve/52a432672732425e4c19765b9fec9b5810e6f4ba/processor_config.json",
+      "sha256": "91726746788a024a2f0f2f699a6c3667f0d74e6a0e9288fc44fe3018e23af68e",
+      "path": "nemotron/processor_config.json"
+    },
+    {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/d2d142a86b1e6aeb4252679673c86ecd86177bf8/autoencoder/generator.pt",
+      "sha256": "75a587a3eda9ca3d345f0c305756a7ff8619b01685c261b08ae243c69c2caf9a",
+      "path": "ZONOS3-Mini/autoencoder/generator.pt"
+    },
+    {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/d2d142a86b1e6aeb4252679673c86ecd86177bf8/autoencoder/heads/keep2_plain/config_full_unfreezeall_mr_drop30_4x10.json",
+      "sha256": "cb3c63873047d54e2630b215124c26763af9b1dbd022e07dbc4e5d1f56017541",
+      "path": "ZONOS3-Mini/autoencoder/heads/keep2_plain/config_full_unfreezeall_mr_drop30_4x10.json"
+    },
+    {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/d2d142a86b1e6aeb4252679673c86ecd86177bf8/autoencoder/heads/keep2_plain/step_0050000.pt",
+      "sha256": "7432e335e717417961267f2242547ce389a796cdc296a8b8d5289658e3c28936",
+      "path": "ZONOS3-Mini/autoencoder/heads/keep2_plain/step_0050000.pt"
+    },
+    {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/d2d142a86b1e6aeb4252679673c86ecd86177bf8/autoencoder/teacher/config.json",
+      "sha256": "d0af3f09a07e0456958b93e03f0ac91825fbe2f5ac0ca76e9ba18729027d4b21",
+      "path": "ZONOS3-Mini/autoencoder/teacher/config.json"
+    },
+    {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/d2d142a86b1e6aeb4252679673c86ecd86177bf8/autoencoder/teacher/model.safetensors",
+      "sha256": "a15182741d6ee3cd780b8b830f49fa6b7fcce383655d451970841b24114767a5",
+      "path": "ZONOS3-Mini/autoencoder/teacher/model.safetensors"
+    },
+    {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/d2d142a86b1e6aeb4252679673c86ecd86177bf8/lm/zonos3_mini/model.pth",
+      "sha256": "3b4ac0a6e3002bd575ad9a0761ae7524806a908f553042171dead8f3a2146caa",
+      "path": "ZONOS3-Mini/lm/zonos3_mini/model.pth"
+    },
+    {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/d2d142a86b1e6aeb4252679673c86ecd86177bf8/lm/zonos3_mini/params.json",
+      "sha256": "28dc488d7142831d739f427e048c699b7ed12852d88da0a9123a137f15aa5a5b",
+      "path": "ZONOS3-Mini/lm/zonos3_mini/params.json"
+    },
+    {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/d2d142a86b1e6aeb4252679673c86ecd86177bf8/lm/zonos3_mini/text_rows/pause_tokens_s5000.pt",
+      "sha256": "35868b0ff855081f3340a1c96644cfe9bf21b42935d9ed991ddd59ea0375e621",
+      "path": "ZONOS3-Mini/lm/zonos3_mini/text_rows/pause_tokens_s5000.pt"
+    },
+    {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/d2d142a86b1e6aeb4252679673c86ecd86177bf8/lm/zonos3_mini/tokenizer/superbpe8192.json",
+      "sha256": "90322f910600027dee7fe63d400d1d9dc1035c167d560aadf0871e3661d08bf3",
+      "path": "ZONOS3-Mini/lm/zonos3_mini/tokenizer/superbpe8192.json"
+    },
+    {
+      "url": "https://huggingface.co/Zyphra/ZONOS3-Mini/resolve/d2d142a86b1e6aeb4252679673c86ecd86177bf8/speaker_encoders/ownmect_s2/ckpt_0037.pth",
+      "sha256": "3cef65631f3161cbd8eacc6ea40e59a237c79656d85c7232dcbe0c8d07cae88f",
+      "path": "ZONOS3-Mini/speaker_encoders/ownmect_s2/ckpt_0037.pth"
+    },
+    {
+      "url": "https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender/resolve/bad2737f529168bc3d3fcd97edfaba9583c7d36d/config.json",
+      "sha256": "ba3723c2258e4d5531e0fb51956d7b64389cfebeadc311e96df10c312a1c08b2",
+      "path": "streaming/voice-grammar/config.json"
+    },
+    {
+      "url": "https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender/resolve/bad2737f529168bc3d3fcd97edfaba9583c7d36d/model.safetensors",
+      "sha256": "5868cc9548a1dba701654ae4e0599104ba734eb0b3f0a03384f9180d2dfb06a5",
+      "path": "streaming/voice-grammar/model.safetensors"
+    },
+    {
+      "url": "https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender/resolve/bad2737f529168bc3d3fcd97edfaba9583c7d36d/preprocessor_config.json",
+      "sha256": "60ca5a31e13f69ee2fbf147504c8676db5f6398fd7a6b12294341dff838edfcf",
+      "path": "streaming/voice-grammar/preprocessor_config.json"
+    },
+    {
+      "url": "https://huggingface.co/v2/Vikhrmodels/QVikhr-3-8B-Instruction-GGUF/blobs/sha256:1b9ef0e89092815a12d8629d76283b667c7400a46501ab7b2ecc518bf19baa9f",
+      "sha256": "1b9ef0e89092815a12d8629d76283b667c7400a46501ab7b2ecc518bf19baa9f",
+      "path": "ollama/blobs/sha256-1b9ef0e89092815a12d8629d76283b667c7400a46501ab7b2ecc518bf19baa9f"
+    },
+    {
+      "url": "https://huggingface.co/Vikhrmodels/QVikhr-3-8B-Instruction-GGUF/resolve/0014437899c19be34ec84d532912ea2dc5347489/QVikhr-3-8B-Instruction-Q8_0.gguf",
+      "sha256": "d8fcba702da618f70fadc85878d8d01dec0af542610c8154c9632662608542e4",
+      "path": "ollama/blobs/sha256-d8fcba702da618f70fadc85878d8d01dec0af542610c8154c9632662608542e4"
+    },
+    {
+      "url": "https://huggingface.co/v2/Vikhrmodels/QVikhr-3-8B-Instruction-GGUF/blobs/sha256:2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9",
+      "sha256": "2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9",
+      "path": "ollama/blobs/sha256-2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9"
+    },
+    {
+      "url": "https://huggingface.co/v2/Vikhrmodels/QVikhr-3-8B-Instruction-GGUF/blobs/sha256:4a6ce91d86a89da52cb2e933cd34c731b4106ba641fd123f44e7e18e199e5ab8",
+      "sha256": "4a6ce91d86a89da52cb2e933cd34c731b4106ba641fd123f44e7e18e199e5ab8",
+      "path": "ollama/blobs/sha256-4a6ce91d86a89da52cb2e933cd34c731b4106ba641fd123f44e7e18e199e5ab8"
+    },
+    {
+      "url": "https://huggingface.co/v2/Vikhrmodels/QVikhr-3-8B-Instruction-GGUF/manifests/Q8_0",
+      "sha256": "d6a1b3bff0b480ffed507563c573e2851861841e6b52aa84dd000f0a349cde51",
+      "path": "ollama/blobs/sha256-d6a1b3bff0b480ffed507563c573e2851861841e6b52aa84dd000f0a349cde51"
+    },
+    {
+      "url": "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th",
+      "sha256": "8726e21a993978c7ba086d3872e7608d7d5bfca646ca4aca459ffda844faa8b4",
+      "path": "demucs/955717e8-8726e21a.th"
+    }
+  ],
+  "vendor": {
+    "url": "https://codeload.github.com/diodiogod/TTS-Audio-Suite/zip/4ee8299aeb9fa76896fca8dc7e469e73e9097ca7",
+    "sha256": "f6cb23f39ac3fa9aaa6f1e9227f5e4305e2fa70e0c452e8fb6eea421c0cf56cf",
+    "prefix": "TTS-Audio-Suite-4ee8299aeb9fa76896fca8dc7e469e73e9097ca7/engines/zonos3_mini/",
+    "path": "zonos3_mini"
+  },
+  "ollama": {
+    "source": "ollama/blobs/sha256-d6a1b3bff0b480ffed507563c573e2851861841e6b52aa84dd000f0a349cde51",
+    "path": "ollama/manifests/hf.co/Vikhrmodels/QVikhr-3-8B-Instruction-GGUF/Q8_0",
+    "sha256": "3aa35749eeee2bc4757bd4bc213e0a5b124efac6af77f0e705d82d1db4113805"
+  }
+}

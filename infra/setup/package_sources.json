@@ -1,0 +1,34 @@
+{
+  "python": {
+    "external_size": 42509482
+  },
+  "vulkan": {
+    "url": "https://sdk.lunarg.com/sdk/download/1.4.363.0/windows/VulkanRT-X64-1.4.363.0-Components.zip",
+    "sha256": "a25a927aa8b9f0371048f1861cf88ac3b9bc9b1fb332c42d897c8ab32695769a",
+    "external_size": 18211191
+  },
+  "mpv": {
+    "url": "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261204/mpv-x86_64-20261204-git-97f1d50712.7z",
+    "sha256": "6c80424a11a5efd1f08b2a444af4111eec2d480ee5eef0992c2103d5058a9325",
+    "external_size": 175000000
+  },
+  "dialogues": {
+    "external_size": 79929639
+  },
+  "fleurs": {
+    "external_size": 17971257
+  },
+  "voices": {
+    "external_size": 1406264
+  },
+  "ollama": {
+    "url": "https://github.com/ollama/ollama/releases/download/v0.40.22/ollama-windows-amd64.zip",
+    "sha256": "8c07d3b7cdc20d8d5a5e129b44f2001e1bd55a06623c448ddcfa91673103f0a8",
+    "external_size": 4500000000
+  },
+  "torrserver": {
+    "url": "https://github.com/YouROK/TorrServer/releases/download/MatriX.152/TorrServer-windows-amd64.exe",
+    "sha256": "aaedd084184a25356f2c2b8aaaff411a3106f63919c8ff3203dd4b52a12b3d74",
+    "external_size": 64239616
+  }
+}

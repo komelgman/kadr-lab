@@ -1,0 +1,49 @@
+
+CREATE TABLE profile_snapshots(
+ id TEXT PRIMARY KEY, config_hash TEXT NOT NULL, engine_version TEXT NOT NULL, config_json TEXT NOT NULL);
+CREATE TABLE sessions(
+ id TEXT PRIMARY KEY, profile_id TEXT NOT NULL REFERENCES profile_snapshots(id),
+ instance_id TEXT NOT NULL, started_at TEXT NOT NULL, ended_at TEXT,
+ client TEXT NOT NULL, mode TEXT NOT NULL, source_name TEXT NOT NULL, state TEXT NOT NULL,
+ archive_status TEXT NOT NULL CHECK(archive_status IN ('active','closed','interrupted')),
+ close_reason TEXT, latest_generation INTEGER NOT NULL DEFAULT 0,
+ last_event_seq INTEGER NOT NULL DEFAULT 0, recording_json TEXT NOT NULL, partial INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE sources(
+ id TEXT PRIMARY KEY, session_id TEXT NOT NULL UNIQUE REFERENCES sessions(id),
+ kind TEXT NOT NULL, source_name TEXT NOT NULL, signature_json TEXT NOT NULL,
+ signature_kind TEXT NOT NULL, requested_track INTEGER);
+CREATE TABLE generations(
+ session_id TEXT NOT NULL REFERENCES sessions(id), generation INTEGER NOT NULL,
+ source_id TEXT NOT NULL REFERENCES sources(id), audio_stream_index INTEGER,
+ start_s REAL NOT NULL, parent_generation INTEGER, reason TEXT NOT NULL,
+ started_at TEXT NOT NULL, ended_at TEXT, archive_status TEXT NOT NULL,
+ snapshot_json TEXT NOT NULL,
+ PRIMARY KEY(session_id,generation),
+ FOREIGN KEY(session_id,parent_generation) REFERENCES generations(session_id,generation));
+CREATE TABLE utterances(
+ session_id TEXT NOT NULL, utterance_id TEXT NOT NULL, origin_generation INTEGER NOT NULL,
+ start_s REAL NOT NULL, end_s REAL NOT NULL, source_json TEXT NOT NULL,
+ PRIMARY KEY(session_id,utterance_id),
+ FOREIGN KEY(session_id,origin_generation) REFERENCES generations(session_id,generation));
+CREATE TABLE generation_utterances(
+ session_id TEXT NOT NULL, generation INTEGER NOT NULL, utterance_id TEXT NOT NULL,
+ current_revision_id TEXT,
+ PRIMARY KEY(session_id,generation,utterance_id),
+ FOREIGN KEY(session_id,generation) REFERENCES generations(session_id,generation),
+ FOREIGN KEY(session_id,utterance_id) REFERENCES utterances(session_id,utterance_id),
+ FOREIGN KEY(current_revision_id) REFERENCES replica_revisions(id));
+CREATE TABLE replica_revisions(
+ id TEXT PRIMARY KEY, session_id TEXT NOT NULL, generation INTEGER NOT NULL,
+ utterance_id TEXT NOT NULL, revision_no INTEGER NOT NULL, created_at TEXT NOT NULL,
+ content_hash TEXT NOT NULL, data_json TEXT NOT NULL,
+ UNIQUE(session_id,utterance_id,revision_no),
+ FOREIGN KEY(session_id,generation,utterance_id)
+ REFERENCES generation_utterances(session_id,generation,utterance_id));
+CREATE TABLE events(
+ session_id TEXT NOT NULL REFERENCES sessions(id), event_seq INTEGER NOT NULL,
+ generation INTEGER, recorded_at TEXT NOT NULL, stage TEXT, event_kind TEXT NOT NULL,
+ state TEXT, reason TEXT,
+ PRIMARY KEY(session_id,event_seq),
+ FOREIGN KEY(session_id,generation) REFERENCES generations(session_id,generation));
+CREATE INDEX session_order ON sessions(started_at DESC,id DESC);
+CREATE INDEX revision_lookup ON replica_revisions(session_id,utterance_id,revision_no DESC);

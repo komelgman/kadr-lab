@@ -51,6 +51,10 @@ jobs:
           }
 
       - name: Test engine, laboratory and evaluation tools
+        env:
+          # Keep temporary paths canonical on Windows, including paths resolved by the application.
+          TMP: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
         run: |
           $python = Join-Path $env:RUNNER_TEMP 'app-tests/Scripts/python.exe'
           & $python -B -X utf8 -m unittest discover -s tests -v

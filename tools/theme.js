@@ -1,27 +1,34 @@
 (() => {
   const key = "kadr.docs.theme";
   const root = document.documentElement;
-  const themes = ["light", "dark"];
-  try {
-    const saved = localStorage.getItem(key);
-    if (themes.includes(saved)) root.dataset.theme = saved;
-  } catch {
-    // The page also works with browser storage disabled.
+  const apply = (value) => {
+    if (value === "light" || value === "dark") root.dataset.theme = value;
+    else delete root.dataset.theme;
+  };
+  function restore() {
+    try {
+      apply(localStorage.getItem(key));
+    } catch {
+      // Keep the current selection if browser storage is disabled.
+    }
   }
 
+  restore();
   document.addEventListener("DOMContentLoaded", () => {
     const selector = document.getElementById("theme");
     selector.value = root.dataset.theme || "system";
     selector.hidden = false;
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) restore();
+      selector.value = root.dataset.theme || "system";
+    });
     selector.addEventListener("change", () => {
-      const value = selector.value;
-      if (themes.includes(value)) root.dataset.theme = value;
-      else delete root.dataset.theme;
+      apply(selector.value);
       try {
-        if (root.dataset.theme) localStorage.setItem(key, value);
+        if (root.dataset.theme) localStorage.setItem(key, selector.value);
         else localStorage.removeItem(key);
       } catch {
-        // Keep the current page's selection in memory.
+        // This page can still switch themes without storage.
       }
     });
   });

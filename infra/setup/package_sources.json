@@ -2,6 +2,11 @@
   "python": {
     "external_size": 42509482
   },
+  "vulkan": {
+    "url": "https://sdk.lunarg.com/sdk/download/1.4.363.0/windows/VulkanRT-X64-1.4.363.0-Components.zip",
+    "sha256": "a25a927aa8b9f0371048f1861cf88ac3b9bc9b1fb332c42d897c8ab32695769a",
+    "external_size": 18211191
+  },
   "mpv": {
     "url": "https://github.com/shinchiro/mpv-winbuild-cmake/releases/download/20261204/mpv-x86_64-20261204-git-97f1d50712.7z",
     "sha256": "6c80424a11a5efd1f08b2a444af4111eec2d480ee5eef0992c2103d5058a9325",

@@ -48,6 +48,9 @@ Source: "{#Stage}\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion; Com
 Source: "{#Stage}\infra\observability\*"; DestDir: "{app}\infra\observability"; Flags: recursesubdirs ignoreversion; Components: lab
 Source: "{#Stage}\launch.py"; DestDir: "{app}"; Flags: ignoreversion; Components: {#Apps}; AfterInstall: CheckRuntime
 
+; Only a successful runtime check supplies this mandatory file. Inno rolls back if it is missing.
+Source: "{app}\engine-runtime.pending"; DestDir: "{app}"; DestName: "engine-runtime.json"; ExternalSize: 1024; Flags: external ignoreversion; Components: {#Apps}; AfterInstall: ClearPending
+
 [Icons]
 Name: "{group}\Кадр Лаб"; Filename: "{app}\runtime\pythonw.exe"; Parameters: "-I -B ""{app}\launch.py"""; WorkingDir: "{app}"; IconFilename: "{app}\bin\mpv.exe"; Components: lab; Check: not Portable
 Name: "{group}\Движок аудиоперевода"; Filename: "{app}\runtime\python.exe"; Parameters: "-I -B ""{app}\launch.py"" --engine"; WorkingDir: "{app}"; Components: engine; Check: not Portable
@@ -56,7 +59,6 @@ Name: "{group}\Движок аудиоперевода"; Filename: "{app}\runtim
 Filename: "{app}\runtime\pythonw.exe"; Parameters: "-I -B ""{app}\launch.py"""; Description: "Открыть Кадр Лаб"; Flags: postinstall nowait skipifsilent unchecked; Components: lab
 
 [UninstallDelete]
-Type: files; Name: "{app}\engine-runtime.json"
 Type: files; Name: "{app}\setup-check.log"
 
 [Code]
@@ -387,8 +389,18 @@ begin
   if not Error and (S <> '') then WizardForm.StatusLabel.Caption := S;
 end;
 
+function NeedsVulkan: Boolean;
+begin
+  Result := not FileExists(ExpandConstant('{sys}\vulkan-1.dll'));
+end;
+
+procedure ClearPending;
+begin
+  DeleteFile(ExpandConstant('{app}\engine-runtime.pending'));
+end;
+
 procedure CheckRuntime;
-var Args: String; Status: Integer;
+var Args, Failure: String; Status: Integer;
 begin
   LastProgressError := '';
   Args := '-I -B -X utf8 ';
@@ -403,9 +415,12 @@ begin
   if WizardIsComponentSelected('lab') then Args := Args + ' --lab';
   if not ExecAndLogOutput(ExpandConstant('{app}\runtime\python.exe'),Args,ExpandConstant('{app}'),SW_HIDE,ewWaitUntilTerminated,Status,@ProgressLog) or (Status <> 0) then
   begin
+    ClearPending;
     if WizardIsComponentSelected('engine') then
-      RaiseException('Не удалось подготовить движок. ' + LastProgressError + #13#10 +
-        'Проверьте журнал установки и provision.log в каталоге загрузок с суффиксом .kadr-cache.')
-    else RaiseException('Не удалось проверить приложение. См. журнал установки и setup-check.log.');
+      Failure := 'Не удалось подготовить движок. ' + LastProgressError + #13#10 +
+        'Проверьте журнал установки и provision.log в каталоге загрузок с суффиксом .kadr-cache.'
+    else Failure := 'Не удалось проверить приложение. См. журнал установки и setup-check.log.';
+    Log('Kadr setup: runtime check failed. ' + Failure);
+    SuppressibleMsgBox(Failure, mbError, MB_OK, IDOK);
   end;
 end;

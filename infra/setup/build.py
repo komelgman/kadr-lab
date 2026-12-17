@@ -68,6 +68,9 @@ def packages(*, include_defines=False):
         # Only literal release URLs and filenames may enter the generated Inno script.
         match = re.fullmatch(r'https://github\.com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/releases/download/'
                              r'[A-Za-z0-9][A-Za-z0-9_.-]*/([A-Za-z0-9][A-Za-z0-9_.-]*)', url)
+        if key == 'vulkan':
+            match = re.fullmatch(r'https://sdk\.lunarg\.com/sdk/download/(?P<ver>\d+\.\d+\.\d+\.\d+)/windows/'
+                                 r'(?P<archive>VulkanRT-X64-(?P=ver)-Components\.zip)', url)
         if not match or not re.fullmatch('[a-f0-9]{64}', digest) or type(size) is not int or size <= 0:
             raise ValueError(f'Invalid package source for {key}')
         # The lab launches this exact executable from its bin directory.
@@ -75,7 +78,7 @@ def packages(*, include_defines=False):
             raise ValueError('Unexpected TorrServer executable name')
         if include_defines and key in ('dialogues', 'fleurs', 'torrserver'):
             defines.append(f'#define {key.capitalize()}File "{match[1]}"')
-        return match[1], url, digest, size
+        return match['archive'] if key == 'vulkan' else match[1], url, digest, size
 
     def archive(key, dest, component, condition=''):
         name, url, digest, size = package(key)
@@ -90,6 +93,11 @@ def packages(*, include_defines=False):
 
     archive('python', r'{app}\runtime', 'lab or engine')
     archive('mpv', r'{app}\bin', 'lab')
+    archive('vulkan', r'{tmp}\vulkan', 'lab', 'NeedsVulkan and ')
+    folder = Path(package('vulkan')[0]).stem
+    for member, size in [(r'x64\vulkan-1.dll', 1729464), ('VulkanRT-License.txt', 4008)]:
+        lines.append(rf'Source: "{{tmp}}\vulkan\{folder}\{member}"; DestDir: "{{app}}\bin"; '
+                     f'ExternalSize: {size}; Flags: external ignoreversion; Components: lab; Check: NeedsVulkan')
     for key in ('dialogues', 'fleurs'):
         archive(key, rf'{{app}}\datasets\{key}-v1', key)
     archive('voices', r'{app}\voices', 'engine')

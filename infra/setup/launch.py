@@ -130,6 +130,7 @@ def main():
 
 if __name__=='__main__':
     if '--check' in sys.argv:
+        CONFIG = ROOT / 'engine-runtime.pending'
         import contextlib
         import traceback
         with (ROOT/'setup-check.log').open('w',encoding='utf-8') as log:

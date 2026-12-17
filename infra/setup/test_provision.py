@@ -57,7 +57,9 @@ class SetupSources(unittest.TestCase):
                 for line in entries.splitlines():
                     if "download" in line:
                         self.assertRegex(line, 'Hash: "[0-9a-f]{64}"')
-                self.assertEqual(len(entries.splitlines()), 14)
+                self.assertIn("https://sdk.lunarg.com/sdk/download/", entries)
+                self.assertIn("Check: NeedsVulkan and not ", entries)
+                self.assertEqual(len(entries.splitlines()), 18)
                 (assets / "repository.txt").write_text("bad/repo?url=evil", encoding="ascii")
                 with self.assertRaises(ValueError):
                     build.packages()
@@ -80,7 +82,7 @@ class SetupSources(unittest.TestCase):
     def test_package_hashes_cover_both_local_and_remote_sources(self):
         entries = build.packages()
         manifest = json.loads((build.HERE / "package_sources.json").read_bytes())
-        for name in ("mpv", "torrserver", "ollama"):
+        for name in ("mpv", "vulkan", "torrserver", "ollama"):
             package = manifest[name]
             self.assertIn(package["url"], entries)
             self.assertEqual(entries.count(package["sha256"]), 2)

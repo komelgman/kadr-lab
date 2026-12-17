@@ -32,6 +32,7 @@ class Setup(unittest.TestCase):
                         'import sys, importlib.util; assert sys.version_info[:3] == (3,14,11); '
                         'assert importlib.util.find_spec("conda") is None'], check=True)
         self.assertNotIn('Kadr VC++', self.log.read_text('utf-8-sig', errors='replace'))
+        self.assertTrue((self.target / 'engine-runtime.json').is_file())
         self.assertFalse((self.target / 'datasets').exists())
         self.assertFalse((self.target / 'ai').exists())
         self.assertTrue((self.target / 'bin/mpv.exe').is_file())
@@ -45,6 +46,33 @@ class Setup(unittest.TestCase):
             cwd=self.root, env=dict(os.environ,PYTHONPATH=str(self.root),PYTHONHOME=str(self.root)))
         for path in json.loads(output):
             self.assertTrue(Path(path).resolve().is_relative_to(self.target.resolve()), path)
+
+    @unittest.skipUnless(os.getenv('KADR_ISCC'), 'Requires the Inno Setup compiler')
+    def test_failed_runtime_check_rolls_back(self):
+        import shutil
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import build
+
+        def broken_stage(folder):
+            stage(folder)
+            (folder / 'launch.py').write_text('raise SystemExit(1)', encoding='ascii')
+
+        stage = build.stage
+        args = SimpleNamespace(compiler=os.environ['KADR_ISCC'], out=self.root)
+        with patch.object(build, 'stage', broken_stage):
+            build.build(args, self.root / 'payload')
+        packages = json.loads((build.HERE / 'package_sources.json').read_bytes())
+        python = json.loads((build.HERE / 'runtime_sources.json').read_bytes())['python']['file']
+        for name in [python, *(packages[k]['url'].split('/')[-1] for k in ('mpv', 'vulkan'))]:
+            self.assertEqual(Path(name).name, name)
+            if (self.exe.parent / name).is_file():
+                shutil.copyfile(self.exe.parent / name, self.root / name)
+        self.exe = self.root / 'KadrSetup.exe'
+        self.install('lab', False)
+        self.assertIn('Kadr setup: runtime check failed', self.log.read_text('utf-8-sig', errors='replace'))
+        self.assertFalse((self.target / 'launch.py').exists())
+        self.assertFalse((self.target / 'runtime/python.exe').exists())
 
     def test_datasets(self):
         self.install('dialogues,fleurs')

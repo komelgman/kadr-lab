@@ -49,7 +49,7 @@ jobs:
           python -B -m unittest discover -s infra/setup -v
           $env:KADR_SETUP = "$env:RUNNER_TEMP\release\KadrSetup.exe"
           Set-Location infra/setup
-          python -B -m unittest -v test_setup.Setup.test_invalid test_setup.Setup.test_reject_partial_choice test_setup.Setup.test_protect_existing test_setup.Setup.test_corrupt_archive test_setup.Setup.test_no_network_consent
+          python -B -m unittest -v test_setup.Setup.test_invalid test_setup.Setup.test_reject_partial_choice test_setup.Setup.test_protect_existing test_setup.Setup.test_corrupt_archive test_setup.Setup.test_no_network_consent test_setup.Setup.test_failed_runtime_check_rolls_back
 
       - name: Install from the network, launch the lab and uninstall
         run: |
@@ -69,9 +69,10 @@ jobs:
             Get-Content -LiteralPath "$env:RUNNER_TEMP\setup.log" -Tail 40
             throw "Setup failed ($($install.ExitCode))"
           }
-          if (!$systemLoader -and !(Test-Path -LiteralPath "$target\bin\vulkan-1.dll")) {
-            throw 'MPV requires a Vulkan loader on a stock Windows runner'
+          if ((Test-Path -LiteralPath "$target\bin\vulkan-1.dll") -eq $systemLoader) {
+            throw 'Expected an app-local Vulkan loader only on Windows without a system loader'
           }
+          if (Test-Path -LiteralPath "$target\engine-runtime.pending") { throw 'Unfinished runtime configuration' }
           $registration = Get-ItemProperty -LiteralPath $key
           if ($registration.InstallLocation.TrimEnd('\') -ne $target) { throw 'Unexpected app registration' }
           $dataset = Join-Path $target 'datasets\fleurs-v1\manifest.json'
@@ -80,7 +81,7 @@ jobs:
           python -I -B -X utf8 infra/setup/verify.py $target
           $uninstall = Start-Process -FilePath "$target\unins000.exe" -Wait -PassThru -WindowStyle Hidden -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
           if ($uninstall.ExitCode) { throw "Uninstall failed ($($uninstall.ExitCode))" }
-          foreach ($path in @($key, "$target\launch.py", "$target\runtime\python.exe", "$target\bin\mpv.exe")) {
+          foreach ($path in @($key, "$target\launch.py", "$target\runtime\python.exe", "$target\bin\mpv.exe", "$target\bin\vulkan-1.dll", "$target\engine-runtime.json")) {
             if (Test-Path -LiteralPath $path) { throw "Not removed: $path" }
           }
           if ((Get-FileHash -LiteralPath $dataset).Hash -ne $hash) { throw 'Dataset changed on uninstall' }

@@ -3,10 +3,27 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from build_docs import build
+from build_docs import build, update_readme
 
 
 class Site(unittest.TestCase):
+    def test_theme_on_every_page(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "docs/adr").mkdir(parents=True)
+            (root / "docs/README.md").write_text("# Guide\n[Note](adr/note.md)")
+            (root / "docs/adr/note.md").write_text("# Note")
+            out = root / "_site"
+            build(root, out, "example/project")
+            self.assertTrue((out / "theme.js").is_file())
+            for file in out.rglob("*.html"):
+                page = file.read_text("utf8")
+                script = "../theme.js" if file.parent != out else "theme.js"
+                self.assertIn(f'<script src="{script}"></script>', page.partition("</head>")[0])
+                self.assertEqual(page.count('id="theme"'), 1)
+                for option in ("system", "light", "dark"):
+                    self.assertIn(f'<option value="{option}">', page)
+
     def test_site(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -60,6 +77,36 @@ class Site(unittest.TestCase):
             (out / "old.zip").touch()
             with self.assertRaisesRegex(ValueError, "Unexpected.*old[.]zip"):
                 build(root, out, "example/project")
+
+    def test_windows_downloads(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "docs").mkdir()
+            (root / "docs/README.md").write_text("# Guide\n[Setup](../infra/setup/README.md)", "utf8")
+            folder = root / "infra/setup"
+            folder.mkdir(parents=True)
+            (folder / "README.md").write_text("# Install", "utf8")
+            (root / "README.md").write_text("# Project\n\n[Download][setup]\n", "utf8")
+            release = folder / "release.json"
+            record = dict(tag="v1.2.3", files=[
+                dict(name="KadrSetup.exe", size=100, sha256="a"*64),
+                dict(name="KadrSetup.exe.sha256", size=80, sha256="b"*64)])
+            release.write_text(json.dumps(record))
+            out = root / "_site"
+            for repo in ("example/project", "other/renamed"):
+                update_readme(root, repo)
+                build(root, out, repo)
+                for path in [root/"README.md", out/"index.html", out/"setup.html"]:
+                    text = path.read_text("utf8")
+                    for item in record["files"]:
+                        url = f"https://github.com/{repo}/releases/download/v1.2.3/{item['name']}"
+                        self.assertEqual(text.count(url + ("\"" if path.suffix == ".html" else "\n")), 1)
+                    if repo.startswith("other"):
+                        self.assertNotIn("example/project", text)
+            for key, value in (("tag", "../v1"), ("files", record["files"][:1])):
+                release.write_text(json.dumps({**record, key: value}))
+                with self.assertRaises(ValueError):
+                    build(root, out, repo)
 
     def test_nested_docs(self):
         with tempfile.TemporaryDirectory() as temp:

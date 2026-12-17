@@ -1,0 +1,15 @@
+{
+  "tag": "v0.15.0",
+  "files": [
+    {
+      "name": "KadrSetup.exe",
+      "size": 4099588,
+      "sha256": "4a6dcc2d5570aa5303d65b392508ea5820402f5ea49de363251cce4206f84814"
+    },
+    {
+      "name": "KadrSetup.exe.sha256",
+      "size": 80,
+      "sha256": "1176e91e6caa815a22ff1f078fcd0587794f4a74f2433f3d714c824a002d6822"
+    }
+  ]
+}

@@ -49,7 +49,7 @@ Source: "{#Stage}\infra\observability\*"; DestDir: "{app}\infra\observability"; 
 Source: "{#Stage}\launch.py"; DestDir: "{app}"; Flags: ignoreversion; Components: {#Apps}; AfterInstall: CheckRuntime
 
 ; Only a successful runtime check supplies this mandatory file. Inno rolls back if it is missing.
-Source: "{app}\engine-runtime.pending"; DestDir: "{app}"; DestName: "engine-runtime.json"; ExternalSize: 1024; Flags: external ignoreversion; Components: {#Apps}; AfterInstall: ClearPending
+Source: "{code:RuntimeConfig}"; DestDir: "{app}"; DestName: "engine-runtime.json"; ExternalSize: 1024; Flags: external ignoreversion; Components: {#Apps}; AfterInstall: ClearPending
 
 [Icons]
 Name: "{group}\Кадр Лаб"; Filename: "{app}\runtime\pythonw.exe"; Parameters: "-I -B ""{app}\launch.py"""; WorkingDir: "{app}"; IconFilename: "{app}\bin\mpv.exe"; Components: lab; Check: not Portable
@@ -73,7 +73,7 @@ function GlobalMemoryStatusEx(var Status: TMemory): Boolean;
 
 var
   Choice, Verify: TWizardPage;
-  LastProgressError: String;
+  LastProgressError, RuntimeFailure: String;
   Engine, Lab, Annotator, Dialogues, Fleurs, Server, Split, Consent: TNewCheckBox;
   Own, Existing: TNewRadioButton;
   AppDir, Storage: TNewEdit;
@@ -399,10 +399,22 @@ begin
   DeleteFile(ExpandConstant('{app}\engine-runtime.pending'));
 end;
 
+function RuntimeConfig(Param: String): String;
+begin
+  { Inno expands the source during planning and again when it copies the file.
+    Fail at the second expansion, before a missing-file dialog can offer Skip. }
+  Result := ExpandConstant('{app}\engine-runtime.pending');
+  if RuntimeFailure <> '' then begin
+    Log('Kadr setup: abort before copying configuration');
+    RaiseException(RuntimeFailure);
+  end;
+end;
+
 procedure CheckRuntime;
-var Args, Failure: String; Status: Integer;
+var Args: String; Status: Integer;
 begin
   LastProgressError := '';
+  RuntimeFailure := 'Не удалось проверить приложение. См. журнал установки и setup-check.log.';
   Args := '-I -B -X utf8 ';
   if WizardIsComponentSelected('engine') then begin
     WizardForm.StatusLabel.Caption := 'Загрузка среды и моделей…';
@@ -413,14 +425,13 @@ begin
     Args := Args + '"' + ExpandConstant('{app}\launch.py') + '" --check';
   end;
   if WizardIsComponentSelected('lab') then Args := Args + ' --lab';
-  if not ExecAndLogOutput(ExpandConstant('{app}\runtime\python.exe'),Args,ExpandConstant('{app}'),SW_HIDE,ewWaitUntilTerminated,Status,@ProgressLog) or (Status <> 0) then
+  if not ExecAndLogOutput(ExpandConstant('{app}\runtime\python.exe'),Args,ExpandConstant('{app}'),SW_HIDE,ewWaitUntilTerminated,Status,@ProgressLog) or
+     (Status <> 0) or not FileExists(ExpandConstant('{app}\engine-runtime.pending')) then
   begin
     ClearPending;
     if WizardIsComponentSelected('engine') then
-      Failure := 'Не удалось подготовить движок. ' + LastProgressError + #13#10 +
-        'Проверьте журнал установки и provision.log в каталоге загрузок с суффиксом .kadr-cache.'
-    else Failure := 'Не удалось проверить приложение. См. журнал установки и setup-check.log.';
-    Log('Kadr setup: runtime check failed. ' + Failure);
-    SuppressibleMsgBox(Failure, mbError, MB_OK, IDOK);
-  end;
+      RuntimeFailure := 'Не удалось подготовить движок. ' + LastProgressError + #13#10 +
+        'Проверьте журнал установки и provision.log в каталоге загрузок с суффиксом .kadr-cache.';
+    Log('Kadr setup: runtime check failed. ' + RuntimeFailure);
+  end else RuntimeFailure := '';
 end;

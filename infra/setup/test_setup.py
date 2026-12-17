@@ -70,7 +70,10 @@ class Setup(unittest.TestCase):
                 shutil.copyfile(self.exe.parent / name, self.root / name)
         self.exe = self.root / 'KadrSetup.exe'
         self.install('lab', False)
-        self.assertIn('Kadr setup: runtime check failed', self.log.read_text('utf-8-sig', errors='replace'))
+        log = self.log.read_text('utf-8-sig', errors='replace')
+        log = '\n'.join(line for line in log.splitlines() if 'Kadr setup:' in line)
+        self.assertIn('Kadr setup: runtime check failed', log)
+        self.assertIn('Kadr setup: abort before copying configuration', log)
         self.assertFalse((self.target / 'launch.py').exists())
         self.assertFalse((self.target / 'runtime/python.exe').exists())
 

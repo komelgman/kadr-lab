@@ -4,7 +4,7 @@
 
 **Windows x64 · версия 0.15 · ReAct V5**
 
-[**Скачать KadrSetup.exe**][setup] · [SHA-256][checksum] · [Документация][site] · [Установка](infra/setup/README.md) · [Справочник API](docs/api-reference/README.md) · [Результаты испытаний](docs/load-report.md)
+[**Скачать KadrSetup.exe**][setup] · [SHA-256][checksum] · [Документация][site] · [Презентации](docs/presentations/README.md) · [Установка](infra/setup/README.md) · [Справочник API](docs/api-reference/README.md) · [Результаты испытаний](docs/load-report.md)
 
 ## Как начать
 

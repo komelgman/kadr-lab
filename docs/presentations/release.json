@@ -1,0 +1,50 @@
+{
+  "tag": "presentations-v1.0.0",
+  "files": [
+    {
+      "name": "Kadr-330-Kadr.mp4",
+      "size": 37212604,
+      "sha256": "c778829c89593890a30d2c4d6aed7f22bca026a1e268490ac5e9aa11283ffb10"
+    },
+    {
+      "name": "Kadr-330-Kadr.pptx",
+      "size": 34835122,
+      "sha256": "247b6589c9933019728ac8f1c608de802814b0f563bf1c13af528936254fa501"
+    },
+    {
+      "name": "Kadr-330-OTUS.mp4",
+      "size": 36377098,
+      "sha256": "883eeea4375e3da374babd487a868bad9cd4b1ee62ac4d079a63536ed7c200e5"
+    },
+    {
+      "name": "Kadr-330-OTUS.pptx",
+      "size": 36620084,
+      "sha256": "ef8c49d181b69825f1ea4a36619dc60f0adb458ff9cb93b14b0d977199c016da"
+    },
+    {
+      "name": "Kadr-630-Kadr.mp4",
+      "size": 66257424,
+      "sha256": "3439b6a1fa309b778b0cf91805cb008a94bd44692aeac933064846b261126b60"
+    },
+    {
+      "name": "Kadr-630-Kadr.pptx",
+      "size": 65648218,
+      "sha256": "a82bd4b0f914f193b9f219695ac6593e199f94883c9ce2722caffbc0ee439ac1"
+    },
+    {
+      "name": "Kadr-630-OTUS.mp4",
+      "size": 68594432,
+      "sha256": "31763bdf91938fc336340f7a91b38bc64ee23997f45a7ef9147a041cad8528bd"
+    },
+    {
+      "name": "Kadr-630-OTUS.pptx",
+      "size": 69658336,
+      "sha256": "43c48535d2759324e41abe68f591c680a8a922b7c7d259ae1fe259ab22a85a9b"
+    },
+    {
+      "name": "Kadr-TV.mp4",
+      "size": 10857706,
+      "sha256": "9d6118066ee748becfb4070dfae6533a5afe788c7acecb0c1c627e94405b5f32"
+    }
+  ]
+}

@@ -1,10 +1,12 @@
 """Build the public documentation with relative links for GitHub Pages."""
+import hashlib
 import json
 import math
 import os
 import posixpath
 import re
 import shutil
+import tempfile
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -36,7 +38,7 @@ class Links(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         for key, url in attrs:
-            if key not in ("href", "src") or external(url):
+            if key not in ("href", "src", "poster") or external(url):
                 continue
             parts = urlsplit(url)
             dest = posixpath.normpath(posixpath.join(posixpath.dirname(self.path), unquote(parts.path))) if parts.path else self.path
@@ -139,11 +141,152 @@ def update_readme(root, repo):
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
         raise ValueError("Invalid GitHub repository")
     owner, project = repo.split("/")
+    meta = presentation_files(root)
+    if meta:
+        (root / "docs/presentations/README.md").write_text(
+            presentation_index(repo, meta), encoding="utf8", newline="\n")
     _, setup, checksum = windows_release(root, repo)
     path = root / "README.md"
     source = re.sub(r"(?m)^\[(?:setup|checksum|site)\]: .*\n?", "", path.read_text("utf8"))
     refs = f"[site]: https://{owner}.github.io/{project}/\n[setup]: {setup}\n[checksum]: {checksum}\n"
     path.write_text(source.rstrip() + "\n\n" + refs, encoding="utf8", newline="\n")
+
+
+SHOWCASE = "presentations/index.html"
+EDITIONS = (("OTUS", "OTUS"), ("Kadr", "Кадр"))
+CUTS = (("330", "Защита проекта", "3:30", "24 слайда"), ("630", "Подробная демонстрация", "6:30", "38 слайдов"))
+
+
+def presentation_files(root):
+    source = root / "docs/presentations/release.json"
+    if not source.is_file():
+        return None
+    meta = json.loads(source.read_text("utf8"))
+    expected = {f"Kadr-{duration}-{style}.{ext}" for style, _ in EDITIONS
+                for duration, *_ in CUTS for ext in ("mp4", "pptx")}
+    expected.add("Kadr-TV.mp4")
+    files = meta["files"]
+    if (not re.fullmatch(r"presentations-v\d+\.\d+\.\d+", meta["tag"]) or
+            len(files) != len(expected) or {f["name"] for f in files} != expected or
+            any(type(f["size"]) is not int or f["size"] <= 0 or
+                not re.fullmatch(r"[0-9a-f]{64}", f["sha256"]) for f in files)):
+        raise ValueError("Invalid presentation manifest")
+    return meta
+
+
+def presentation_index(repo, meta):
+    lines = ["# Презентации проекта", "", "[Смотреть на сайте](https://" +
+             repo.replace("/", ".github.io/") + "/presentations/) · [Документация](../README.md)", "",
+             "| Оформление | Версия | Видео | Слайды с заметками |", "|---|---|---|---|"]
+    base = f'https://github.com/{repo}/releases/download/{meta["tag"]}/'
+    lines[2] += f" · [Тизер «Семь каналов» · 0:08]({base}Kadr-TV.mp4)"
+    for style, label in EDITIONS:
+        for duration, title, stamp, count in CUTS:
+            stem = f"{base}Kadr-{duration}-{style}"
+            lines.append(f"| {label} | {title} · {stamp} | [MP4]({stem}.mp4) | "
+                         f"[PowerPoint · {count}]({stem}.pptx) |")
+    return "\n".join(lines) + "\n"
+
+
+def copy_media(source, dest, item):
+    digest = hashlib.sha256()
+    size = 0
+    with tempfile.TemporaryDirectory(dir=dest.parent) as staging:
+        candidate = Path(staging) / dest.name
+        with source, candidate.open("wb") as stream:
+            while chunk := source.read(1024 * 1024):
+                size += len(chunk)
+                if size > item["size"]:
+                    raise ValueError(f"Unexpected size: {dest.name}")
+                digest.update(chunk)
+                stream.write(chunk)
+        if size != item["size"] or digest.hexdigest() != item["sha256"]:
+            raise ValueError(f"Invalid size or checksum: {dest.name}")
+        if dest.is_file() and dest.stat().st_size == size:
+            with dest.open("rb") as current:
+                if hashlib.file_digest(current, "sha256").digest() == digest.digest():
+                    return
+        candidate.replace(dest)
+
+
+def teaser_art():
+    """Two ribbons of sound flanking the title of the film."""
+    strands = []
+    for i in range(41):
+        t = i / 40
+        strands.append(
+            f'<path d="M-12 {175-103*t:.1f} C70 {181-340*t:.1f} 93 {9+301*t:.1f} 170 {144+73*t:.1f} '
+            f'S244 {247-173*t:.1f} 298 {176-43*t:.1f} S346 160 414 160"/>')
+    return (
+        '<svg class="teaser-art" aria-hidden="true" viewBox="0 0 1200 320" preserveAspectRatio="none">'
+        '<defs><linearGradient id="strand"><stop stop-color="#42c6e2" stop-opacity=".45"/>'
+        '<stop offset=".38" stop-color="#71ffdc" stop-opacity=".9"/>'
+        '<stop offset=".75" stop-color="#44dcca" stop-opacity=".42"/>'
+        '<stop offset="1" stop-color="#52ccae" stop-opacity="0"/></linearGradient>'
+        '<g id="wave" stroke="url(#strand)" stroke-width="1" fill="none">' +
+        "".join(strands) + '</g></defs><use href="#wave" transform="scale(.85 1)"/>'
+        '<use href="#wave" transform="translate(1200 320) scale(-.85 -1)"/></svg>')
+
+
+def presentation_page(root, out, repo, meta, local):
+    dest = out / "presentations"
+    (dest / "previews").mkdir(parents=True, exist_ok=True)
+    base = f'https://github.com/{repo}/releases/download/{meta["tag"]}/'
+    files = {item["name"]: item for item in meta["files"]}
+    for name, item in files.items():
+        if local:
+            copy_media((local / name).open("rb"), dest / name, item)
+        elif name.endswith(".mp4"):
+            copy_media(urlopen(base + name, timeout=90), dest / name, item)
+
+    def copy_poster(name):
+        source = root / "docs/presentations" / name
+        if source.is_symlink() or not source.resolve().is_relative_to(root):
+            raise ValueError(source)
+        shutil.copyfile(source, dest / name)
+
+    copy_poster("previews/teaser.webp")
+    body = ['<div class="showcase"><div class="screen teaser">'
+            '<video controls playsinline preload="none" poster="previews/teaser.webp" '
+            'aria-label="Тизер «Семь каналов»" src="Kadr-TV.mp4"></video>'
+            '<button hidden aria-label="Смотреть тизер «Семь каналов», 8 секунд">',
+            teaser_art(),
+            '<span class="teaser-logo">Кадр</span><strong>Семь каналов</strong>'
+            '<span class="watch">Смотреть тизер <time datetime="PT8S">0:08</time></span></button></div>',
+            '<div class="design-bar"><div><h1>Презентации проекта</h1>'
+            '<p>Выберите оформление. Содержание и озвучка совпадают.</p></div>'
+            '<div class="design-picker" role="group" aria-label="Оформление презентаций">']
+    for style, label in EDITIONS:
+        checked = " checked" if style == "OTUS" else ""
+        body.append(f'<label><input type="radio" name="design" value="{style.lower()}"{checked} '
+                    f'autocomplete="off"><span>{label}</span></label>')
+    body.append('</div></div>')
+    for style, label in EDITIONS:
+        body.append(f'<section class="films" data-design="{style.lower()}" aria-label="{label}">')
+        for duration, title, stamp, count in CUTS:
+            stem = f"Kadr-{duration}-{style}"
+            alt = f"{title} · {label} · {stamp}"
+            poster = f"previews/{style.lower()}-{duration}.webp"
+            copy_poster(poster)
+            links = []
+            for ext, caption in (("mp4", "MP4"), ("pptx", "PowerPoint")):
+                name = f"{stem}.{ext}"
+                href = name if local else base + name
+                size = f'{files[name]["size"]/1e6:.1f}'.replace(".", ",")
+                links.append(f'<a download href="{href}" aria-label="Скачать {caption} · {alt}">'
+                             f'<span aria-hidden="true">↓</span> {caption} <small>{size} МБ</small></a>')
+            description = ("Архитектура движка, пример дубляжа и результаты испытаний." if duration == "330"
+                           else "Установка, работа в лаборатории и разбор перевода по репликам.")
+            body.append(f'<div class="film"><div class="screen">'
+                        f'<video controls playsinline preload="none" poster="{poster}" '
+                        f'aria-label="{alt}" src="{stem}.mp4"></video>'
+                        f'<button hidden aria-label="Смотреть · {alt}"><span></span></button>'
+                        f'<time datetime="PT{stamp[0]}M30S">{stamp}</time></div><h2>{title}<small>{count}</small></h2>'
+                        f'<p>{description}</p><div class="downloads">{"".join(links)}</div></div>')
+        body.append('</section>')
+    body.append('<p class="credits">В PowerPoint есть заметки докладчика и встроенные видеосюжеты.</p>'
+                '</div><script src="../films.js"></script>')
+    return "".join(body)
 
 
 def artwork():
@@ -155,7 +298,7 @@ def artwork():
     return '<svg aria-hidden="true" viewBox="0 0 500 100">' + "".join(bars) + '</svg>'
 
 
-def build(root, out, repo=None, verify=False):
+def build(root, out, repo=None, verify=False, presentation_dir=None):
     root = root.resolve()
     repo = repo or (root/"assets/repository.txt").read_text().strip()
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
@@ -185,6 +328,19 @@ def build(root, out, repo=None, verify=False):
     pages = {*static, "packages.html", *routes.values()}
     if len(pages) != len(routes) + len(static) + 1:
         raise ValueError("Duplicate output name")
+    presentations = presentation_files(root)
+    if presentations:
+        if verify:
+            if presentation_dir:
+                raise ValueError("Local presentation files are for preview only")
+            verify_release(repo, presentations)
+        routes[docs / "presentations/README.md"] = SHOWCASE
+        pages.update((SHOWCASE, "films.js", "presentations/previews/teaser.webp"))
+        static += ("films.js",)
+        pages.update("presentations/" + f["name"] for f in presentations["files"]
+                     if presentation_dir or f["name"].endswith(".mp4"))
+        pages.update(f"presentations/previews/{style.lower()}-{cut}.webp"
+                     for style, _ in EDITIONS for cut, *_ in CUTS)
     if out.is_symlink():
         raise ValueError("Unexpected output link")
     out.mkdir(exist_ok=True)
@@ -196,12 +352,16 @@ def build(root, out, repo=None, verify=False):
     anchors = {}
     navigation = [("install.html", "Установка"), ("architecture.html", "Архитектура"),
                   ("api-reference/index.html", "API"), ("load-report.html", "Испытания"),
-                  ("packages.html", "Пакеты")]
+                  ("packages.html", "Пакеты"), (SHOWCASE, "Презентации")]
 
     def page(filename, title, body, toc=""):
         def url(dest):
             return relative(filename, dest)
-        menu = "".join(f'<a href="{url(dest)}">{label}</a>' for dest, label in navigation if dest in pages)
+        menu = ""
+        for dest, label in navigation:
+            if dest in pages:
+                current = ' aria-current="page"' if dest == filename else ""
+                menu += f'<a href="{url(dest)}"{current}>{label}</a>'
         sidebar = ""
         if windows and filename in {"index.html", "install.html", "setup.html"}:
             version, setup, checksum = windows
@@ -212,7 +372,7 @@ def build(root, out, repo=None, verify=False):
             title = "Аудиоперевод видео"
             intro, separator, rest = body.partition("<h2")
             body = '<div class="hero">' + artwork() + intro + '</div>' + separator + rest
-        else:
+        elif filename != SHOWCASE:
             sidebar = f'<aside><a href="{url("index.html")}">← Все документы</a>{toc}</aside>'
         html = f"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -231,7 +391,10 @@ def build(root, out, repo=None, verify=False):
     for source, filename in routes.items():
         if source.is_symlink() or not source.resolve().is_relative_to(root):
             raise ValueError(source)
-        if source.suffix != ".md":
+        if filename == SHOWCASE:
+            anchors[filename] = {"wave"}
+            page(filename, "Презентации проекта", presentation_page(root, out, repo, presentations, presentation_dir))
+        elif source.suffix != ".md":
             data = source.read_text("utf-8-sig")
             check(data, source)
             if re.search(r"(?i)<(?:script|foreignObject)\b|\bon\w+\s*=|(?:href|src)\s*=\s*['\"](?!#)", data):
@@ -288,8 +451,11 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument("--update-readme", action="store_true")
+    parser.add_argument("--presentation-dir", type=Path, help="Preview local MP4 and PPTX files")
+    parser.add_argument("--out", type=Path, default=Path("_site"))
     args = parser.parse_args()
     root = Path.cwd()
     if args.update_readme:
         update_readme(root, (root/"assets/repository.txt").read_text().strip())
-    build(root, root/"_site", os.getenv("GITHUB_REPOSITORY"), os.getenv("VERIFY_RELEASES") == "1")
+    build(root, args.out, os.getenv("GITHUB_REPOSITORY"), os.getenv("VERIFY_RELEASES") == "1",
+          presentation_dir=args.presentation_dir)

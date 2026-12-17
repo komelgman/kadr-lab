@@ -108,6 +108,72 @@ class Site(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     build(root, out, repo)
 
+    def test_presentations(self):
+        import hashlib
+        from io import BytesIO
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / "docs/presentations"
+            (folder / "previews").mkdir(parents=True)
+            (root / "docs/README.md").write_text("# Docs\n[Watch](presentations/README.md)")
+            (folder / "README.md").write_text("# Presentations")
+            media = root / "media"
+            media.mkdir()
+            files = []
+            for style in ("Kadr", "OTUS"):
+                for duration in ("330", "630"):
+                    (folder / f"previews/{style.lower()}-{duration}.webp").write_bytes(b"preview")
+                    for ext in ("mp4", "pptx"):
+                        name = f"Kadr-{duration}-{style}.{ext}"
+                        (media / name).write_bytes(b"demo")
+                        files.append(dict(name=name, size=4, sha256=hashlib.sha256(b"demo").hexdigest()))
+            (folder / "previews/teaser.webp").write_bytes(b"preview")
+            (media / "Kadr-TV.mp4").write_bytes(b"demo")
+            files.append(dict(name="Kadr-TV.mp4", size=4, sha256=hashlib.sha256(b"demo").hexdigest()))
+            manifest = folder / "release.json"
+            manifest.write_text(json.dumps(dict(tag="presentations-v1.0.0", files=files)))
+            public = root / "public"
+            local = root / "local"
+            build(root, local, "example/project", presentation_dir=media)
+            page = (local / "presentations/index.html").read_text("utf8")
+            self.assertEqual(page.count("<video "), 5)
+            self.assertEqual(page.count('src="Kadr-TV.mp4"'), 1)
+            self.assertLess(page.index("Kadr-TV.mp4"), page.index('name="design"'))
+            self.assertLess(page.index("Kadr-TV.mp4"), page.index("<h1>"))
+            self.assertIn("Смотреть тизер", page)
+            self.assertEqual(page.count('class="teaser-art"'), 1)
+            self.assertEqual(page.count('name="design"'), 2)
+            self.assertIn('name="design" value="otus" checked', page)
+            self.assertIn('name="design" value="kadr"', page)
+            for design in ("otus", "kadr"):
+                panel = page.split(f'data-design="{design}"', 1)[1].split('</section>', 1)[0]
+                self.assertEqual(panel.count("<video "), 2)
+                self.assertEqual(panel.count(' download '), 4)
+                self.assertIn(f'previews/{design}-630.webp', panel)
+            self.assertEqual(page.count('preload="none"'), 5)
+            for item in files:
+                self.assertEqual((local/"presentations"/item["name"]).read_bytes(), b"demo")
+            with patch("build_docs.urlopen", side_effect=lambda *a, **kw: BytesIO(b"demo")) as download:
+                build(root, public, "new/repo")
+                self.assertEqual(download.call_count, 5)
+            html = (public / "presentations/index.html").read_text("utf8")
+            self.assertIn("github.com/new/repo/releases/download/presentations-v1.0.0/Kadr-630-OTUS.pptx", html)
+            self.assertFalse(list(public.rglob("*.pptx")))
+            self.assertIn('href="presentations/index.html"', (public/"index.html").read_text("utf8"))
+            with patch.object(Path, "replace", side_effect=PermissionError("locked")):
+                build(root, local, "example/project", presentation_dir=media)
+            (media / files[0]["name"]).write_bytes(b"oops")
+            with self.assertRaisesRegex(ValueError, "checksum"):
+                build(root, local, "example/project", presentation_dir=media)
+            self.assertEqual((local/"presentations"/files[0]["name"]).read_bytes(), b"demo")
+            build(root, local, "example/project", presentation_dir=local / "presentations")
+            self.assertEqual((local/"presentations"/files[0]["name"]).read_bytes(), b"demo")
+            files[0]["name"] = "../unsafe.mp4"
+            manifest.write_text(json.dumps(dict(tag="presentations-v1.0.0", files=files)))
+            with self.assertRaisesRegex(ValueError, "manifest"):
+                build(root, local, "example/project", presentation_dir=media)
+
     def test_nested_docs(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

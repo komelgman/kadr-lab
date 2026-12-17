@@ -1,0 +1,243 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg width="2964" height="2880" viewBox="0 0 2964 2880" role="img" font-family="Segoe UI, Arial, sans-serif" aria-labelledby="title descr" xmlns="http://www.w3.org/2000/svg">
+  <title id="title">C4 L3 · Компоненты сервиса аудиоперевода</title>
+  <desc id="descr">Диспетчер задаёт позицию и срок готовности звука. Ядро получает подсказки, выбирает перевод и передаёт текст на синтез. Обработчик возвращает сведённый звук в буфер. Клиент читает дорожку через API.</desc>
+  <defs>
+<marker id="edge" viewBox="0 0 15 15" markerWidth="15" markerHeight="15" refX="14" refY="7.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L14 7.5 1 14Z" fill="#365f7d" />
+    </marker>
+    <marker id="model" viewBox="0 0 15 15" markerWidth="15" markerHeight="15" refX="14" refY="7.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L14 7.5 1 14Z" fill="#657789" />
+    </marker>
+    <marker id="spine" viewBox="0 0 15 15" markerWidth="15" markerHeight="15" refX="14" refY="7.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L14 7.5 1 14Z" fill="#365f7d" />
+    </marker>
+    <marker id="sound" viewBox="0 0 15 15" markerWidth="15" markerHeight="15" refX="14" refY="7.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L14 7.5 1 14Z" fill="#0b655f" />
+    </marker>
+  </defs>
+  <g transform="scale(2)">
+    <rect x="0" y="0" width="1482" height="1640" rx="0" fill="#ffffff" stroke="none" stroke-width="1" />
+    <g id="header">
+<text x="36" y="48" fill="#0b655f" text-anchor="start" font-size="25" font-weight="700">C4 · L3</text>
+      <path d="M140 22V55" stroke="#a7c2ca" stroke-width="1.6" stroke-linejoin="round" fill="none" />
+      <text x="163" y="49" fill="#19354e" text-anchor="start" font-size="33" font-weight="700">Компоненты сервиса аудиоперевода</text>
+      <text x="1446" y="48" fill="#23435c" text-anchor="end" font-size="22" font-weight="400">Целевая архитектура · локальный режим</text>
+      <path d="M36 67H1446" stroke="#c4d4db" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+    </g>
+    <g transform="translate(0 80)">
+<g id="A">
+<rect x="38" y="258" width="1364" height="736" rx="12" fill="#ffffff" stroke="#0b655f" stroke-width="2.8" />
+        <rect x="66" y="239" width="262" height="38" rx="8" fill="#0b655f" stroke="none" stroke-width="1" />
+        <text x="197" y="265" fill="#ffffff" text-anchor="middle" font-size="21.5" font-weight="700">Сервис аудиоперевода</text>
+      </g>
+      <g id="section-play">
+<rect x="58" y="281" width="876" height="429" rx="10" fill="#eaf4f3" stroke="none" stroke-width="1" />
+        <text x="211" y="304" fill="#09675f" text-anchor="middle" font-size="19.6" font-weight="700">УПРАВЛЕНИЕ ПРОСМОТРОМ</text>
+        <text x="211" y="327" fill="#09675f" text-anchor="middle" font-size="19.6" font-weight="700">И ВЫДАЧА ЗВУКА</text>
+      </g>
+      <g id="section-support">
+<rect x="954" y="281" width="428" height="429" rx="10" fill="#edf2f9" stroke="none" stroke-width="1" />
+        <text x="1229" y="304" fill="#435f7f" text-anchor="middle" font-size="19.6" font-weight="700">УПРАВЛЕНИЕ МОДЕЛЯМИ</text>
+        <text x="1229" y="327" fill="#435f7f" text-anchor="middle" font-size="19.6" font-weight="700">И ИСТОРИЯ СЕАНСОВ</text>
+      </g>
+      <g id="Data">
+<path d="M59 18a188 10 0 0 1 376 0 v107 a188 10 0 0 1 -376 0Z" stroke="#6a8399" stroke-width="1.8" stroke-linejoin="round" fill="#f4f8fa" />
+        <path d="M59 18a188 10 0 0 0 376 0" stroke="#7997ab" stroke-width="1.3" stroke-linejoin="round" fill="none" />
+        <text x="247" y="71.5" fill="#19354e" text-anchor="middle" font-size="23.5" font-weight="700">Рабочее хранилище</text>
+        <text x="247" y="100.5" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">Профили и звук сеанса (PCM)</text>
+      </g>
+      <g id="L">
+<rect x="456" y="8" width="528" height="127" rx="9" fill="#ffffff" stroke="#6a8399" stroke-width="2" />
+        <text x="720" y="41" fill="#19354e" text-anchor="middle" font-size="25" font-weight="700">Лаборатория</text>
+        <path d="M468 54H972" stroke="#bacbd8" stroke-width="1.25" stroke-linejoin="round" fill="none" />
+        <rect x="462" y="61" width="252" height="65" rx="6" fill="#eff4fa" stroke="none" stroke-width="1" />
+        <text x="588" y="87" fill="#365f7d" text-anchor="middle" font-size="20.8" font-weight="700">Управление</text>
+        <text x="588" y="112" fill="#23435c" text-anchor="middle" font-size="18.5" font-weight="400">Сеанс и позиция</text>
+        <rect x="726" y="61" width="252" height="65" rx="6" fill="#e7f6f1" stroke="none" stroke-width="1" />
+        <text x="852" y="87" fill="#0b655f" text-anchor="middle" font-size="20.8" font-weight="700">Просмотр</text>
+        <text x="852" y="112" fill="#23435c" text-anchor="middle" font-size="18.5" font-weight="400">Плеер</text>
+      </g>
+      <g id="History">
+<path d="M1061 18a172.5 10 0 0 1 345 0 v107 a172.5 10 0 0 1 -345 0Z" stroke="#6a8399" stroke-width="1.8" stroke-linejoin="round" fill="#f4f8fa" />
+        <path d="M1061 18a172.5 10 0 0 0 345 0" stroke="#7997ab" stroke-width="1.3" stroke-linejoin="round" fill="none" />
+        <text x="1233.5" y="59.25" fill="#19354e" text-anchor="middle" font-size="22.7" font-weight="700">Хранилище диагностики</text>
+        <text x="1233.5" y="88.25" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">История сеансов · SQLite</text>
+        <text x="1233.5" y="112.75" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">Выбранные записи · WAV</text>
+      </g>
+      <g id="Buffer">
+<rect x="76" y="356" width="338" height="142" rx="9" fill="#ffffff" stroke="#09675f" stroke-width="1.83" />
+        <text x="245" y="394.5" fill="#19354e" text-anchor="middle" font-size="23.5" font-weight="700">Буфер и выдача озвучки</text>
+        <text x="245" y="425.5" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">Выдаёт PCM с метками времени.</text>
+        <text x="245" y="450" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">После перемотки отсеивает</text>
+        <text x="245" y="474.5" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">устаревшие результаты.</text>
+      </g>
+      <g id="Api">
+<rect x="548" y="356" width="344" height="142" rx="9" fill="#ffffff" stroke="#09675f" stroke-width="1.83" />
+        <text x="720" y="394.5" fill="#19354e" text-anchor="middle" font-size="22.7" font-weight="700">API и управление сеансами</text>
+        <text x="720" y="425.5" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">Принимает источники, профиль,</text>
+        <text x="720" y="450" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">режим и настройки записи.</text>
+        <text x="720" y="474.5" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">Python · HTTP API</text>
+      </g>
+      <g id="Trace">
+<rect x="1026" y="356" width="338" height="142" rx="9" fill="#ffffff" stroke="#435f7f" stroke-width="1.83" />
+        <text x="1195" y="381.75" fill="#19354e" text-anchor="middle" font-size="23.5" font-weight="700">Диагностика</text>
+        <text x="1195" y="407.25" fill="#19354e" text-anchor="middle" font-size="23.5" font-weight="700">и история сеансов</text>
+        <text x="1195" y="438.25" fill="#23435c" text-anchor="middle" font-size="20.1" font-weight="400">Связывает операции</text>
+        <text x="1195" y="462.75" fill="#23435c" text-anchor="middle" font-size="20.1" font-weight="400">с репликой, поколением</text>
+        <text x="1195" y="487.25" fill="#23435c" text-anchor="middle" font-size="20.1" font-weight="400">и временем видео.</text>
+      </g>
+      <g id="Dispatch">
+<rect x="548" y="558" width="344" height="134" rx="9" fill="#ffffff" stroke="#09675f" stroke-width="1.83" />
+        <text x="720" y="592.5" fill="#19354e" text-anchor="middle" font-size="23.5" font-weight="700">Диспетчер просмотра</text>
+        <text x="720" y="623.5" fill="#23435c" text-anchor="middle" font-size="20.1" font-weight="400">Назначает сроки и приоритеты.</text>
+        <text x="720" y="648" fill="#23435c" text-anchor="middle" font-size="20.1" font-weight="400">Ведёт поколение и</text>
+        <text x="720" y="672.5" fill="#23435c" text-anchor="middle" font-size="20.1" font-weight="400">восстановление сеанса.</text>
+      </g>
+      <g id="Models">
+<rect x="1026" y="558" width="338" height="134" rx="9" fill="#ffffff" stroke="#435f7f" stroke-width="1.83" />
+        <text x="1195" y="592.5" fill="#19354e" text-anchor="middle" font-size="23.5" font-weight="700">Управление моделями</text>
+        <text x="1195" y="623.5" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">Прогревает модели и держит</text>
+        <text x="1195" y="648" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">их в памяти при паузе</text>
+        <text x="1195" y="672.5" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">и смене серии.</text>
+      </g>
+      <g id="Aug" transform="translate(0 -200)">
+<rect x="76" y="1268" width="416" height="106" rx="9" fill="#f5f8fb" stroke="#6a8399" stroke-width="1.83" />
+        <text x="284" y="1300.75" fill="#19354e" text-anchor="middle" font-size="23.5" font-weight="700">Сервис обогащения контекста</text>
+        <text x="284" y="1331.75" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">Сопоставляет субтитры из видео,</text>
+        <text x="284" y="1356.25" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">локальных файлов и каталогов.</text>
+      </g>
+      <g id="Media" transform="translate(0 -200)">
+<rect x="512" y="1268" width="416" height="106" rx="9" fill="#f5f8fb" stroke="#6a8399" stroke-width="1.83" />
+        <text x="720" y="1300.75" fill="#19354e" text-anchor="middle" font-size="23.5" font-weight="700">Обработчик медиа и речи</text>
+        <text x="720" y="1331.75" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">Разделяет речь и фон, распознаёт слова.</text>
+        <text x="720" y="1356.25" fill="#23435c" text-anchor="middle" font-size="20.45" font-weight="400">Синтезирует перевод и сводит звук.</text>
+      </g>
+      <g id="Local" transform="translate(0 -200)">
+<rect x="948" y="1268" width="416" height="106" rx="9" fill="#f5f8fb" stroke="#6a8399" stroke-width="1.83" />
+      </g>
+      <g id="LApi">
+<path d="M588 136V355" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+        <rect x="500.5" y="170" width="175" height="50" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+        <text x="588" y="190.1" fill="#23435c" text-anchor="middle" font-size="20.2" font-weight="400">Команды</text>
+        <text x="588" y="213.1" fill="#23435c" text-anchor="middle" font-size="20.2" font-weight="400">просмотра</text>
+      </g>
+      <g id="ApiData">
+<path d="M570 355V326Q570 318 562 318H421Q413 318 413 310V131" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+        <rect x="365.5" y="277.5" width="95" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+        <text x="413" y="297.6" fill="#23435c" text-anchor="middle" font-size="20.2" font-weight="400">Профиль</text>
+      </g>
+      <g id="BufferData">
+<path d="M364 355V133" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+        <rect x="312" y="181.5" width="104" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+        <text x="364" y="201.6" fill="#23435c" text-anchor="middle" font-size="20.2" font-weight="400">Звук PCM</text>
+      </g>
+      <g id="TraceHistory">
+<path d="M1076 355V130" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+        <rect x="990" y="181.5" width="172" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+        <text x="1076" y="201.6" fill="#23435c" text-anchor="middle" font-size="20.2" font-weight="400">Запись и чтение</text>
+      </g>
+      <g id="ApiBuffer">
+<path d="M547 395H415" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+        <rect x="427" y="357.5" width="108" height="27" rx="5" fill="#eaf4f3" stroke="none" stroke-width="1" />
+        <text x="481" y="377.6" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">Запрос</text>
+      </g>
+      <g id="ApiTrace">
+<path d="M893 427H1025" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+        <rect x="905" y="389.5" width="108" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+        <text x="959" y="409.6" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">История</text>
+      </g>
+      <g id="ApiDispatch">
+<path d="M720 499V557" stroke="#365f7d" stroke-width="2.75" stroke-linejoin="round" fill="none" marker-end="url(#spine)" />
+        <rect x="614.5" y="507.5" width="211" height="27" rx="5" fill="#eaf4f3" stroke="none" stroke-width="1" />
+        <text x="720" y="527.6" fill="#23435c" text-anchor="middle" font-size="20.2" font-weight="400">Передаёт команды</text>
+      </g>
+      <g id="DispatchBuffer">
+<path d="M547 625H253Q245 625 245 617V499" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+        <rect x="256.5" y="561" width="265" height="50" rx="5" fill="#eaf4f3" stroke="none" stroke-width="1" />
+        <text x="389" y="581.1" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">Задаёт позицию</text>
+        <text x="389" y="604.1" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">и проверяет запас звука</text>
+      </g>
+      <g id="DispatchModels">
+<path d="M893 625H1025" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+        <rect x="897" y="561" width="124" height="50" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+        <text x="959" y="581.1" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">Проверяет</text>
+        <text x="959" y="604.1" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">готовность</text>
+      </g>
+      <g id="DispatchCore">
+<path d="M720 693V766" stroke="#365f7d" stroke-width="2.75" stroke-linejoin="round" fill="none" />
+        <rect x="487" y="725.5" width="466" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+        <text x="720" y="745.6" fill="#23435c" text-anchor="middle" font-size="20.2" font-weight="400">Передаёт реплику, срок и поколение</text>
+      </g>
+      <g id="ModelsMedia" transform="translate(0 -200)">
+<path d="M1164 1444H846Q838 1444 838 1436V1375" stroke="#657789" stroke-width="2.45" stroke-linejoin="round" fill="none" marker-end="url(#model)" stroke-dasharray="8 5" stroke-dashoffset="-6" />
+      </g>
+      <g id="ModelsLocal" transform="translate(0 -200)">
+<path d="M1164 1444Q1156 1444 1156 1436V1375" stroke="#657789" stroke-width="2.45" stroke-linejoin="round" fill="none" marker-end="url(#model)" stroke-dasharray="8 5" />
+      </g>
+      <g id="MediaBuffer">
+<path d="M602 1175V1236Q602 1244 594 1244H26Q18 1244 18 1236V435Q18 427 26 427H75" stroke="#0b655f" stroke-width="4.2" stroke-linejoin="round" fill="none" marker-end="url(#sound)" />
+        <rect x="114" y="1430.5" width="402" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" transform="translate(0 -200)" />
+        <text x="315" y="1450.6" fill="#095c56" text-anchor="middle" font-size="20.2" font-weight="650" transform="translate(0 -200)">Сведённый звук с метками времени</text>
+      </g>
+      <g id="BufferApi">
+<path d="M415 459H547" stroke="#0b655f" stroke-width="4.2" stroke-linejoin="round" fill="none" marker-end="url(#sound)" />
+        <rect x="429.5" y="417.5" width="103" height="27" rx="5" fill="#eaf4f3" stroke="none" stroke-width="1" />
+        <text x="481" y="437.6" fill="#095c56" text-anchor="middle" font-size="19" font-weight="650">Дорожка</text>
+      </g>
+      <g id="ApiL">
+<path d="M852 355V136" stroke="#0b655f" stroke-width="4.2" stroke-linejoin="round" fill="none" marker-end="url(#sound)" />
+        <rect x="769.5" y="170" width="165" height="50" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+        <text x="852" y="190.1" fill="#095c56" text-anchor="middle" font-size="20.2" font-weight="650">Итоговая</text>
+        <text x="852" y="213.1" fill="#095c56" text-anchor="middle" font-size="20.2" font-weight="650">аудиодорожка</text>
+      </g>
+      <g id="models-control">
+<path d="M1365 625H1413Q1421 625 1421 633V1236Q1421 1244 1413 1244H1164" stroke="#657789" stroke-width="2.45" stroke-linejoin="round" fill="none" stroke-dasharray="8 5" />
+        <circle cx="1164" cy="1444" r="4.1" fill="#657789" transform="translate(0 -200)" />
+        <rect x="851" y="1429.5" width="292" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" transform="translate(0 -200)" />
+        <text x="997" y="1449.6" fill="#4b5f73" text-anchor="middle" font-size="19.7" font-weight="400" transform="translate(0 -200)">Загрузка и выгрузка моделей</text>
+      </g>
+      <g id="legend" transform="translate(63 -200)">
+<rect x="32" y="1515" width="34" height="24" rx="4" fill="#ffffff" stroke="#0b655f" stroke-width="1.9" />
+        <text x="79" y="1534" fill="#23435c" text-anchor="start" font-size="19.35" font-weight="400">Компонент</text>
+        <rect x="200" y="1515" width="34" height="24" rx="4" fill="#f5f8fb" stroke="#6a8399" stroke-width="1.9" />
+        <text x="247" y="1534" fill="#23435c" text-anchor="start" font-size="19.35" font-weight="400">Другой контейнер</text>
+        <path d="M427 1519a17 4 0 0 1 34 0 v17 a17 4 0 0 1 -34 0Z" stroke="#6a8399" stroke-width="1.7" stroke-linejoin="round" fill="#f4f8fa" />
+        <path d="M427 1519a17 4 0 0 0 34 0" stroke="#7997ab" stroke-width="1.3" stroke-linejoin="round" fill="none" />
+        <text x="474" y="1534" fill="#23435c" text-anchor="start" font-size="19.35" font-weight="400">Хранилище</text>
+        <path d="M609 1527h52" stroke="#365f7d" stroke-width="2.45" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+        <text x="673" y="1534" fill="#23435c" text-anchor="start" font-size="19.35" font-weight="400">Запрос</text>
+        <path d="M770 1527h52" stroke="#0b655f" stroke-width="4.2" stroke-linejoin="round" fill="none" marker-end="url(#sound)" />
+        <text x="834" y="1534" fill="#0b655f" text-anchor="start" font-size="19.35" font-weight="650">Итоговый звук</text>
+        <path d="M1040 1527h52" stroke="#657789" stroke-width="2.45" stroke-linejoin="round" fill="none" marker-end="url(#model)" stroke-dasharray="8 5" />
+        <text x="1104" y="1534" fill="#23435c" text-anchor="start" font-size="19.35" font-weight="400">Управление моделями</text>
+      </g>
+    </g>
+  </g>
+  <g id="translation-core-detail" style="font-family:'Segoe UI',Arial,sans-serif">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M0 0 L10 4 L0 8 Z" fill="#365e7b" />
+      </marker>
+    </defs>
+    <rect x="152" y="1730" width="2576" height="286" rx="18" fill="#0b655f" stroke="#084e49" stroke-width="4" />
+    <path data-edge="dispatch-to-core" d="M1440 1692 L1440 1730" fill="none" stroke="#365e7b" stroke-width="4.6" marker-end="url(#arrow)" />
+    <path data-edge="core-to-context" d="M568 2016 L568 2296" fill="none" stroke="#365e7b" stroke-width="4.6" marker-end="url(#arrow)" />
+    <path data-edge="core-to-media" d="M1440 2016 L1440 2296" fill="none" stroke="#365e7b" stroke-width="4.6" marker-end="url(#arrow)" />
+    <path data-edge="core-to-llm" d="M2312 2016 L2312 2296" fill="none" stroke="#365e7b" stroke-width="4.6" marker-end="url(#arrow)" />
+    <rect x="255" y="2180" width="626" height="52" fill="white" />
+    <rect x="1068" y="2160" width="744" height="96" fill="white" />
+    <rect x="1950" y="2160" width="724" height="96" fill="white" />
+    <text data-text="core-title" x="1440" y="1802" font-size="48" fill="white" font-weight="700" text-anchor="middle">Интеллектуальное ядро перевода</text>
+    <text data-text="core-responsibility" x="1440" y="1865" font-size="37" fill="white" font-weight="400" text-anchor="middle">Переводит и проверяет текст реплики с учётом контекста и срока.</text>
+    <text data-text="core-encapsulation" x="1440" y="1920" font-size="35" fill="white" font-weight="400" text-anchor="middle">Поручает обработчику медиа синтез речи по проверенному тексту.</text>
+    <text data-text="core-reference" x="1440" y="1974" font-size="31" fill="#d3eae6" font-weight="400" text-anchor="middle">Граф обработки реплики · LangGraph</text>
+    <text data-text="context-call" x="568" y="2218" font-size="36" fill="#19354e" font-weight="400" text-anchor="middle"><tspan x="568" dy="0">Запрашивает подсказки</tspan></text>
+    <text data-text="media-call" x="1440" y="2198" font-size="32" fill="#19354e" font-weight="400" text-anchor="middle"><tspan x="1440" dy="0">Акустический анализ</tspan><tspan x="1440" dy="42">Синтез после проверки текста</tspan></text>
+    <text data-text="llm-call" x="2312" y="2198" font-size="34" fill="#19354e" font-weight="400" text-anchor="middle"><tspan x="2312" dy="0">Запросы через</tspan><tspan x="2312" dy="42">адаптер Ollama</tspan></text>
+    <text data-text="llm-title" x="2312" y="2362" font-size="46" fill="#19354e" font-weight="700" text-anchor="middle"><tspan x="2312" dy="0">Локальный сервер LLM</tspan></text>
+    <text data-text="llm-roles" x="2312" y="2418" font-size="32" fill="#19354e" font-weight="600" text-anchor="middle"><tspan x="2312" dy="0">Выбор действия · перевод · проверка</tspan></text>
+    <text data-text="llm-api" x="2312" y="2456" font-size="32" fill="#19354e" font-weight="600" text-anchor="middle"><tspan x="2312" dy="0">Нативный API Ollama</tspan></text>
+    <text data-text="llm-protocol" x="2312" y="2493" font-size="32" fill="#19354e" font-weight="400" text-anchor="middle"><tspan x="2312" dy="0">POST /api/chat</tspan></text>
+  </g>
+</svg>

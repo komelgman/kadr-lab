@@ -26,7 +26,9 @@ class Site(unittest.TestCase):
             page = (out / "example.html").read_text("utf8")
             self.assertIn("github.com/other/renamed/releases/download/v1/file.zip", page)
             self.assertNotIn("example/project", page)
-            self.assertIn("example.html", (out / "index.html").read_text("utf8"))
+            self.assertIn("packages.html", (out / "index.html").read_text("utf8"))
+            self.assertIn("example.html", (out / "packages.html").read_text("utf8"))
+            self.assertNotIn("example.html", (out / "index.html").read_text("utf8"))
             description = folder / "release.json"
             original = description.read_text()
             description.write_text(original.replace("Example", "C:/local/file"))
@@ -39,6 +41,54 @@ class Site(unittest.TestCase):
             (folder / "README.md").write_text("# Test\n[bad](file:///C:/private)")
             with self.assertRaises(ValueError):
                 build(root, out)
+
+
+    def test_only_linked_materials_are_published(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            out = root / "_site"
+            docs = root / "docs"
+            docs.mkdir()
+            (docs / "README.md").write_text("# Docs")
+            unexpected = docs / "scratch.md"
+            unexpected.write_text("# Scratch")
+            with self.assertRaisesRegex(ValueError, "Unlinked"):
+                build(root, out, "example/project")
+            unexpected.unlink()
+            out = root / "stale"
+            out.mkdir()
+            (out / "old.zip").touch()
+            with self.assertRaisesRegex(ValueError, "Unexpected.*old[.]zip"):
+                build(root, out, "example/project")
+
+    def test_nested_docs(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            out = root / "_site"
+            docs = root / "docs"
+            for folder in ("api-reference", "images", "presentations"):
+                (docs / folder).mkdir(parents=True)
+            (docs / "README.md").write_text("# Docs\n[Read](api-reference/README.md#первый-шаг)", "utf8")
+            page = docs / "api-reference/README.md"
+            (docs / "images/chart.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg"/>')
+            (docs / "presentations/README.md").write_text("# Unreleased")
+            (root / "LICENSE").write_text("License")
+            def render(body):
+                page.write_text("---\nstatus: draft\n---\n# API\n## Первый шаг\n" + body, "utf8")
+                build(root, out, "other/renamed")
+            render("[Home](../README.md) [License](../../LICENSE) ![Flow](../images/chart.svg)")
+            html = (out / "api-reference/index.html").read_text("utf8")
+            self.assertIn('id="первый-шаг"', html)
+            self.assertIn('href="../index.html"', html)
+            self.assertIn('src="../images/chart.svg"', html)
+            self.assertIn("github.com/other/renamed/blob/main/LICENSE", html)
+            self.assertNotIn("status: draft", html)
+            self.assertTrue((out / "images/chart.svg").is_file())
+            self.assertFalse((out / "presentations").exists())
+            for bad in ("[bad](#unknown)", "[bad](../wrong.md)", "[bad](../../../secret)",
+                        "[bad](../presentations/README.md)", "task-context", "C:/Users/local/file"):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    render(bad)
 
 
 if __name__ == "__main__":

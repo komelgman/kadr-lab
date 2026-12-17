@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="1828" viewBox="0 0 1240 914" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+<title id="t">Развёртывание движка и лаборатории на Windows x64</title><desc id="d">Граница компьютера, процессы, ресурсы и сетевые обращения. Разрешения на каталоги отделены от локального вывода.</desc>
+<defs>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#086562" /></marker>
+<marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#365f81" /></marker>
+</defs>
+<rect x="0" y="0" width="1240" height="914" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6" />
+<g id="diagram-heading" transform="scale(1.03333333)">
+  <rect width="1200" height="64" fill="#ffffff" />
+  <text x="26" y="42" font-size="20" font-weight="700" fill="#0b655f">Deployment</text>
+  <path d="M162 19V48" stroke="#acc5cc" stroke-width="1.6" />
+  <text x="182" y="43" font-size="27" font-weight="700" fill="#18354e">Развёртывание движка и лаборатории на Windows x64</text>
+  <text x="1174" y="42" font-size="18" font-weight="400" fill="#23435c" text-anchor="end">Локальный режим</text>
+  <path d="M26 59H1174" stroke="#c6d6dc" stroke-width="1.5" />
+</g>
+<rect x="18" y="87" width="1204" height="716" rx="14" fill="#f8fbfd" stroke="#87a6b8" stroke-width="1.6" />
+<text x="42" y="122" font-size="18" font-weight="700" fill="#086562" text-anchor="start">КОМПЬЮТЕР ПОЛЬЗОВАТЕЛЯ</text>
+<text x="1196" y="122" font-size="18" font-weight="400" fill="#365f81" text-anchor="end">Локальный API на 127.0.0.1 · секреты остаются у владельца запуска</text>
+<rect x="460.0" y="152.0" width="320" height="132" rx="10" fill="white" stroke="#6a8ba5" stroke-width="1.6" />
+<text x="620" y="184.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Лаборатория</text>
+<path d="M476.0,199.0 L764.0,199.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="620" y="225.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">Браузер · управление</text>
+<text x="620" y="250.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">Просмотр и диагностика</text>
+<rect x="882.0" y="152.0" width="320" height="132" rx="10" fill="white" stroke="#6a8ba5" stroke-width="1.6" />
+<text x="1042" y="184.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Плеер</text>
+<path d="M898.0,199.0 L1186.0,199.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="1042" y="225.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">Браузер или MPV</text>
+<text x="1042" y="250.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">Видео и русская дорожка</text>
+<rect x="460.0" y="375.0" width="320" height="132" rx="10" fill="#086562" stroke="#086562" stroke-width="1.6" />
+<text x="620" y="407.0" font-size="21" font-weight="700" fill="white" text-anchor="middle">Сервис аудиоперевода</text>
+<path d="M476.0,422.0 L764.0,422.0" fill="none" stroke="#78aba7" stroke-width="1.2" />
+<text x="620" y="448.0" font-size="18" font-weight="400" fill="white" text-anchor="middle">API · диспетчер · LangGraph</text>
+<text x="620" y="473.0" font-size="18" font-weight="400" fill="white" text-anchor="middle">Сеанс · буфер · адаптеры</text>
+<path d="M780.0,218 L882.0,218" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<text x="831.0" y="208" font-size="16" font-weight="400" fill="#365f81" text-anchor="middle">Просмотр</text>
+<path d="M620,284.0 L620,375.0" fill="none" stroke="#086562" stroke-width="2" marker-end="url(#green)" />
+<rect x="484.93600000000004" y="316.5" width="270.128" height="25" rx="4" fill="#f8fbfd" stroke="none" stroke-width="1.6" />
+<text x="620" y="334.5" font-size="17" font-weight="400" fill="#086562" text-anchor="middle">HTTP · команды и состояние</text>
+<path d="M760,375 L978,284" fill="none" stroke="#086562" stroke-width="2" marker-end="url(#green)" />
+<rect x="830.396" y="306" width="121.208" height="25" rx="4" fill="#f8fbfd" stroke="none" stroke-width="1.6" />
+<text x="891" y="324" font-size="17" font-weight="700" fill="#086562" text-anchor="middle">HTTP · звук</text>
+<text x="620" y="779" font-size="18" font-weight="400" fill="#526e83" text-anchor="middle">Версии модели, сервера и параметров запуска фиксируются в профиле и истории сеанса.</text>
+<text x="620" y="843" font-size="20" font-weight="700" fill="#086562" text-anchor="middle">Сетевые источники по выбору пользователя</text>
+<text x="620" y="879" font-size="19" font-weight="400" fill="#365f81" text-anchor="middle">TorrServer → медиаобработчик и плеер     ·     Каталоги субтитров → сервис контекста</text>
+<g id="Context" transform="translate(0 234)"><rect x="38.0" y="375.0" width="320" height="132" rx="10" fill="white" stroke="#6a8ba5" stroke-width="1.6" />
+<text x="198" y="407.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Сервис контекста</text>
+<path d="M54.0,422.0 L342.0,422.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="198" y="448.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">Текстовые дорожки</text>
+<text x="198" y="473.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">Индекс · кэш подсказок</text>
+</g><g id="SSD" transform="translate(-844 0)"><rect x="882.0" y="375.0" width="320" height="132" rx="10" fill="white" stroke="#6a8ba5" stroke-width="1.6" />
+<text x="1042" y="407.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Хранилища на SSD</text>
+<path d="M898.0,422.0 L1186.0,422.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="1042" y="448.0" font-size="16.6" font-weight="400" fill="#365f81" text-anchor="middle">Кэш дорожек · JSON</text>
+<text x="1042" y="473.0" font-size="16.6" font-weight="400" fill="#365f81" text-anchor="middle">История · SQLite, звук · WAV</text>
+</g><g id="Media" transform="translate(422 0)"><rect x="38.0" y="609.0" width="320" height="132" rx="10" fill="white" stroke="#6a8ba5" stroke-width="1.6" />
+<text x="198" y="641.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Медиа и речь</text>
+<path d="M54.0,656.0 L342.0,656.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="198" y="682.0" font-size="16.6" font-weight="400" fill="#365f81" text-anchor="middle">HTDemucs · Whisper · Nemotron</text>
+<text x="198" y="707.0" font-size="16.6" font-weight="400" fill="#365f81" text-anchor="middle">ZONOS3-Mini · сведение</text>
+</g><g id="GPU" transform="translate(422 0)"><rect x="460.0" y="609.0" width="320" height="132" rx="10" fill="#e6f5f2" stroke="#086562" stroke-width="1.6" />
+<text x="620" y="641.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Общая GPU</text>
+<path d="M476.0,656.0 L764.0,656.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="620" y="682.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">Веса · KV-кэш · буферы</text>
+<text x="620" y="707.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">Допуск по ресурсам</text>
+</g><g id="LLM" transform="translate(0 -234)"><rect x="882.0" y="609.0" width="320" height="132" rx="10" fill="white" stroke="#6a8ba5" stroke-width="1.6" />
+<text x="1042" y="641.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Локальная LLM</text>
+<path d="M898.0,656.0 L1186.0,656.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="1042" y="682.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">Ollama · QVikhr Q8</text>
+<text x="1042" y="707.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">Нативный HTTP API</text>
+</g><g id="engine-ssd"><path d="M460 441H358" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<text x="409" y="430" font-size="17" font-weight="400" fill="#365f81" text-anchor="middle">Запись</text>
+</g><g id="engine-llm"><path d="M780 441H882" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<text x="831" y="430" font-size="17" font-weight="400" fill="#365f81" text-anchor="middle">HTTP</text>
+<text x="831" y="465" font-size="15" font-weight="400" fill="#365f81" text-anchor="middle">адаптер LLM</text>
+</g><g id="engine-context"><path d="M488 507L330 609" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="385.0" y="545" width="48" height="24" rx="4" fill="#f8fbfd" /><text x="409" y="563" font-size="17" font-weight="400" fill="#365f81" text-anchor="middle">IPC</text>
+</g><g id="engine-media"><path d="M620 507V609" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="541.5" y="545" width="157" height="24" rx="4" fill="#f8fbfd" /><text x="620" y="563" font-size="17" font-weight="400" fill="#365f81" text-anchor="middle">IPC · звук и речь</text>
+</g><g id="context-ssd"><path d="M198 609V507" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="103.0" y="545" width="190" height="24" rx="4" fill="#f8fbfd" /><text x="198" y="563" font-size="17" font-weight="400" fill="#365f81" text-anchor="middle">Кэш дорожек · JSON</text>
+</g><g id="media-context"><path d="M460 675H358" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<text x="409" y="664" font-size="16.5" font-weight="400" fill="#365f81" text-anchor="middle">Субтитры</text>
+</g><g id="media-gpu"><path d="M780 675H882" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<text x="831" y="664" font-size="17" font-weight="400" fill="#365f81" text-anchor="middle">GPU</text>
+</g><g id="llm-gpu"><path d="M1042 507V609" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="1013.0" y="545" width="58" height="24" rx="4" fill="#f8fbfd" /><text x="1042" y="563" font-size="17" font-weight="400" fill="#365f81" text-anchor="middle">GPU</text>
+</g></svg>

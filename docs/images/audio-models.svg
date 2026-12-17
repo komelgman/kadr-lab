@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2640" height="2660" viewBox="0 0 1320 1330" role="img" aria-labelledby="title desc" font-family="Segoe UI, Arial, sans-serif">
+<title id="title">Принципиальная схема · Нейросети и обработка звука</title>
+<desc id="desc">Silero VAD находит паузы в оригинале, а после HTDemucs отбирает речь для Whisper. Nemotron различает говорящих по оригиналу. Логистическая регрессия использует признаки слоя 16. При отказе audEERING получает звук. QVikhr переводит реплику, ZONOS3-Mini озвучивает её. В плеер поступает микс с исходным фоном.</desc>
+<defs>
+<marker id="flow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#436981"/></marker>
+<marker id="signal" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#08665F"/></marker>
+<marker id="fallback" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#865110"/></marker>
+</defs><rect width="1320" height="1330" fill="white"/>
+<text x="24" y="43" font-size="23" font-weight="700" fill="#08665F" text-anchor="start" >Принципиальная схема</text>
+<path d="M314 14 V56" stroke="#CBDADD" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="337" y="45" font-size="34" font-weight="700" fill="#19364B" text-anchor="start" >Нейросети и обработка звука</text>
+<text x="1290" y="43" font-size="22" font-weight="600" fill="#34576D" text-anchor="end" >Локальный профиль</text>
+<path d="M24 69 H1296" stroke="#CBDADD" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="29" y="88" width="24" height="17" rx="4" fill="#EAF4FB" stroke="#4784AB" stroke-width="2"/>
+<text x="65" y="103" font-size="19" font-weight="600" fill="#34576D" text-anchor="start" >Нейросеть</text>
+<rect x="231" y="88" width="24" height="17" rx="4" fill="#FFF6E5" stroke="#B47B27" stroke-width="2"/>
+<text x="267" y="103" font-size="19" font-weight="600" fill="#34576D" text-anchor="start" >Классификатор</text>
+<rect x="493" y="88" width="24" height="17" rx="4" fill="#F6F8F9" stroke="#92AAB7" stroke-width="2"/>
+<text x="529" y="103" font-size="19" font-weight="600" fill="#34576D" text-anchor="start" >Обработка</text>
+<rect x="706" y="88" width="24" height="17" rx="4" fill="#E6F5F1" stroke="#43968A" stroke-width="2"/>
+<text x="742" y="103" font-size="19" font-weight="600" fill="#34576D" text-anchor="start" >Звук и данные</text>
+<path d="M980 97 H1045" stroke="#865110" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fallback)" stroke-dasharray="8 7"/>
+<text x="1060" y="103" font-size="19" font-weight="600" fill="#865110" text-anchor="start" >Условный переход</text>
+<g data-node="Вход · FFmpeg"><rect x="112" y="130" width="558" height="80" rx="13" fill="#F6F8F9" stroke="#92AAB7" stroke-width="1.8"/>
+<text x="391.0" y="163.5" font-size="23" font-weight="700" fill="#19364B" text-anchor="middle" >Вход · FFmpeg</text>
+<text x="391.0" y="192.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Извлечение и декодирование дорожки видео</text>
+</g>
+<g data-node="Silero VAD  ·  1"><rect x="785" y="130" width="505" height="80" rx="13" fill="#EAF4FB" stroke="#4784AB" stroke-width="1.8"/>
+<path d="M802 132 h471" stroke="#4784AB" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1037.5" y="163.5" font-size="23" font-weight="700" fill="#145987" text-anchor="middle" >Silero VAD  ·  1</text>
+<text x="1037.5" y="192.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Поиск паузы для границы окна</text>
+</g>
+<path d="M670 170 H785" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="728" y="156" font-size="18" font-weight="600" fill="#34576D" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">звук</text>
+<g data-node="Исходное окно  ·  стерео PCM, 44,1 кГц"><rect x="112" y="257" width="1178" height="60" rx="13" fill="#E6F5F1" stroke="#43968A" stroke-width="1.8"/>
+<text x="701.0" y="294.0" font-size="23" font-weight="700" fill="#08665F" text-anchor="middle" >Исходное окно  ·  стерео PCM, 44,1 кГц</text>
+</g>
+<path d="M391 210 V257" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="412" y="240" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">оригинал</text>
+<path d="M1037 210 V257" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="1055" y="240" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">граница</text>
+<g data-node="HTDemucs"><rect x="112" y="370" width="309" height="103" rx="13" fill="#EAF4FB" stroke="#4784AB" stroke-width="1.8"/>
+<path d="M129 372 h275" stroke="#4784AB" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="266.5" y="401.5" font-size="23" font-weight="700" fill="#145987" text-anchor="middle" >HTDemucs</text>
+<text x="266.5" y="430.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Выделение речи</text>
+<text x="266.5" y="457.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >из оригинала</text>
+</g>
+<g data-node="Nemotron 3 Diarization"><rect x="506" y="370" width="350" height="103" rx="13" fill="#EAF4FB" stroke="#4784AB" stroke-width="1.8"/>
+<path d="M523 372 h316" stroke="#4784AB" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="681.0" y="401.5" font-size="23" font-weight="700" fill="#145987" text-anchor="middle" >Nemotron 3 Diarization</text>
+<text x="681.0" y="430.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Кто и когда говорит</text>
+<text x="681.0" y="457.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Память голосов в потоке</text>
+</g>
+<g data-node="Отбор по голосу"><rect x="955" y="370" width="335" height="103" rx="13" fill="#F6F8F9" stroke="#92AAB7" stroke-width="1.8"/>
+<text x="1122.5" y="401.5" font-size="23" font-weight="700" fill="#19364B" text-anchor="middle" >Отбор по голосу</text>
+<text x="1122.5" y="430.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Без наложений</text>
+<text x="1122.5" y="457.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Минимум 1,2 с речи</text>
+</g>
+<path d="M266 317 V370" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="280" y="350" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">стерео</text>
+<path d="M681 317 V370" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="695" y="350" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">моно, 16 кГц</text>
+<path d="M1122 317 V370" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="1136" y="350" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">моно, 16 кГц</text>
+<path d="M856 421 H955" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="905" y="409" font-size="18" font-weight="600" fill="#34576D" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">метки</text>
+<g data-node="Silero VAD  ·  2"><rect x="112" y="528" width="309" height="83" rx="13" fill="#EAF4FB" stroke="#4784AB" stroke-width="1.8"/>
+<path d="M129 530 h275" stroke="#4784AB" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="266.5" y="563.0" font-size="23" font-weight="700" fill="#145987" text-anchor="middle" >Silero VAD  ·  2</text>
+<text x="266.5" y="592.0" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Отбор участков речи</text>
+</g>
+<path d="M266 473 V528" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="280" y="507" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">речь, 16 кГц</text>
+<g data-node="Whisper large-v3-turbo"><rect x="112" y="663" width="309" height="91" rx="13" fill="#EAF4FB" stroke="#4784AB" stroke-width="1.8"/>
+<path d="M129 665 h275" stroke="#4784AB" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="266.5" y="702.0" font-size="22" font-weight="700" fill="#145987" text-anchor="middle" >Whisper large-v3-turbo</text>
+<text x="266.5" y="731.0" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Распознавание слов</text>
+</g>
+<path d="M266 611 V663" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="279" y="644" font-size="17" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">фрагменты речи</text>
+<g data-node="Логистическая регрессия"><rect x="506" y="550" width="350" height="204" rx="13" fill="#FFF6E5" stroke="#B47B27" stroke-width="1.8"/>
+<text x="681.0" y="591.5" font-size="22" font-weight="700" fill="#865110" text-anchor="middle" >Логистическая регрессия</text>
+<text x="681.0" y="620.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Среднее и стандартное</text>
+<text x="681.0" y="647.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >отклонение 512 признаков</text>
+<text x="681.0" y="674.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Вектор из 1 024 чисел</text>
+<text x="681.0" y="701.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Калибровка Платта</text>
+<text x="681.0" y="728.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Порог 0,90</text>
+</g>
+<g data-node="audEERING"><rect x="955" y="550" width="335" height="204" rx="13" fill="#EAF4FB" stroke="#4784AB" stroke-width="1.8"/>
+<path d="M972 552 h301" stroke="#4784AB" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1122.5" y="591.5" font-size="23" font-weight="700" fill="#145987" text-anchor="middle" >audEERING</text>
+<text x="1122.5" y="620.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >wav2vec 2.0</text>
+<text x="1122.5" y="647.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Класс голоса по звуку</text>
+<text x="1122.5" y="674.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >На CPU и при отказе</text>
+<text x="1122.5" y="701.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >первой ступени</text>
+<text x="1122.5" y="728.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Порог 0,90</text>
+</g>
+<path d="M620 473 V550" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="636" y="500" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">слой 16</text>
+<text x="636" y="526" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">GPU · BF16</text>
+<path d="M985 473 V492 Q985 502 975 502 H816 Q806 502 806 512 V550" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="822" y="528" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">участки</text>
+<path d="M1122 473 V550" stroke="#865110" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fallback)" stroke-dasharray="8 7"/>
+<text x="1138" y="516" font-size="18" font-weight="600" fill="#865110" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">звук</text>
+<path d="M856 648 H955" stroke="#865110" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#fallback)" stroke-dasharray="8 7"/>
+<text x="905" y="635" font-size="18" font-weight="600" fill="#865110" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">отказ</text>
+<g data-node="Сборка реплики по времени"><rect x="112" y="812" width="1178" height="84" rx="13" fill="#F6F8F9" stroke="#92AAB7" stroke-width="1.8"/>
+<text x="701.0" y="847.5" font-size="23" font-weight="700" fill="#19364B" text-anchor="middle" >Сборка реплики по времени</text>
+<text x="701.0" y="876.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Текст и границы слов  ·  метка говорящего и подсказка о роде при наличии данных</text>
+</g>
+<path d="M506 421 H474 Q464 421 464 431 V812" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<g transform="translate(450 634) rotate(-90)">
+<text x="0" y="0" font-size="18" font-weight="600" fill="#34576D" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">Метки и интервалы голосов</text>
+</g>
+<path d="M266 754 V812" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="281" y="790" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">слова и время</text>
+<path d="M681 754 V812" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="696" y="790" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">подсказка</text>
+<path d="M1122 754 V812" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="1137" y="790" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">подсказка</text>
+<g data-node="Интеллектуальное ядро  ·  QVikhr-3-8B-Instruction Q8_0"><rect x="112" y="947" width="1178" height="86" rx="13" fill="#EAF4FB" stroke="#4784AB" stroke-width="1.8"/>
+<path d="M129 949 h1144" stroke="#4784AB" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="701.0" y="983.5" font-size="24" font-weight="700" fill="#145987" text-anchor="middle" >Интеллектуальное ядро  ·  QVikhr-3-8B-Instruction Q8_0</text>
+<text x="701.0" y="1012.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Выбор действий и перевод с учётом истории сцены и доступных субтитров</text>
+</g>
+<path d="M701 896 V947" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="721" y="928" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">реплика</text>
+<g data-node="ZONOS3-Mini"><rect x="955" y="1092" width="335" height="107" rx="13" fill="#EAF4FB" stroke="#4784AB" stroke-width="1.8"/>
+<path d="M972 1094 h301" stroke="#4784AB" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1122.5" y="1125.5" font-size="23" font-weight="700" fill="#145987" text-anchor="middle" >ZONOS3-Mini</text>
+<text x="1122.5" y="1154.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Синтез русской речи</text>
+<text x="1122.5" y="1181.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Голос диктора из профиля</text>
+</g>
+<path d="M1122 1033 V1092" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="1138" y="1069" font-size="18" font-weight="600" fill="#34576D" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">перевод</text>
+<g data-node="Укладка по времени"><rect x="506" y="1092" width="350" height="107" rx="13" fill="#F6F8F9" stroke="#92AAB7" stroke-width="1.8"/>
+<text x="681.0" y="1125.5" font-size="23" font-weight="700" fill="#19364B" text-anchor="middle" >Укладка по времени</text>
+<text x="681.0" y="1154.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >FFmpeg · atempo</text>
+<text x="681.0" y="1181.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >и настройка громкости</text>
+</g>
+<path d="M955 1146 H856" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="905" y="1132" font-size="18" font-weight="600" fill="#34576D" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">голос</text>
+<g data-node="Сведение"><rect x="112" y="1092" width="309" height="107" rx="13" fill="#F6F8F9" stroke="#92AAB7" stroke-width="1.8"/>
+<text x="266.5" y="1125.5" font-size="23" font-weight="700" fill="#19364B" text-anchor="middle" >Сведение</text>
+<text x="266.5" y="1154.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >Фон, приглушённая речь</text>
+<text x="266.5" y="1181.5" font-size="20" font-weight="400" fill="#19364B" text-anchor="middle" >и русский голос</text>
+</g>
+<path d="M506 1146 H421" stroke="#436981" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="463" y="1132" font-size="17" font-weight="600" fill="#34576D" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">запись</text>
+<path d="M112 287 H39 Q27 287 27 299 V1152 Q27 1164 39 1164 H112" stroke="#08665F" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#signal)"/>
+<path d="M112 421 H86 Q74 421 74 433 V1115 Q74 1127 86 1127 H112" stroke="#08665F" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#signal)"/>
+<g transform="translate(27 771) rotate(-90)">
+<text x="0" y="6" font-size="20" font-weight="600" fill="#08665F" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">Оригинал</text>
+</g>
+<g transform="translate(74 771) rotate(-90)">
+<text x="0" y="6" font-size="20" font-weight="600" fill="#08665F" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">Выделенная речь</text>
+</g>
+<g data-node="Выход  ·  буфер → API → плеер  ·  одна непрерывная звуковая дорожка"><rect x="112" y="1253" width="1178" height="60" rx="13" fill="#E6F5F1" stroke="#43968A" stroke-width="1.8"/>
+<text x="701.0" y="1290.0" font-size="22" font-weight="700" fill="#08665F" text-anchor="middle" >Выход  ·  буфер → API → плеер  ·  одна непрерывная звуковая дорожка</text>
+</g>
+<path d="M266 1199 V1253" stroke="#08665F" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#signal)"/>
+<text x="283" y="1232" font-size="18" font-weight="600" fill="#08665F" text-anchor="start" paint-order="stroke" stroke="white" stroke-width="7" stroke-linejoin="round">готовый микс</text>
+</svg>

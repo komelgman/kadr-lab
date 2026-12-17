@@ -1,0 +1,71 @@
+%%{init: {"layout": "dagre", "flowchart": {"padding": 12, "nodeSpacing": 42, "rankSpacing": 58, "wrappingWidth": 380, "subGraphTitleMargin": {"top": 8, "bottom": 14}}}}%%
+flowchart TB
+    accTitle: C4 L2 · Контейнеры движка аудиоперевода · Целевая архитектура · локальный режим
+    accDescr: Лаборатория управляет сеансом и получает звуковую дорожку через локальный API. Сервис аудиоперевода координирует обработку медиа, обогащение контекста и локальный перевод. Обработчик медиа передаёт распознанную речь сервису аудиоперевода, а встроенные текстовые субтитры — напрямую сервису обогащения контекста.
+
+
+    subgraph L["Лаборатория"]
+        Control["`**Управление**<br/>Выбор источников`"]
+        Player["`**Просмотр**<br/>Плеер в браузере`"]
+
+    end
+    subgraph Engine["Движок аудиоперевода"]
+        subgraph OBSERVE["Хранение данных"]
+        History[("`**Хранилище диагностики**<br/>История сеансов · SQLite<br/>Выбранные записи · WAV`")]
+            Data[("`**Рабочее хранилище**<br/>Профили и дорожки (JSON)<br/>Рабочий звук · mix.wav, PCM`")]
+        end
+        subgraph CONTROL["Управление и перевод"]
+        A["`**Сервис аудиоперевода**<br/>Управляет сеансом,<br/>координирует перевод,<br/>выдаёт звук из буфера.<br/>Python · HTTP API`"]
+            Local["`**Локальный сервер LLM**<br/>Анализирует диалог<br/>и переводит реплики.<br/>QVikhr Q8 через Ollama.<br/>**Нативный API Ollama**<br/>POST /api/chat`"]
+        end
+        subgraph CONTEXT["Подготовка контекста"]
+            Aug["`**Сервис обогащения контекста**<br/>Читает **локальные файлы субтитров**<br/>и принимает встроенные субтитры.<br/>Сопоставляет версии на разных языках<br/>по времени. Возвращает подсказки<br/>с указанием источников.`"]
+        end
+        subgraph SPEECH["Обработка медиа и речи"]
+            Media["`**Обработчик медиа и речи**<br/>Читает **локальный видеофайл**<br/>или поток TorrServer.<br/>Извлекает аудио и встроенные субтитры.<br/>Распознаёт речь, различает голоса.<br/>Синтезирует перевод и сводит его с фоном.`"]
+        end
+    end
+    Catalog["`**Каталоги субтитров**<br/>Субтитры на разных языках`"]
+    Torr["`**TorrServer**<br/>Медиапоток во время загрузки видео`"]
+
+    Control -->|"Открывает сеанс<br/>и управляет просмотром"| A
+    A ==>|"Итоговая дорожка<br/>через API"| Player
+
+    A -->|"Текст и<br/>контекст"| Local
+    A -->|"Запись<br/>и чтение"| History
+    A -->|"Профили<br/>и кэш"| Data
+    A -->|"IPC · запрашивает<br/>подсказки"| Aug
+    A <-->|"↓ Анализ и синтез<br/>↑ Текст речи и время"| Media
+    Media ==>|"Сведённый звук<br/>в буфер"| A
+
+    Media -->|"Встроенные<br/>текстовые<br/>субтитры"| Aug
+    Aug -->|"Кэширует<br/>субтитры"| Data
+    Aug -->|"Ищет субтитры с разрешения клиента"| Catalog
+    Media -->|"Читает медиапоток"| Torr
+
+    style L fill:#f5f8fb,stroke:#728a9e,color:#19354e,stroke-width:2px
+    style Engine fill:#ffffff,stroke:#0b655f,color:#0b655f,stroke-width:3px
+    style OBSERVE fill:#edf2f9,stroke:#edf2f9,color:#435f7f,stroke-width:1.5px
+    style CONTROL fill:#eaf4f3,stroke:#eaf4f3,color:#09675f,stroke-width:1.5px
+    style CONTEXT fill:#f2f0fa,stroke:#f2f0fa,color:#614f87,stroke-width:1.5px
+    style SPEECH fill:#edf4f9,stroke:#edf4f9,color:#285e82,stroke-width:1.5px
+    classDef select fill:#eef4fa,stroke:#90a8bc,color:#365e7b,stroke-width:1.5px
+    class Control select
+    classDef play fill:#e7f5f1,stroke:#7db5aa,color:#09675f,stroke-width:1.5px
+    class Player play
+    classDef store fill:#ffffff,stroke:#57788e,color:#19354e,stroke-width:1.5px
+    class History,Data store
+    classDef focus fill:#0b655f,stroke:#053e3a,color:#ffffff,stroke-width:2.5px
+    class A focus
+    classDef process fill:#ffffff,stroke:#09675f,color:#19354e,stroke-width:1.5px
+    class Local process
+    classDef cog fill:#ffffff,stroke:#614f87,color:#19354e,stroke-width:1.5px
+    class Aug cog
+    classDef media fill:#ffffff,stroke:#285e82,color:#19354e,stroke-width:1.5px
+    class Media media
+    classDef neighbor fill:#f5f8fb,stroke:#6a8399,color:#19354e,stroke-width:1.5px
+    class Catalog,Torr neighbor
+
+    %% Номера связей для linkStyle отсчитываются от нуля.
+    linkStyle default stroke:#365e7b,stroke-width:2px
+    linkStyle 1,7 stroke:#0b655f,stroke-width:4px,color:#0b655f

@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg width="2880" height="2544" viewBox="0 0 2880 2544" role="img" font-family="Segoe UI, Arial, sans-serif" aria-labelledby="title descr" xmlns="http://www.w3.org/2000/svg">
+  <title id="title">C4 L3 · Компоненты сервиса обогащения контекста</title>
+  <desc id="descr">Сервис аудиоперевода задаёт условия подготовки и запрашивает подсказки для реплик. Сервис обогащения контекста читает локальные файлы субтитров и получает встроенные текстовые субтитры напрямую от обработчика медиа. Поиск в каталогах выполняется в фоне с разрешения клиента. Сервис проверяет версии, сопоставляет фразы на разных языках и сохраняет их в рабочем хранилище. Контроль доступа ограничивает подготовку и выдачу разрешённым текстом, в том числе при чтении кэша. Для интервала реплики API возвращает подсказки с источниками и расхождениями или причину их отсутствия. Сервис аудиоперевода отмечает статус запроса в трассе и без подсказок продолжает перевод по речи и истории диалога.</desc>
+  <defs>
+<marker id="edge" viewBox="0 0 15 15" markerWidth="15" markerHeight="15" refX="14" refY="7.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L14 7.5 1 14Z" fill="#365f7d" />
+    </marker>
+    <marker id="model" viewBox="0 0 15 15" markerWidth="15" markerHeight="15" refX="14" refY="7.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L14 7.5 1 14Z" fill="#655b82" />
+    </marker>
+    <marker id="spine" viewBox="0 0 15 15" markerWidth="15" markerHeight="15" refX="14" refY="7.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L14 7.5 1 14Z" fill="#0b655f" />
+    </marker>
+  </defs>
+  <g transform="scale(2)">
+    <rect x="0" y="0" width="1440" height="1272" rx="0" fill="#ffffff" stroke="none" stroke-width="1" />
+    <g id="header">
+<text x="36" y="48" fill="#0b655f" text-anchor="start" font-size="25" font-weight="700">C4 · L3</text>
+      <path d="M140 22V55" stroke="#a7c2ca" stroke-width="1.6" stroke-linejoin="round" fill="none" />
+      <text x="163" y="49" fill="#19354e" text-anchor="start" font-size="33" font-weight="700">Компоненты сервиса обогащения контекста</text>
+      <text x="1404" y="48" fill="#23435c" text-anchor="end" font-size="22" font-weight="400">Целевая архитектура · локальный режим</text>
+      <path d="M36 67H1404" stroke="#c4d4db" stroke-width="1.5" stroke-linejoin="round" fill="none" />
+    </g>
+    <g id="Aug">
+<rect x="38" y="259" width="1364" height="760" rx="12" fill="#ffffff" stroke="#0b655f" stroke-width="2.8" />
+      <rect x="55" y="240" width="337" height="38" rx="8" fill="#0b655f" stroke="none" stroke-width="1" />
+      <text x="223.5" y="266" fill="#ffffff" text-anchor="middle" font-size="21" font-weight="700">Сервис обогащения контекста</text>
+    </g>
+    <g id="section-source">
+<rect x="58" y="282" width="392" height="717" rx="10" fill="#edf2f9" stroke="none" stroke-width="1" />
+      <text x="250" y="307" fill="#435f7f" text-anchor="middle" font-size="20" font-weight="700">ПОЛУЧЕНИЕ СУБТИТРОВ</text>
+    </g>
+    <g id="section-session">
+<rect x="470" y="282" width="912" height="219" rx="10" fill="#eaf4f3" stroke="none" stroke-width="1" />
+      <text x="1093" y="318" fill="#09675f" text-anchor="middle" font-size="20" font-weight="700">СЕАНС И ВЫДАЧА ПОДСКАЗОК</text>
+    </g>
+    <g id="section-prep">
+<rect x="470" y="566" width="912" height="433" rx="10" fill="#f2f0fa" stroke="none" stroke-width="1" />
+      <text x="772" y="603" fill="#614f87" text-anchor="middle" font-size="20" font-weight="700">ПОДГОТОВКА СУБТИТРОВ И ДОСТУП К ТЕКСТУ</text>
+    </g>
+    <g id="Media">
+<rect x="76" y="88" width="470" height="104" rx="9" fill="#f5f8fb" stroke="#6a8399" stroke-width="1.9" />
+      <text x="311" y="118.7" fill="#19354e" text-anchor="middle" font-size="24" font-weight="700">Обработчик медиа и речи</text>
+      <text x="311" y="150.7" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">Извлекает встроенные субтитры</text>
+      <text x="311" y="176.1" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">из файла или потока TorrServer.</text>
+    </g>
+    <g id="A">
+<rect x="576" y="88" width="788" height="104" rx="9" fill="#f5f8fb" stroke="#6a8399" stroke-width="1.9" />
+      <text x="970" y="118.7" fill="#19354e" text-anchor="middle" font-size="24" font-weight="700">Сервис аудиоперевода</text>
+      <text x="970" y="150.7" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">Выбирает перевод и записывает статус запроса в трассу реплики.</text>
+      <text x="970" y="176.1" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">Если подсказок нет, использует речь и историю диалога.</text>
+    </g>
+    <g id="Intake">
+<rect x="76" y="340" width="348" height="142" rx="9" fill="#ffffff" stroke="#435f7f" stroke-width="1.9" />
+      <text x="250" y="377" fill="#19354e" text-anchor="middle" font-size="24" font-weight="700">Приём субтитров</text>
+      <text x="250" y="409" font-size="21" fill="#23435c" text-anchor="middle">SRT, VTT, ASS, SSA</text>
+      <text x="250" y="434.4" font-size="21" fill="#23435c" text-anchor="middle">и текст из контейнера</text>
+      <text x="250" y="459.8" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">или каталога.</text>
+    </g>
+    <g id="Api">
+<rect x="544" y="340" width="352" height="142" rx="9" fill="#0b655f" stroke="#053e3a" stroke-width="2.55" />
+      <text x="720" y="377" fill="#ffffff" text-anchor="middle" font-size="25.4" font-weight="700">API контекста</text>
+      <text x="720" y="409" fill="#ffffff" text-anchor="middle" font-size="21" font-weight="400">Принимает условия сеанса.</text>
+      <text x="720" y="434.4" fill="#ffffff" text-anchor="middle" font-size="21" font-weight="400">Возвращает подсказки или</text>
+      <text x="720" y="459.8" fill="#ffffff" text-anchor="middle" font-size="21" font-weight="400">причину их отсутствия.</text>
+    </g>
+    <g id="Hints">
+<rect x="1016" y="340" width="348" height="142" rx="9" fill="#ffffff" stroke="#09675f" stroke-width="1.9" />
+      <text x="1190" y="377" fill="#19354e" text-anchor="middle" font-size="24" font-weight="700">Подбор подсказок</text>
+      <text x="1190" y="409" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">Отмечает обращения</text>
+      <text x="1190" y="434.4" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">и признаки рода. Указывает</text>
+      <text x="1190" y="459.8" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">источники и расхождения.</text>
+    </g>
+    <g id="Search">
+<rect x="76" y="732" width="348" height="142" rx="9" fill="#ffffff" stroke="#435f7f" stroke-width="1.9" />
+      <text x="250" y="769" fill="#19354e" text-anchor="middle" font-size="24" font-weight="700">Поиск в каталогах</text>
+      <text x="250" y="801" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">В фоне ищет субтитры</text>
+      <text x="250" y="826.4" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">по фильму или эпизоду,</text>
+      <text x="250" y="851.8" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">версии монтажа и языку.</text>
+    </g>
+    <g id="Parse">
+<rect x="544" y="624" width="352" height="142" rx="9" fill="#ffffff" stroke="#614f87" stroke-width="1.9" />
+      <text x="720" y="661" fill="#19354e" text-anchor="middle" font-size="24" font-weight="700">Разбор и проверка</text>
+      <text x="720" y="693" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">Читает текст и метки времени.</text>
+      <text x="720" y="718.4" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">Проверяет язык и монтаж,</text>
+      <text x="720" y="743.8" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">отмечает дубликаты.</text>
+    </g>
+    <g id="Access">
+<rect x="1016" y="624" width="348" height="142" rx="9" fill="#ffffff" stroke="#614f87" stroke-width="1.9" />
+      <text x="1190" y="661" fill="#19354e" text-anchor="middle" font-size="24" font-weight="700">Контроль доступа к тексту</text>
+      <text x="1190" y="693" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">Проверяет доступ к фразам</text>
+      <text x="1190" y="718.4" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">и выводам из них, в том числе</text>
+      <text x="1190" y="743.8" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">при чтении кэша.</text>
+    </g>
+    <g id="Align">
+<rect x="544" y="838" width="352" height="142" rx="9" fill="#ffffff" stroke="#614f87" stroke-width="1.9" />
+      <text x="720" y="875" fill="#19354e" text-anchor="middle" font-size="24" font-weight="700">Сопоставление версий</text>
+      <text x="720" y="907" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">Связывает фразы на разных</text>
+      <text x="720" y="932.4" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">языках с учётом сдвига</text>
+      <text x="720" y="957.8" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">во времени и пропусков.</text>
+    </g>
+    <g id="Index">
+<rect x="1016" y="838" width="348" height="142" rx="9" fill="#ffffff" stroke="#614f87" stroke-width="1.9" />
+      <text x="1190" y="875" fill="#19354e" text-anchor="middle" font-size="24" font-weight="700">Индекс и кэш субтитров</text>
+      <text x="1190" y="907" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">Ищет по версии видео</text>
+      <text x="1190" y="932.4" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">и времени. Хранит язык</text>
+      <text x="1190" y="957.8" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">и источник каждой фразы.</text>
+    </g>
+    <g id="Catalog">
+<rect x="76" y="1100" width="470" height="100" rx="9" fill="#eeeeee" stroke="#757575" stroke-width="1.9" />
+      <text x="311" y="1141.4" fill="#3e4550" text-anchor="middle" font-size="24" font-weight="700">Каталоги субтитров</text>
+      <text x="311" y="1173.4" fill="#404858" text-anchor="middle" font-size="21" font-weight="400">Субтитры на разных языках</text>
+    </g>
+    <g id="Data">
+<path d="M576 1110a394 10 0 0 1 788 0 v80 a394 10 0 0 1 -788 0Z" stroke="#6a8399" stroke-width="1.8" stroke-linejoin="round" fill="#f4f8fa" />
+      <path d="M576 1110a394 10 0 0 0 788 0" stroke="#7997ab" stroke-width="1.3" stroke-linejoin="round" fill="none" />
+      <text x="970" y="1147.4" fill="#19354e" text-anchor="middle" font-size="24" font-weight="700">Рабочее хранилище</text>
+      <text x="970" y="1179.4" fill="#23435c" text-anchor="middle" font-size="21" font-weight="400">Дорожки в JSON · язык, источник и время строк</text>
+    </g>
+    <g id="MediaIntake">
+<path d="M408 193V339" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+      <rect x="222" y="207.5" width="372" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+      <text x="408" y="227.8" fill="#23435c" text-anchor="middle" font-size="20.5" font-weight="400">Встроенные текстовые субтитры</text>
+    </g>
+    <g id="AApi">
+<path d="M793 193V339" stroke="#0b655f" stroke-width="2.75" stroke-linejoin="round" fill="none" marker-end="url(#spine)" />
+      <rect x="578.5" y="207.5" width="429" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+      <text x="793" y="227.8" fill="#095c56" text-anchor="middle" font-size="20.5" font-weight="600">Задаёт условия, запрашивает подсказки</text>
+    </g>
+    <g id="ApiIntake">
+<path d="M542 411H425" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+      <rect x="428.5" y="350" width="111" height="50" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+      <text x="484" y="370.3" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">Запускает</text>
+      <text x="484" y="393.3" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">подготовку</text>
+    </g>
+    <g id="ApiHints">
+<path d="M898 411H1015" stroke="#0b655f" stroke-width="2.75" stroke-linejoin="round" fill="none" marker-end="url(#spine)" />
+      <rect x="900" y="350" width="112" height="50" rx="5" fill="#eaf4f3" stroke="none" stroke-width="1" />
+      <text x="956" y="370.3" fill="#095c56" text-anchor="middle" font-size="19" font-weight="600">Интервал</text>
+      <text x="956" y="393.3" fill="#095c56" text-anchor="middle" font-size="19" font-weight="600">реплики</text>
+    </g>
+    <g id="IntakeSearch">
+<path d="M250 483V731" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+      <rect x="136.5" y="580" width="227" height="50" rx="5" fill="#edf2f9" stroke="none" stroke-width="1" />
+      <text x="250" y="600.3" fill="#23435c" text-anchor="middle" font-size="20.5" font-weight="400">Только с разрешения</text>
+      <text x="250" y="623.3" fill="#23435c" text-anchor="middle" font-size="20.5" font-weight="400">клиента</text>
+    </g>
+    <g id="SearchCatalog">
+<path d="M250 875V1099" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+      <rect x="107" y="1043.5" width="286" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+      <text x="250" y="1063.8" fill="#23435c" text-anchor="middle" font-size="20.5" font-weight="400">Ищет и загружает субтитры</text>
+    </g>
+    <g id="IntakeParse">
+<path d="M360 483V687Q360 695 368 695H543" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+      <rect x="400" y="632" width="115" height="50" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+      <text x="457.5" y="652.3" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">Передаёт</text>
+      <text x="457.5" y="675.3" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">версии</text>
+    </g>
+    <g id="ParseAccess">
+<path d="M897 695H1015" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+      <rect x="899" y="632" width="114" height="50" rx="5" fill="#f2f0fa" stroke="none" stroke-width="1" />
+      <text x="956" y="652.3" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">Проверяет</text>
+      <text x="956" y="675.3" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">доступ</text>
+    </g>
+    <g id="ParseAlign">
+<path d="M720 767V837" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+      <rect x="606.5" y="782.5" width="227" height="27" rx="5" fill="#f2f0fa" stroke="none" stroke-width="1" />
+      <text x="720" y="802.8" fill="#23435c" text-anchor="middle" font-size="20.5" font-weight="400">Доступные фразы</text>
+    </g>
+    <g id="AlignIndex">
+<path d="M897 909H1015" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+      <rect x="901.5" y="848" width="109" height="50" rx="5" fill="#f2f0fa" stroke="none" stroke-width="1" />
+      <text x="956" y="868.3" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">Группы</text>
+      <text x="956" y="891.3" fill="#23435c" text-anchor="middle" font-size="19" font-weight="400">фраз</text>
+    </g>
+    <g id="HintsAccess">
+<path d="M1190 483V623" stroke="#0b655f" stroke-width="2.75" stroke-linejoin="round" fill="none" marker-end="url(#spine)" />
+      <rect x="1017.5" y="518.5" width="345" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+      <text x="1190" y="538.8" fill="#095c56" text-anchor="middle" font-size="20.5" font-weight="600">Запрашивает доступные фразы</text>
+    </g>
+    <g id="AccessIndex">
+<path d="M1190 767V837" stroke="#0b655f" stroke-width="2.75" stroke-linejoin="round" fill="none" marker-end="url(#spine)" />
+      <rect x="1066" y="782.5" width="248" height="27" rx="5" fill="#f2f0fa" stroke="none" stroke-width="1" />
+      <text x="1190" y="802.8" fill="#095c56" text-anchor="middle" font-size="20.5" font-weight="600">Выбирает по времени</text>
+    </g>
+    <g id="IndexData">
+<path d="M1190 981V1101" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+      <rect x="1055.5" y="1043.5" width="269" height="27" rx="5" fill="#ffffff" stroke="none" stroke-width="1" />
+      <text x="1190" y="1063.8" fill="#23435c" text-anchor="middle" font-size="20.5" font-weight="400">Записывает и читает кэш</text>
+    </g>
+    <g id="legend">
+<rect x="70" y="1228" width="34" height="24" rx="4" fill="#ffffff" stroke="#0b655f" stroke-width="1.9" />
+      <text x="117" y="1247" fill="#23435c" text-anchor="start" font-size="20.3" font-weight="400">Компонент</text>
+      <rect x="287" y="1228" width="34" height="24" rx="4" fill="#f5f8fb" stroke="#6a8399" stroke-width="1.9" />
+      <text x="334" y="1247" fill="#23435c" text-anchor="start" font-size="20.3" font-weight="400">Соседний процесс</text>
+      <rect x="572" y="1228" width="34" height="24" rx="4" fill="#eeeeee" stroke="#757575" stroke-width="1.9" />
+      <text x="619" y="1247" fill="#23435c" text-anchor="start" font-size="20.3" font-weight="400">Внешняя система</text>
+      <path d="M860 1232a17 4 0 0 1 34 0 v17 a17 4 0 0 1 -34 0Z" stroke="#6a8399" stroke-width="1.7" stroke-linejoin="round" fill="#f4f8fa" />
+      <path d="M860 1232a17 4 0 0 0 34 0" stroke="#7997ab" stroke-width="1.3" stroke-linejoin="round" fill="none" />
+      <text x="907" y="1247" fill="#23435c" text-anchor="start" font-size="20.3" font-weight="400">Хранилище</text>
+      <path d="M1085 1240h51" stroke="#365f7d" stroke-width="2.4" stroke-linejoin="round" fill="none" marker-end="url(#edge)" />
+      <text x="1147" y="1247" fill="#23435c" text-anchor="start" font-size="20.3" font-weight="400">Направление обращения</text>
+    </g>
+  </g>
+</svg>

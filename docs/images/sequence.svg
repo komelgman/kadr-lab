@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="4372" viewBox="0 0 1200 2186" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif" fill="#123451">
+<title id="title">Диаграмма последовательности уточнения реплики</title><desc id="desc">Синтетический диалог. До выбора исхода ядро проверяет перевод. При отсутствии допустимого текста диспетчер получает сообщение об отказе. Билл говорит об участке земли. При поступлении следующей реплики, истечении времени или конце потока ядро возвращается к реплике № 17. А — хороший исход, адресат установлен. Б — приемлемый исход, смысл сохранён без указания рода. В — возможная ошибка, род адресата предположен.</desc>
+<defs>
+<marker id="m315f80" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#315f80"/></marker>
+<marker id="m086562" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#086562"/></marker>
+<marker id="m70478e" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#70478e"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="2186" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<g id="diagram-heading" transform="scale(1.00000000)">
+  <rect width="1200" height="64" fill="#ffffff"/>
+  <text x="26" y="42" font-size="20" font-weight="700" fill="#0b655f">Sequence</text>
+  <path d="M139 19V48" stroke="#acc5cc" stroke-width="1.6"/>
+  <text x="159" y="43" font-size="27" font-weight="700" fill="#18354e">Диаграмма последовательности уточнения реплики</text>
+  <text x="1174" y="42" font-size="18" font-weight="400" fill="#23435c" text-anchor="end">Целевой сценарий</text>
+  <path d="M26 59H1174" stroke="#c6d6dc" stroke-width="1.5"/>
+</g>
+<text x="600" y="101" font-size="21" font-weight="500" fill="#456278" text-anchor="middle">Синтетический диалог · Уточнение адресата в разговоре об участке земли</text>
+<rect x="19" y="134" width="218" height="82" rx="9" fill="#edf4fa" stroke="#86a7be" stroke-width="1.8"/>
+<text x="128" y="166" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Медиа и речь</text>
+<text x="128" y="195" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">ASR и синтез</text>
+<path d="M128 216V2050" stroke="#acc2d2" fill="none" stroke-width="1.8" stroke-dasharray="8 6"/>
+<rect x="255" y="134" width="218" height="82" rx="9" fill="#edf4fa" stroke="#86a7be" stroke-width="1.8"/>
+<text x="364" y="166" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Диспетчер</text>
+<text x="364" y="195" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">Срок и поколение</text>
+<path d="M364 216V2050" stroke="#acc2d2" fill="none" stroke-width="1.8" stroke-dasharray="8 6"/>
+<rect x="491" y="134" width="218" height="82" rx="9" fill="#086562" stroke="#086562" stroke-width="1.8"/>
+<text x="600" y="166" font-size="21" font-weight="700" fill="#ffffff" text-anchor="middle">Ядро ReAct</text>
+<text x="600" y="195" font-size="19" font-weight="400" fill="#ffffff" text-anchor="middle">Задача № 17</text>
+<path d="M600 216V2050" stroke="#acc2d2" fill="none" stroke-width="1.8" stroke-dasharray="8 6"/>
+<rect x="727" y="134" width="218" height="82" rx="9" fill="#edf4fa" stroke="#86a7be" stroke-width="1.8"/>
+<text x="836" y="166" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Сервис контекста</text>
+<text x="836" y="195" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">Субтитры</text>
+<path d="M836 216V2050" stroke="#acc2d2" fill="none" stroke-width="1.8" stroke-dasharray="8 6"/>
+<rect x="963" y="134" width="218" height="82" rx="9" fill="#edf4fa" stroke="#86a7be" stroke-width="1.8"/>
+<text x="1072" y="166" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Локальная LLM</text>
+<text x="1072" y="195" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">Перевод реплики</text>
+<path d="M1072 216V2050" stroke="#acc2d2" fill="none" stroke-width="1.8" stroke-dasharray="8 6"/>
+<rect x="20" y="238" width="1160" height="48" rx="5" fill="#e2f3ef" stroke="none" stroke-width="1.8"/>
+<text x="42" y="270" font-size="23" font-weight="700" fill="#086562" text-anchor="start">01   Вход · Реплика № 17, 22–26 с</text>
+<text x="600" y="324" font-size="22" font-weight="600" fill="#123451" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">ASR   «I thought you’d already told him this was our lamp.»</text>
+<g class="edge" aria-label="Слова, время|и признаки голоса">
+<path d="M128 388H364" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="246.0" y="350" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Слова, время</text>
+<text x="246.0" y="376" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">и признаки голоса</text>
+</g>
+<g class="edge" aria-label="Задача, версия,|поколение и срок">
+<path d="M364 450H600" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="482.0" y="412" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Задача, версия,</text>
+<text x="482.0" y="438" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">поколение и срок</text>
+</g>
+<g class="edge" aria-label="Строки для № 17">
+<path d="M600 498H836" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="718.0" y="486" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Строки для № 17</text>
+</g>
+<g class="edge" aria-label="«…our land»">
+<path d="M836 546H600" stroke="#315f80" fill="none" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#m315f80)"/>
+<text x="718.0" y="534" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">«…our land»</text>
+</g>
+<rect x="46" y="612" width="514" height="76" rx="6" fill="#edf4fa" stroke="none" stroke-width="1.8"/>
+<text x="303" y="643" font-size="21" font-weight="600" fill="#123451" text-anchor="middle">Субтитры и история указывают на «землю».</text>
+<text x="303" y="671" font-size="21" font-weight="600" fill="#123451" text-anchor="middle">К кому относится you?</text>
+<g class="edge" aria-label="Ждать уточнения">
+<path d="M600 595H364" stroke="#315f80" fill="none" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#m315f80)"/>
+<text x="482.0" y="583" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Ждать уточнения</text>
+</g>
+<rect x="20" y="708" width="1160" height="48" rx="5" fill="#e2f3ef" stroke="none" stroke-width="1.8"/>
+<text x="42" y="740" font-size="23" font-weight="700" fill="#086562" text-anchor="start">02   Возврат к задаче · Пока ядро ждёт, анализ речи продолжается</text>
+<rect x="32" y="776" width="1136" height="268" rx="7" fill="none" stroke="#86a7be" stroke-width="1.8"/>
+<rect x="32" y="776" width="89" height="40" rx="6" fill="#edf4fa" stroke="#86a7be" stroke-width="1.8"/>
+<text x="76" y="803" font-size="20" font-weight="700" fill="#315f80" text-anchor="middle">alt</text>
+<text x="146" y="804" font-size="21" font-weight="700" fill="#123451" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Продолжение поступило вовремя</text>
+<g class="edge" aria-label="№ 18 · Тот же голос|«Liz, did you tell Max?»">
+<path d="M128 877H364" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="246.0" y="839" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">№ 18 · Тот же голос</text>
+<text x="246.0" y="865" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">«Liz, did you tell Max?»</text>
+</g>
+<g class="edge" aria-label="Сведения из № 18">
+<path d="M364 923H600" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="482.0" y="911" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Сведения из № 18</text>
+</g>
+<path d="M32 942H1168" stroke="#86a7be" fill="none" stroke-width="1.8" stroke-dasharray="8 6"/>
+<text x="52" y="976" font-size="20" font-weight="700" fill="#315f80" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">else</text>
+<text x="146" y="976" font-size="21" font-weight="700" fill="#123451" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Время ожидания истекло или поток закончился</text>
+<g class="edge" aria-label="Завершить ожидание">
+<path d="M364 1026H600" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="482.0" y="1014" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Завершить ожидание</text>
+</g>
+<rect x="640" y="612" width="514" height="76" rx="9" fill="#f4eff9" stroke="none" stroke-width="1.8"/>
+<text x="897" y="643" font-size="20" font-weight="600" fill="#70478e" text-anchor="middle">Исполнитель свободен. Диспетчер хранит</text>
+<text x="897" y="671" font-size="20" font-weight="600" fill="#70478e" text-anchor="middle">состояние задачи и срок ожидания.</text>
+<text x="600" y="1082" font-size="21" font-weight="600" fill="#123451" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Ядро сверяет версию и поколение. Для № 18 проверяет голос, обращение и связь со сценой.</text>
+<g class="edge" aria-label="Перевести с доступным контекстом">
+<path d="M600 1134H1072" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="836.0" y="1122" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Перевести с доступным контекстом</text>
+</g>
+<g class="edge" aria-label="Черновик перевода">
+<path d="M1072 1182H600" stroke="#315f80" fill="none" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#m315f80)"/>
+<text x="836.0" y="1170" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Черновик перевода</text>
+</g>
+<rect x="32" y="1206" width="1136" height="146" rx="7" fill="none" stroke="#86a7be" stroke-width="1.8"/>
+<rect x="32" y="1206" width="89" height="40" rx="6" fill="#edf4fa" stroke="#86a7be" stroke-width="1.8"/>
+<text x="76" y="1233" font-size="20" font-weight="700" fill="#315f80" text-anchor="middle">opt</text>
+<text x="146" y="1234" font-size="21" font-weight="700" fill="#123451" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Evaluator–Optimizer · Есть основание и время для одной доработки</text>
+<g class="edge" aria-label="Доработать черновик перевода">
+<path d="M600 1285H1072" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="836.0" y="1273" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Доработать черновик перевода</text>
+</g>
+<g class="edge" aria-label="Новая версия перевода">
+<path d="M1072 1334H600" stroke="#315f80" fill="none" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#m315f80)"/>
+<text x="836.0" y="1322" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Новая версия перевода</text>
+</g>
+<g aria-label="Допуск перевода">
+<rect x="32" y="1374" width="1136" height="111" rx="8" fill="#eaf6f3" stroke="#71aaa4" stroke-width="1.6"/>
+<text x="600" y="1406" font-size="22" font-weight="700" fill="#086562" text-anchor="middle">Проверить изменённый текст и выбрать допустимую версию</text>
+<text x="600" y="1438" font-size="20" text-anchor="middle">Принять исправление, если оно прошло проверку в срок.</text>
+<text x="600" y="1467" font-size="20" text-anchor="middle">При отказе или опоздании сохранить первый допустимый перевод.</text>
+<rect x="32" y="1499" width="1136" height="55" rx="7" fill="#fff1ef" stroke="#bf7370" stroke-width="1.5"/>
+<text x="53" y="1534" font-size="20" font-weight="700" fill="#883938">break</text>
+<text x="655" y="1534" font-size="20" font-weight="600" fill="#883938" text-anchor="middle">Нет допустимого текста. Ядро сообщает диспетчеру об отказе. Синтез не запускается.</text>
+</g>
+<g transform="translate(0 196)">
+<rect x="20" y="1376" width="1160" height="48" rx="5" fill="#e2f3ef" stroke="none" stroke-width="1.8"/>
+<text x="42" y="1408" font-size="23" font-weight="700" fill="#086562" text-anchor="start">03   Выбор формулировки · Один из трёх исходов для № 17</text>
+<rect x="32" y="1444" width="1136" height="78" rx="7" fill="#ebf8f0" stroke="#55a57a" stroke-width="1.8"/>
+<rect x="44" y="1454" width="58" height="58" rx="6" fill="#b5eacd" stroke="none" stroke-width="1.8"/>
+<text x="73" y="1492" font-size="26" font-weight="700" fill="#11603a" text-anchor="middle">А</text>
+<text x="126" y="1474" font-size="21" font-weight="700" fill="#123451" text-anchor="start">Обращение и история подтверждают, что Билл говорит с Лиз.</text>
+<text x="126" y="1504" font-size="21" font-weight="400" fill="#315f80" text-anchor="start">«Я думал, ты уже сказала ему, что это наша земля».</text>
+<text x="1144" y="1474" font-size="21" font-weight="700" text-anchor="end" fill="#11603a">Хороший исход</text>
+<rect x="32" y="1532" width="1136" height="78" rx="7" fill="#fffae3" stroke="#d5a623" stroke-width="1.8"/>
+<rect x="44" y="1542" width="58" height="58" rx="6" fill="#ffe58c" stroke="none" stroke-width="1.8"/>
+<text x="73" y="1580" font-size="26" font-weight="700" fill="#704c00" text-anchor="middle">Б</text>
+<text x="126" y="1562" font-size="21" font-weight="700" fill="#123451" text-anchor="start">Адресат неизвестен. Нейтральная форма сохраняет смысл.</text>
+<text x="126" y="1592" font-size="21" font-weight="400" fill="#315f80" text-anchor="start">«Я думал, он уже слышал от тебя, что земля наша».</text>
+<text x="1144" y="1562" font-size="21" font-weight="700" text-anchor="end" fill="#704c00">Приемлемый исход</text>
+<rect x="32" y="1620" width="1136" height="78" rx="7" fill="#fff1f1" stroke="#d66d73" stroke-width="1.8"/>
+<rect x="44" y="1630" width="58" height="58" rx="6" fill="#ffc9c9" stroke="none" stroke-width="1.8"/>
+<text x="73" y="1668" font-size="26" font-weight="700" fill="#99232b" text-anchor="middle">В</text>
+<text x="126" y="1650" font-size="21" font-weight="700" fill="#123451" text-anchor="start">Форма «сказала» выбрана по контексту. Подтверждения нет.</text>
+<text x="126" y="1680" font-size="21" font-weight="400" fill="#315f80" text-anchor="start">«Я думал, ты уже сказала ему, что земля наша». Род адресата предположен.</text>
+<text x="1144" y="1650" font-size="21" font-weight="700" text-anchor="end" fill="#99232b">Возможная ошибка</text>
+<rect x="20" y="1718" width="1160" height="48" rx="5" fill="#e2f3ef" stroke="none" stroke-width="1.8"/>
+<text x="42" y="1750" font-size="23" font-weight="700" fill="#086562" text-anchor="start">04   Выход · На синтез поступает только актуальная версия</text>
+<g class="edge" aria-label="Текст, голос, исходное начало и интервал,|ID, версия и поколение">
+<path d="M600 1842H128" stroke="#086562" fill="none" stroke-width="3" marker-end="url(#m086562)"/>
+<text x="364.0" y="1804" font-size="20" font-weight="600" fill="#086562" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Текст, голос, исходное начало и интервал,</text>
+<text x="364.0" y="1830" font-size="20" font-weight="600" fill="#086562" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">ID, версия и поколение</text>
+</g>
+<text x="864" y="1801" font-size="20" font-weight="500" fill="#123451" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">При перемотке диспетчер отменяет</text>
+<text x="864" y="1830" font-size="20" font-weight="500" fill="#123451" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">задачи предыдущего поколения.</text>
+<text x="600" y="1889" font-size="21" font-weight="600" fill="#123451" text-anchor="middle">При сбое перевода или синтеза клиент ставит видео на паузу и показывает причину.</text>
+<path d="M26 1920H1174" stroke="#c1d6e2" fill="none" stroke-width="2"/>
+<g class="edge" aria-label="запрос или событие">
+<path d="M34 1956H88" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="100" y="1962" font-size="19" font-weight="600" fill="#315f80" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">запрос или событие</text>
+</g>
+<g class="edge" aria-label="ответ">
+<path d="M310 1956H364" stroke="#315f80" fill="none" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#m315f80)"/>
+<text x="376" y="1962" font-size="19" font-weight="600" fill="#315f80" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">ответ</text>
+</g>
+<g class="edge" aria-label="на синтез">
+<path d="M460 1956H514" stroke="#086562" fill="none" stroke-width="3" marker-end="url(#m086562)"/>
+<text x="526" y="1962" font-size="19" font-weight="600" fill="#086562" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">на синтез</text>
+</g>
+<text x="682" y="1962" font-size="19" font-weight="700" fill="#315f80" text-anchor="start">alt / else</text>
+<text x="770" y="1962" font-size="19" font-weight="400" fill="#123451" text-anchor="start">варианты</text>
+<text x="902" y="1962" font-size="19" font-weight="700" fill="#315f80" text-anchor="start">opt</text>
+<text x="946" y="1962" font-size="19" font-weight="400" fill="#123451" text-anchor="start">по условию</text>
+</g>
+</svg>

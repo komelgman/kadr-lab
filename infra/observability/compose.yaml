@@ -1,0 +1,29 @@
+name: kadr-local
+services:
+  lgtm:
+    image: grafana/otel-lgtm:0.43.0@sha256:6e5adca86c16a083ab3b0b64a2b023e0edf2ab4aafd2135482fabc2e0e443de2
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    network_mode: none
+    environment:
+      # Without eth0 the embedded profiler cannot autodetect its own address.
+      PYROSCOPE_EXTRA_ARGS: >-
+        -distributor.ring.instance-addr=127.0.0.1
+        -query-frontend.instance-addr=127.0.0.1
+        -query-scheduler.ring.instance-addr=127.0.0.1
+        -segment-writer.lifecycler.addr=127.0.0.1
+        -overrides-exporter.ring.instance-addr=127.0.0.1
+        -memberlist.advertise-addr=127.0.0.1
+      GF_LIVE_MAX_CONNECTIONS: "0"
+      GF_AUTH_BASIC_ENABLED: "false"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /otel-lgtm/kadr/overview.json
+    volumes:
+      - ./dashboards:/otel-lgtm/kadr:ro
+      - ./provider.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/kadr.yaml:ro

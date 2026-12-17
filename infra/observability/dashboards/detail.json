@@ -1,0 +1,91 @@
+{
+  "uid": "kadr-detail",
+  "title": "Кадр   /   Трасса сеанса",
+  "tags": [
+    "Кадр",
+    "Архив"
+  ],
+  "schemaVersion": 39,
+  "timezone": "browser",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "refresh": "",
+  "editable": false,
+  "links": [
+    {
+      "type": "link",
+      "url": "/d/kadr-traces",
+      "title": "К списку сеансов",
+      "includeVars": true,
+      "keepTime": true
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "name": "batch",
+        "label": "Импорт · UTC",
+        "query": {
+          "query": "label_values(kadr_archive_sessions, batch)",
+          "refId": "batch"
+        },
+        "definition": "label_values(kadr_archive_sessions, batch)",
+        "refresh": 1,
+        "sort": 2,
+        "multi": false,
+        "includeAll": false,
+        "options": [],
+        "current": {},
+        "hide": 2
+      },
+      {
+        "type": "textbox",
+        "name": "trace",
+        "label": "Trace ID",
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "options": [],
+        "query": ""
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "traces",
+      "title": "Операции сеанса   ·   архивный повтор",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "queryType": "traceql",
+          "query": "$trace",
+          "tableType": "traces"
+        }
+      ],
+      "options": {}
+    }
+  ]
+}

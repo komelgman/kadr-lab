@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="2900" viewBox="0 0 1200 1450" role="img" aria-labelledby="title desc" font-family="Segoe UI,Arial,sans-serif" fill="#123451">
+<title id="title">Интеллектуальное ядро сервиса аудиоперевода</title><desc id="desc">Вход сверху. Контроллер выбирает одно действие и учитывает результат. Слева возврат к выбору, справа возобновление после ожидания. Оценщик может один раз вызвать Translate и проверить изменённый текст. После проверки версии на синтез поступает один принятый текст.</desc>
+<defs>
+<marker id="m315f80" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#315f80"/></marker>
+<marker id="m086562" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#086562"/></marker>
+<marker id="m70478e" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#70478e"/></marker>
+</defs>
+<rect x="0" y="0" width="1200" height="1450" rx="0" fill="#ffffff" stroke="none" stroke-width="1.8"/>
+<g id="diagram-heading" transform="scale(1.00000000)">
+  <rect width="1200" height="64" fill="#ffffff"/>
+  <text x="26" y="42" font-size="20" font-weight="700" fill="#0b655f">ReAct V5</text>
+  <path d="M134 19V48" stroke="#acc5cc" stroke-width="1.6"/>
+  <text x="154" y="43" font-size="27" font-weight="700" fill="#18354e">Интеллектуальное ядро сервиса аудиоперевода</text>
+  <text x="1174" y="42" font-size="18" font-weight="400" fill="#23435c" text-anchor="end">Целевая архитектура</text>
+  <path d="M26 59H1174" stroke="#c6d6dc" stroke-width="1.5"/>
+</g>
+<rect x="152" y="88" width="896" height="104" rx="9" fill="#edf4fa" stroke="#86a7be" stroke-width="1.8"/>
+<text x="600" y="119" font-size="24" font-weight="700" fill="#123451" text-anchor="middle">Вход контроллера</text>
+<text x="600" y="150" font-size="21" font-weight="400" fill="#123451" text-anchor="middle">Реплика и её границы, слова, признаки голоса, история сцены и субтитры</text>
+<text x="600" y="178" font-size="21" font-weight="400" fill="#123451" text-anchor="middle">Идентификатор и версия реплики, поколение сеанса и срок готовности звука</text>
+<g class="edge" aria-label="Задача и контекст">
+<path d="M600 192V250" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="620" y="228" font-size="20" font-weight="600" fill="#315f80" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Задача и контекст</text>
+</g>
+<rect x="316" y="250" width="568" height="126" rx="9" fill="#e2f3ef" stroke="#086562" stroke-width="1.8"/>
+<rect x="332" y="258" width="64" height="29" rx="5" fill="#d9eaf9" stroke="none" stroke-width="1.8"/>
+<text x="364" y="280" font-size="17" font-weight="700" fill="#315f80" text-anchor="middle">КОД</text>
+<rect x="804" y="258" width="64" height="29" rx="5" fill="#c4e9dc" stroke="none" stroke-width="1.8"/>
+<text x="836" y="280" font-size="17" font-weight="700" fill="#086562" text-anchor="middle">LLM</text>
+<text x="600" y="284" font-size="25" font-weight="700" fill="#086562" text-anchor="middle">Reason · Выбор действия</text>
+<text x="600" y="320" font-size="20" font-weight="400" fill="#123451" text-anchor="middle">Если действие одно, код запускает его сразу.</text>
+<text x="600" y="351" font-size="20" font-weight="400" fill="#123451" text-anchor="middle">Из двух или трёх допустимых действий выбирает LLM.</text>
+<g class="edge" aria-label="Выбранное действие">
+<path d="M600 376V434" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="620" y="411" font-size="20" font-weight="600" fill="#315f80" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Выбранное действие</text>
+</g>
+<rect x="150" y="434" width="900" height="174" rx="9" fill="#f4f8fc" stroke="#86a7be" stroke-width="1.8"/>
+<text x="600" y="469" font-size="23" font-weight="700" fill="#123451" text-anchor="middle">Act · Выполнение выбранного действия</text>
+<rect x="166" y="480" width="208" height="118" rx="7" fill="#ffffff" stroke="#86a7be" stroke-width="1.8"/>
+<rect x="238" y="483" width="64" height="29" rx="5" fill="#c4e9dc" stroke="none" stroke-width="1.8"/>
+<text x="270" y="505" font-size="17" font-weight="700" fill="#086562" text-anchor="middle">LLM</text>
+<text x="270" y="536" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Перевести</text>
+<text x="270" y="562" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">Подготовить</text>
+<text x="270" y="587" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">первый перевод</text>
+<rect x="386" y="480" width="208" height="118" rx="7" fill="#ffffff" stroke="#86a7be" stroke-width="1.8"/>
+<rect x="458" y="483" width="64" height="29" rx="5" fill="#c4e9dc" stroke="none" stroke-width="1.8"/>
+<text x="490" y="505" font-size="17" font-weight="700" fill="#086562" text-anchor="middle">LLM</text>
+<text x="490" y="536" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Сверка</text>
+<text x="490" y="562" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">Сопоставить речь</text>
+<text x="490" y="587" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">с субтитрами</text>
+<rect x="606" y="480" width="208" height="118" rx="7" fill="#ffffff" stroke="#86a7be" stroke-width="1.8"/>
+<rect x="678" y="483" width="64" height="29" rx="5" fill="#d9eaf9" stroke="none" stroke-width="1.8"/>
+<text x="710" y="505" font-size="17" font-weight="700" fill="#315f80" text-anchor="middle">КОД</text>
+<text x="710" y="536" font-size="18" font-weight="700" fill="#123451" text-anchor="middle">Ждать продолжения</text>
+<text x="710" y="562" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">Если фраза</text>
+<text x="710" y="587" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">оборвалась</text>
+<rect x="826" y="480" width="208" height="118" rx="7" fill="#ffffff" stroke="#86a7be" stroke-width="1.8"/>
+<rect x="898" y="483" width="64" height="29" rx="5" fill="#d9eaf9" stroke="none" stroke-width="1.8"/>
+<text x="930" y="505" font-size="17" font-weight="700" fill="#315f80" text-anchor="middle">КОД</text>
+<text x="930" y="536" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Собрать фразу</text>
+<text x="930" y="562" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">Уточнить</text>
+<text x="930" y="587" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">границы</text>
+<g class="edge" aria-label="Результат и источник">
+<path d="M600 608V666" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="620" y="644" font-size="20" font-weight="600" fill="#315f80" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Результат и источник</text>
+</g>
+<rect x="350" y="666" width="500" height="106" rx="9" fill="#e2f3ef" stroke="#086562" stroke-width="1.8"/>
+<text x="600" y="705" font-size="24" font-weight="700" fill="#086562" text-anchor="middle">Observe · Учёт результата</text>
+<text x="600" y="741" font-size="21" font-weight="400" fill="#123451" text-anchor="middle">Обновить состояние и выбрать переход</text>
+<g class="edge" aria-label="Ещё один шаг">
+<path d="M350 719H140Q128 719 128 707V325Q128 313 140 313H316" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="222" y="293" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Ещё один шаг</text>
+</g>
+<g class="edge" aria-label="Ждать">
+<path d="M850 719H964" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="907" y="705" font-size="20" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Ждать</text>
+</g>
+<rect x="964" y="666" width="216" height="106" rx="9" fill="#f4eff9" stroke="#70478e" stroke-width="1.8"/>
+<text x="1072" y="696" font-size="22" font-weight="700" fill="#70478e" text-anchor="middle">Ожидание</text>
+<text x="1072" y="726" font-size="19" font-weight="400" fill="#123451" text-anchor="middle">Задача сохранена.</text>
+<text x="1072" y="751" font-size="18" font-weight="400" fill="#123451" text-anchor="middle">Исполнитель свободен</text>
+<g class="edge" aria-label="Данные, таймер|или конец потока">
+<path d="M1072 666V325Q1072 313 1060 313H884" stroke="#70478e" fill="none" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#m70478e)"/>
+<text x="978" y="266" font-size="19" font-weight="600" fill="#70478e" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Данные, таймер</text>
+<text x="978" y="292" font-size="19" font-weight="600" fill="#70478e" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">или конец потока</text>
+</g>
+<g class="edge" aria-label="Есть перевод">
+<path d="M600 772V832" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="620" y="809" font-size="20" font-weight="600" fill="#315f80" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Есть перевод</text>
+</g>
+<rect x="316" y="832" width="568" height="108" rx="9" fill="#e2f3ef" stroke="#086562" stroke-width="1.8"/>
+<text x="600" y="866" font-size="24" font-weight="700" fill="#086562" text-anchor="middle">Evaluator–Optimizer</text>
+<text x="600" y="897" font-size="21" font-weight="400" fill="#123451" text-anchor="middle">Проверить текст. При запасе времени оценить смысл.</text>
+<text x="600" y="923" font-size="21" font-weight="400" fill="#123451" text-anchor="middle">После правки проверить результат и выбрать версию.</text>
+<g class="edge" aria-label="Только Translate, не более одного раза. Результат возвращается на проверку.">
+<path d="M316 913H272Q260 913 260 925V966Q260 978 248 978H68Q56 978 56 966V870Q56 858 68 858H316" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="156" y="894" font-size="19" font-weight="600" fill="#315f80" text-anchor="middle">Только Translate,</text>
+<text x="156" y="920" font-size="18" font-weight="600" fill="#315f80" text-anchor="middle">не более одного</text>
+<text x="156" y="944" font-size="18" font-weight="600" fill="#315f80" text-anchor="middle">раза</text>
+</g>
+<g class="edge" aria-label="Решение о допуске">
+<path d="M600 940V1000" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="620" y="977" font-size="20" font-weight="600" fill="#315f80" text-anchor="start">Решение о допуске</text>
+</g>
+<rect x="426" y="1000" width="348" height="110" rx="9" fill="#086562" stroke="#055452" stroke-width="1.8"/>
+<text x="600" y="1043" font-size="25" font-weight="700" fill="#ffffff" text-anchor="middle">Завершение</text>
+<text x="600" y="1077" font-size="20" font-weight="400" fill="#ffffff" text-anchor="middle">Сверить допуск и версию</text>
+<rect x="892" y="1000" width="280" height="110" rx="9" fill="#edf4fa" stroke="#86a7be" stroke-width="1.8"/>
+<text x="1032" y="1036" font-size="22" font-weight="700" fill="#123451" text-anchor="middle">Сбой перевода</text>
+<text x="1032" y="1066" font-size="20" font-weight="400" fill="#123451" text-anchor="middle">Передать диспетчеру</text>
+<text x="1032" y="1092" font-size="20" font-weight="400" fill="#123451" text-anchor="middle">причину остановки</text>
+<g class="edge" aria-label="Нет текста|для синтеза">
+<path d="M774 1055H892" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="833" y="1013" font-size="18" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Нет текста</text>
+<text x="833" y="1039" font-size="18" font-weight="600" fill="#315f80" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">для синтеза</text>
+</g>
+<g class="edge" aria-label="Одна актуальная версия">
+<path d="M600 1110V1170" stroke="#086562" fill="none" stroke-width="3" marker-end="url(#m086562)"/>
+<text x="620" y="1147" font-size="20" font-weight="600" fill="#086562" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">Одна актуальная версия</text>
+</g>
+<rect x="152" y="1170" width="896" height="105" rx="9" fill="#e2f3ef" stroke="#086562" stroke-width="1.8"/>
+<text x="600" y="1205" font-size="24" font-weight="700" fill="#086562" text-anchor="middle">Выход для синтеза</text>
+<text x="600" y="1235" font-size="21" font-weight="400" fill="#123451" text-anchor="middle">Текст, голос диктора, исходное время начала и интервал реплики</text>
+<text x="600" y="1262" font-size="21" font-weight="400" fill="#123451" text-anchor="middle">Идентификатор, версия и поколение сеанса</text>
+<text x="600" y="1315" font-size="21" font-weight="400" fill="#123451" text-anchor="middle">При перемотке диспетчер отменяет старую задачу. Её результат не попадает на синтез.</text>
+<path d="M26 1350H1174" stroke="#c1d6e2" fill="none" stroke-width="2"/>
+<rect x="32" y="1377" width="64" height="29" rx="5" fill="#d9eaf9" stroke="none" stroke-width="1.8"/>
+<text x="64" y="1399" font-size="17" font-weight="700" fill="#315f80" text-anchor="middle">КОД</text>
+<text x="107" y="1399" font-size="19" font-weight="500" fill="#123451" text-anchor="start">контроллер</text>
+<rect x="242" y="1377" width="64" height="29" rx="5" fill="#c4e9dc" stroke="none" stroke-width="1.8"/>
+<text x="274" y="1399" font-size="17" font-weight="700" fill="#086562" text-anchor="middle">LLM</text>
+<text x="318" y="1399" font-size="19" font-weight="500" fill="#123451" text-anchor="start">языковая модель</text>
+<g class="edge" aria-label="переход">
+<path d="M500 1393H560" stroke="#315f80" fill="none" stroke-width="2.6" marker-end="url(#m315f80)"/>
+<text x="574" y="1399" font-size="19" font-weight="600" fill="#315f80" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">переход</text>
+</g>
+<g class="edge" aria-label="возобновление">
+<path d="M673 1393H733" stroke="#70478e" fill="none" stroke-width="2.6" stroke-dasharray="8 6" marker-end="url(#m70478e)"/>
+<text x="747" y="1399" font-size="19" font-weight="600" fill="#70478e" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">возобновление</text>
+</g>
+<g class="edge" aria-label="на синтез">
+<path d="M922 1393H982" stroke="#086562" fill="none" stroke-width="3" marker-end="url(#m086562)"/>
+<text x="996" y="1399" font-size="19" font-weight="600" fill="#086562" text-anchor="start" paint-order="stroke" stroke="#fff" stroke-width="7" stroke-linejoin="round">на синтез</text>
+</g>
+</svg>

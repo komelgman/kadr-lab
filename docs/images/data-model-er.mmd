@@ -1,0 +1,20 @@
+erDiagram
+    accTitle: ER · Модель данных сеанса
+ SESSION ||--|| PROFILE_SNAPSHOT : captures
+ PROFILE_SNAPSHOT {
+   string profile_id
+   string config_hash
+   string engine_version
+   string launch_parameters
+ }
+ SESSION ||--|| SOURCE_SCOPE : binds
+ SOURCE_SCOPE ||--|{ PROCESSING_GENERATION : defines
+ SESSION ||--o{ UTTERANCE : identifies
+ PROCESSING_GENERATION ||--o{ OPERATION : traces
+ PROCESSING_GENERATION ||--o{ GENERATION_UTTERANCE : includes
+ UTTERANCE ||--|{ GENERATION_UTTERANCE : belongs
+ OPERATION ||--o{ OPERATION_UTTERANCE : processes
+ GENERATION_UTTERANCE ||--o{ OPERATION_UTTERANCE : links
+ GENERATION_UTTERANCE ||--o{ REPLICA_REVISION : produces
+ REPLICA_REVISION ||--o{ EVIDENCE : cites
+ REPLICA_REVISION ||--o{ PARTICIPANT_ROLE : specifies

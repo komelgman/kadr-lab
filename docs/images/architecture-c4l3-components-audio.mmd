@@ -1,0 +1,75 @@
+%%{init: {"layout": "dagre", "flowchart": {"padding": 12, "nodeSpacing": 42, "rankSpacing": 58, "wrappingWidth": 380, "subGraphTitleMargin": {"top": 8, "bottom": 14}}}}%%
+flowchart TB
+    accTitle: C4 L3 · Компоненты сервиса аудиоперевода · Целевая архитектура · локальный режим
+    accDescr: Диспетчер задаёт позицию и срок готовности звука. Ядро получает подсказки, выбирает перевод и передаёт текст на синтез. Обработчик возвращает сведённый звук в буфер. Клиент читает дорожку через API.
+
+    %% Лаборатория — один клиент. Цветные области внутри рамки объединяют компоненты. За рамкой — соседние контейнеры.
+    Data[("`**Рабочее хранилище**<br/>Профили и звук сеанса (PCM)`")]
+    subgraph L["Лаборатория"]
+        Control["`**Управление**<br/>Сеанс и позиция`"]
+        Player["`**Просмотр**<br/>Плеер`"]
+
+    end
+    History[("`**Хранилище диагностики**<br/>История сеансов · SQLite<br/>Выбранные записи · WAV`")]
+    subgraph A["Сервис аудиоперевода"]
+        subgraph PLAY["Управление просмотром и выдача звука"]
+            Buffer["`**Буфер и выдача озвучки**<br/>Выдаёт PCM с метками времени.<br/>После перемотки отсеивает<br/>устаревшие результаты.`"]
+            Api["`**API и управление сеансами**<br/>Принимает источники, профиль,<br/>режим и настройки записи.<br/>Python · HTTP API`"]
+            Dispatch["`**Диспетчер просмотра**<br/>Назначает сроки и приоритеты.<br/>Ведёт поколение и<br/>восстановление сеанса.`"]
+        end
+        subgraph SUPPORT["Управление моделями и история сеансов"]
+            Trace["`**Диагностика и история сеансов**<br/>Связывает операции<br/>с репликой, поколением<br/>и временем видео.`"]
+            Models["`**Управление моделями**<br/>Прогревает модели и держит<br/>их в памяти при паузе<br/>и смене серии.`"]
+        end
+        CORE["`**Интеллектуальное ядро перевода**<br/>Переводит и проверяет текст реплики с учётом контекста и срока.<br/>Поручает обработчику медиа синтез речи по проверенному тексту.<br/>Граф обработки реплики · LangGraph`"]
+    end
+    Aug["`**Сервис обогащения контекста**<br/>Сопоставляет субтитры из видео,<br/>локальных файлов и каталогов.`"]
+    Media["`**Обработчик медиа и речи**<br/>Разделяет речь и фон, распознаёт слова.<br/>Синтезирует перевод и сводит звук.`"]
+    Local["`**Локальный сервер LLM**<br/>Выбор действия · перевод · проверка<br/>**Нативный API Ollama**<br/>POST /api/chat`"]
+
+    Control -->|"Команды<br/>просмотра"| Api
+    Api ==>|"Итоговая<br/>аудиодорожка"| Player
+
+    Api -->|"Профиль"| Data
+    Buffer -->|"Звук PCM"| Data
+    Trace -->|"Запись и чтение"| History
+    Api -->|"Запрос"| Buffer
+    Buffer ==>|"Дорожка"| Api
+    Api -->|"История"| Trace
+
+    Api -->|"Передаёт команды"| Dispatch
+    Dispatch -->|"Задаёт позицию<br/>и проверяет запас звука"| Buffer
+    Dispatch -->|"Проверяет<br/>готовность"| Models
+    Dispatch -->|"Передаёт реплику, срок и поколение"| CORE
+    CORE -->|"Запрашивает подсказки"| Aug
+    CORE -->|"Акустический анализ / синтез после проверки текста"| Media
+    CORE -->|"Запросы через адаптер Ollama"| Local
+    Media ==>|"Сведённый звук с метками времени"| Buffer
+
+
+    Models -.->|"Загрузка и выгрузка моделей"| Media
+    Models -.->|"Управление через адаптер Ollama"| Local
+
+    style L fill:#f5f8fb,stroke:#728a9e,color:#19354e,stroke-width:2px
+    style A fill:#ffffff,stroke:#0b655f,color:#0b655f,stroke-width:3px
+    style PLAY fill:#eaf4f3,stroke:#eaf4f3,color:#09675f,stroke-width:1.5px
+    style SUPPORT fill:#edf2f9,stroke:#edf2f9,color:#435f7f,stroke-width:1.5px
+    classDef store fill:#ffffff,stroke:#57788e,color:#19354e,stroke-width:1.5px
+    class Data,History store
+    classDef select fill:#eef4fa,stroke:#90a8bc,color:#365e7b,stroke-width:1.5px
+    class Control select
+    classDef play fill:#e7f5f1,stroke:#7db5aa,color:#09675f,stroke-width:1.5px
+    class Player play
+    classDef process fill:#ffffff,stroke:#09675f,color:#19354e,stroke-width:1.5px
+    class Buffer,Api,Dispatch process
+    classDef monitor fill:#ffffff,stroke:#435f7f,color:#19354e,stroke-width:1.5px
+    class Trace,Models monitor
+    classDef focus fill:#0b655f,stroke:#053e3a,color:#ffffff,stroke-width:2.5px
+    class CORE focus
+    classDef neighbor fill:#f5f8fb,stroke:#6a8399,color:#19354e,stroke-width:1.5px
+    class Aug,Media,Local neighbor
+
+    %% Номера связей для linkStyle отсчитываются от нуля.
+    linkStyle default stroke:#365e7b,stroke-width:2px
+    linkStyle 1,6,15 stroke:#0b655f,stroke-width:4px,color:#0b655f
+    linkStyle 16,17 stroke:#667b8c,stroke-width:2px,color:#4e697f,stroke-dasharray:10 5

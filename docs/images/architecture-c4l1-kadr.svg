@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg width="2240" height="1912" viewBox="0 0 2240 1912" role="img" font-family="Segoe UI, Arial, sans-serif" aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="title">C4 L1 · Контекст движка · Приложение «Кадр»</title>
+  <desc id="desc">Движок переводит речь и передаёт озвучку плееру. Приложение «Кадр» выбирает источник и запускает MPV.</desc>
+  <defs>
+    <marker id="arrow" markerHeight="12" markerWidth="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L11 6L1 11Z" fill="#3d607b" />
+    </marker>
+    <marker id="result" markerHeight="14" markerWidth="14" viewBox="0 0 14 14" refX="13" refY="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L13 7L1 13Z" fill="#0b655f" />
+    </marker>
+    <marker id="back" markerHeight="12" markerWidth="12" viewBox="0 0 12 12" refX="1" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M11 1L1 6L11 11Z" fill="#3d607b" />
+    </marker>
+      <marker id="optional-arrow" markerHeight="12" markerWidth="12" viewBox="0 0 12 12" refX="11" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1L11 6L1 11Z" fill="#787878" />
+    </marker>
+  </defs>
+  <g transform="scale(2)">
+    <rect x="0" y="0" width="1120" height="956" rx="0" fill="#fff" stroke="none" stroke-width="1" />
+    <g id="heading">
+<text x="32" y="46" font-size="23" text-anchor="start" fill="#0e635e" font-weight="700">C4 · L1</text>
+      <path d="M126 23 V53" fill="none" stroke="#acc5cc" stroke-width="1.5" stroke-linejoin="round" />
+      <text x="148" y="47" font-size="30" text-anchor="start" fill="#18354e" font-weight="700">Контекст движка · Приложение «Кадр»</text>
+      <text x="1088" y="46" font-size="19" text-anchor="end" fill="#46637a" font-weight="400">Целевая архитектура</text>
+      <path d="M32 68 H1088" fill="none" stroke="#c6d6dc" stroke-width="1.3" stroke-linejoin="round" />
+    </g>
+    <g id="V" transform="translate(0 13)">
+<rect x="161" y="91" width="284" height="76" rx="38" fill="#e8f0fa" stroke="#567796" stroke-width="1.7" />
+      <circle cx="203" cy="118" r="8" stroke="#294c69" stroke-width="2.4" fill="none" />
+      <path d="M187 147v-4q0-11 12-11h8q12 0 12 11v4" fill="none" stroke="#294c69" stroke-width="2.4" stroke-linejoin="round" />
+      <text x="319" y="125" font-size="22" text-anchor="middle" fill="#18354e" font-weight="700">Зритель</text>
+      <text x="319" y="150" font-size="19" text-anchor="middle" fill="#23435c" font-weight="400">Смотрит видео</text>
+    </g>
+    <g id="K" transform="translate(0 44)">
+<rect x="128" y="265" width="350" height="108" rx="9" fill="#f5f8fb" stroke="#728a9e" stroke-width="1.8" />
+      <text x="303" y="298" font-size="23" text-anchor="middle" fill="#18354e" font-weight="700">Приложение «Кадр»</text>
+      <text x="303" y="329" font-size="19" text-anchor="middle" fill="#23435c" font-weight="400">Управляет просмотром, получает</text>
+      <text x="303" y="353" font-size="19" text-anchor="middle" fill="#23435c" font-weight="400">от движка ссылку на озвучку</text>
+    </g>
+    <g id="D" transform="translate(0 -187)">
+<rect x="642" y="482" width="350" height="136" rx="9" fill="#0b655f" stroke="#053e3a" stroke-width="3" />
+      <text x="817" y="517" font-size="23" text-anchor="middle" fill="#fff" font-weight="700">Движок аудиоперевода</text>
+      <text x="817" y="548" font-size="19" text-anchor="middle" fill="#fff" font-weight="400">Озвучка с метками времени</text>
+      <text x="817" y="572" font-size="19" text-anchor="middle" fill="#fff" font-weight="400">Потоковый перевод на русский</text>
+      <text x="817" y="596" font-size="19" text-anchor="middle" fill="#fff" font-weight="400">Контекст диалога и субтитры</text>
+    </g>
+    <g id="C" transform="translate(-103 -687)">
+<rect x="752" y="778" width="336" height="110" rx="9" fill="#e6e6e6" stroke="#787878" stroke-width="1.8" />
+      <text x="920" y="812" font-size="23" text-anchor="middle" fill="#454545" font-weight="700">Облачный сервис LLM</text>
+      <text x="920" y="843" font-size="19" text-anchor="middle" fill="#454545" font-weight="400">Возможное расширение</text>
+      <text x="920" y="867" font-size="19" text-anchor="middle" fill="#454545" font-weight="600">Вне MVP</text>
+    </g>
+    <g id="T" transform="translate(103 0)">
+<rect x="32" y="778" width="336" height="110" rx="9" fill="#f5f8fb" stroke="#728a9e" stroke-width="1.8" />
+      <text x="200" y="812" font-size="23" text-anchor="middle" fill="#18354e" font-weight="700">TorrServer</text>
+      <text x="200" y="843" font-size="19" text-anchor="middle" fill="#23435c" font-weight="400">Отдаёт медиапоток</text>
+      <text x="200" y="867" font-size="19" text-anchor="middle" fill="#23435c" font-weight="400">во время загрузки</text>
+    </g>
+    <g id="S" transform="translate(257 0)">
+<rect x="392" y="778" width="336" height="110" rx="9" fill="#f5f8fb" stroke="#728a9e" stroke-width="1.8" />
+      <text x="560" y="812" font-size="23" text-anchor="middle" fill="#18354e" font-weight="700">Каталоги субтитров</text>
+      <text x="560" y="843" font-size="19" text-anchor="middle" fill="#23435c" font-weight="400">Оригинал и переводы</text>
+      <text x="560" y="867" font-size="19" text-anchor="middle" fill="#23435c" font-weight="400">Поиск по выбору</text>
+    </g>
+    <g id="P" transform="translate(0 54)">
+<rect x="128" y="482" width="350" height="136" rx="9" fill="#f5f8fb" stroke="#728a9e" stroke-width="1.8" />
+      <text x="303" y="517" font-size="23" text-anchor="middle" fill="#18354e" font-weight="700">Проигрыватель MPV</text>
+      <text x="303" y="555" font-size="19" text-anchor="middle" fill="#23435c" font-weight="400">Читает видео из TorrServer</text>
+      <text x="303" y="579" font-size="19" text-anchor="middle" fill="#23435c" font-weight="400">и озвучку напрямую из движка</text>
+    </g>
+    <g id="legend">
+      <rect x="32" y="917" width="35" height="20" rx="10" fill="#e8f0fa" stroke="#567796" stroke-width="1.8" />
+      <text x="78" y="933" font-size="18.1" text-anchor="start" fill="#23435c" font-weight="400">Человек</text>
+      <rect x="196" y="917" width="35" height="20" rx="4" fill="#f5f8fb" stroke="#728a9e" stroke-width="1.8" />
+      <text x="242" y="933" font-size="18.1" text-anchor="start" fill="#23435c" font-weight="400">Система</text>
+      <rect x="348" y="917" width="35" height="20" rx="4" fill="#0b655f" stroke="#053e3a" stroke-width="1.8" />
+      <text x="394" y="933" font-size="18.1" text-anchor="start" fill="#23435c" font-weight="400">В фокусе</text>
+      <path d="M498 927h46" fill="none" stroke="#3d607b" stroke-width="2" marker-end="url(#arrow)" />
+      <text x="556" y="933" font-size="18.1" text-anchor="start" fill="#23435c" font-weight="400">Обращение</text>
+      <path d="M689 927h46" fill="none" stroke="#3d607b" stroke-width="2" marker-start="url(#back)" marker-end="url(#arrow)" />
+      <text x="747" y="933" font-size="18.1" text-anchor="start" fill="#23435c" font-weight="400">Обмен</text>
+      <path d="M867 927h46" fill="none" stroke="#0b655f" stroke-width="4" marker-end="url(#result)" />
+      <text x="925" y="933" font-size="18.1" text-anchor="start" fill="#0b655f" font-weight="600">Итоговый звук</text>
+    </g>
+  <g id="VK"><path d="M303 181V308" fill="none" stroke="#3d607b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <rect x="297" y="218" width="12" height="23" fill="white" /><text text-anchor="middle" font-size="18" x="303" y="236" fill="#23435c" font-weight="400">Выбирает видео и дорожку</text></g><g id="KD"><path d="M479 363H640" fill="none" stroke="#3d607b" stroke-width="2" stroke-linejoin="round" marker-start="url(#back)" marker-end="url(#arrow)" />
+      <text text-anchor="middle" font-size="16" x="560" y="311" fill="#23435c" font-weight="400">Управление</text><text text-anchor="middle" font-size="16" x="560" y="333" fill="#23435c" font-weight="400">сеансом,</text><text text-anchor="middle" font-size="16" x="560" y="355" fill="#23435c" font-weight="400">адрес озвучки</text></g><g id="KP"><path d="M303 418V535" fill="none" stroke="#3d607b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <rect x="297" y="442" width="12" height="45" fill="white" /><text text-anchor="middle" font-size="18" x="303" y="460" fill="#23435c" font-weight="400">Запускает MPV с адресами</text><text text-anchor="middle" font-size="18" x="303" y="482" fill="#23435c" font-weight="400">видео и озвучки</text></g><g id="KT"><path d="M127 363H75Q64 363 64 374V822Q64 833 75 833H134" fill="none" stroke="#3d607b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <rect x="58" y="472" width="12" height="67" fill="white" /><text text-anchor="middle" font-size="16" x="64" y="490" fill="#23435c" font-weight="400">Выбирает</text><text text-anchor="middle" font-size="16" x="64" y="512" fill="#23435c" font-weight="400">файл</text><text text-anchor="middle" font-size="16" x="64" y="534" fill="#23435c" font-weight="400">раздачи</text></g><g id="PT"><path d="M303 673V777" fill="none" stroke="#3d607b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <rect x="297" y="712" width="12" height="23" fill="white" /><text text-anchor="middle" font-size="18" x="303" y="730" fill="#23435c" font-weight="400">Читает видео</text></g><g id="DP"><path d="M670 432V593Q670 604 659 604H479" fill="none" stroke="#0b655f" stroke-width="4" marker-end="url(#result)" />
+      <text text-anchor="middle" font-size="17" x="568" y="587" fill="#08605a" font-weight="600">Озвучка по HTTP</text></g><g id="DT"><path d="M735 432V704Q735 715 724 715H418Q407 715 407 726V777" fill="none" stroke="#3d607b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <text text-anchor="middle" font-size="17" x="608" y="657" fill="#23435c" font-weight="400">Читает аудио и встроенные</text><text text-anchor="middle" font-size="17" x="608" y="679" fill="#23435c" font-weight="400">текстовые субтитры</text></g><g id="DS"><path d="M817 432V777" fill="none" stroke="#3d607b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow)" />
+      <rect x="811" y="529" width="12" height="67" fill="white" /><text text-anchor="middle" font-size="18" x="817" y="547" fill="#23435c" font-weight="400">По разрешению</text><text text-anchor="middle" font-size="18" x="817" y="569" fill="#23435c" font-weight="400">ищет и загружает</text><text text-anchor="middle" font-size="18" x="817" y="591" fill="#23435c" font-weight="400">субтитры</text></g><g id="DC"><path d="M817 293V202" fill="none" stroke="#787878" stroke-width="2" stroke-linejoin="round" marker-end="url(#optional-arrow)" />
+      <rect x="811" y="222" width="12" height="45" fill="white" /><text text-anchor="middle" font-size="17" x="817" y="240" fill="#4e555c" font-weight="400">Запрос через адаптер</text><text text-anchor="middle" font-size="17" x="817" y="262" fill="#4e555c" font-weight="400">при выборе внешней LLM</text></g></g>
+</svg>

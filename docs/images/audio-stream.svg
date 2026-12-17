@@ -1,0 +1,150 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3120" height="3100" viewBox="0 0 3120 3100" role="img" font-family="Segoe UI, Arial, sans-serif" aria-labelledby="title desc">
+  <title id="title">Data Flow · Обработка аудиопотока и формирование озвучки</title>
+  <desc id="desc">Обработчик медиа и речи читает звук, распознаёт слова, группирует их в реплики и передаёт диспетчеру. Диспетчер назначает срок и передаёт реплику контроллеру перевода. Контроллер ReAct выбирает уточнения. Готовый перевод можно вернуть переводчику на доработку. Синтезированная речь каждой реплики размещается на общей шкале с фоном и приглушённой исходной речью. Сведённый звук с метками времени поступает в буфер и выдаётся плееру одной дорожкой.</desc>
+  <g transform="scale(2)">
+    <rect width="1560" height="1550" fill="white" />
+    <text x="24" y="47.5" font-size="24" font-weight="700" fill="#08665F" xml:space="preserve">Data Flow</text>
+    <path d="M163 17 L163 58" fill="none" stroke="#CBDADD" stroke-width="2" />
+    <text x="187" y="48.75" font-size="35" font-weight="700" fill="#19364B" xml:space="preserve">Обработка аудиопотока и формирование озвучки</text>
+    <text x="1208.5" y="45" font-size="24" font-weight="600" fill="#34576D" xml:space="preserve">MVP  ·  потоковая обработка</text>
+    <path d="M24 72 L1536 72" fill="none" stroke="#CBDADD" stroke-width="1.5" />
+    <path d="M26 99 L26 284" fill="none" stroke="#477DA0" stroke-width="3" />
+    <text x="44" y="122" font-size="24" font-weight="700" fill="#19364B" xml:space="preserve">Диспетчер просмотра</text>
+    <text x="44" y="160.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">Начинает с позиции,</text>
+    <text x="44" y="188.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">которую задал клиент.</text>
+    <text x="44" y="216.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">Планирует блоки вперёд</text>
+    <text x="44" y="244.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">по мере расхода буфера</text>
+    <text x="44" y="272.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">и задаёт срок для озвучки.</text>
+    <rect x="384.875" y="97.875" width="790.5" height="91.5" rx="12.125" fill="#F6F9FA" stroke="#829CAF" stroke-width="1.75" />
+    <text x="629.25" y="134" font-size="27" font-weight="700" fill="#19364B" xml:space="preserve">Исходный аудиопоток</text>
+    <text x="472.5" y="168.75" font-size="23" font-weight="400" fill="#213F55" xml:space="preserve">Выбранная аудиодорожка из файла или потока TorrServer</text>
+    <path d="M780 190 L780 218" fill="none" stroke="#42667C" stroke-width="3" />
+    <polygon points="780,230 774,217 786,217" fill="#42667C" />
+    <rect x="1226.875" y="97.875" width="308.5" height="91.5" rx="12.125" fill="#F6F9FA" stroke="#829CAF" stroke-width="1.75" />
+    <text x="1268.5" y="133.5" font-size="25" font-weight="700" fill="#19364B" xml:space="preserve">Текст субтитров</text>
+    <text x="1334.25" y="168.25" font-size="22" font-weight="400" fill="#213F55" xml:space="preserve">Если есть</text>
+    <path d="M1381 190 L1381 218" fill="none" stroke="#42667C" stroke-width="3" />
+    <polygon points="1381,230 1375,217 1387,217" fill="#42667C" />
+    <rect x="1227" y="231" width="308.25" height="205.25" rx="11" fill="#EAF3FA" stroke="#477DA0" stroke-width="2" />
+    <text x="1243" y="266" font-size="24" font-weight="700" fill="#19364B" xml:space="preserve">Сервис обогащения</text>
+    <text x="1243" y="294" font-size="24" font-weight="700" fill="#19364B" xml:space="preserve">контекста</text>
+    <text x="1243" y="333.5" font-size="22.25" font-weight="400" fill="#213F55" xml:space="preserve">Индексирует строки</text>
+    <text x="1243" y="361.5" font-size="22.25" font-weight="400" fill="#213F55" xml:space="preserve">по мере поступления,</text>
+    <text x="1243" y="389.5" font-size="22.25" font-weight="400" fill="#213F55" xml:space="preserve">выбирает подсказки</text>
+    <text x="1243" y="417.5" font-size="22.25" font-weight="400" fill="#213F55" xml:space="preserve">по времени видео.</text>
+    <rect x="385" y="231" width="790.25" height="402.25" rx="12" fill="#EAF3FA" stroke="#477DA0" stroke-width="2" />
+    <text x="409" y="267.75" font-size="26" font-weight="700" fill="#19364B" xml:space="preserve">Обработчик медиа и речи</text>
+    <text x="956.75" y="266" font-size="21" font-weight="600" fill="#214D70" xml:space="preserve">Из звука в реплики</text>
+    <path d="M409 283 L1151 283" fill="none" stroke="#C2D6E4" stroke-width="1.5" />
+    <rect x="406" y="293" width="43.25" height="42.25" rx="21" fill="#D1E5F3" />
+    <text x="420.5" y="322" font-size="24" font-weight="700" fill="#214D70" xml:space="preserve">1</text>
+    <text x="469" y="320.5" font-size="25" font-weight="700" fill="#19364B" xml:space="preserve">Чтение и разделение звука</text>
+    <text x="469" y="351.5" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">Сохраняет незавершённую речь, чтобы не обрывать</text>
+    <text x="469" y="379" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">слова на стыке. Отделяет речь от фона.</text>
+    <path d="M409 396 L1151 396" fill="none" stroke="#C2D6E4" stroke-width="1.5" />
+    <rect x="406" y="406" width="43.25" height="42.25" rx="21" fill="#D1E5F3" />
+    <text x="420.5" y="435" font-size="24" font-weight="700" fill="#214D70" xml:space="preserve">2</text>
+    <text x="469" y="433.5" font-size="25" font-weight="700" fill="#19364B" xml:space="preserve">Распознавание речи</text>
+    <text x="469" y="464.5" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">VAD находит речь. Whisper распознаёт слова и</text>
+    <text x="469" y="492" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">их время. Анализ голоса даёт признаки говорящих.</text>
+    <path d="M409 509 L1151 509" fill="none" stroke="#C2D6E4" stroke-width="1.5" />
+    <rect x="406" y="519" width="43.25" height="42.25" rx="21" fill="#D1E5F3" />
+    <text x="420.5" y="548" font-size="24" font-weight="700" fill="#214D70" xml:space="preserve">3</text>
+    <text x="469" y="546.5" font-size="25" font-weight="700" fill="#19364B" xml:space="preserve">Сборка реплик</text>
+    <text x="469" y="577.5" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">Группирует слова по паузам, смене говорящего</text>
+    <text x="469" y="605" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">и пунктуации. Делит длинные фразы.</text>
+    <path d="M384 327 L65 327 Q56 327 56 336 L56 1221 Q56 1230 65 1230 L372 1230" fill="none" stroke="#42667C" stroke-width="2.75" />
+    <polygon points="384,1230 371,1236 371,1224" fill="#42667C" />
+    <rect x="24.75" y="429.75" width="318.75" height="134.75" rx="9.25" fill="#F6F9FA" stroke="#CBDADD" stroke-width="1.5" />
+    <text x="42" y="464" font-size="23.75" font-weight="700" fill="#19364B" xml:space="preserve">Фон и исходная речь</text>
+    <text x="42" y="500.25" font-size="21.5" font-weight="400" fill="#213F55" xml:space="preserve">Идут на сведение</text>
+    <text x="42" y="526" font-size="21.5" font-weight="400" fill="#213F55" xml:space="preserve">с исходными метками</text>
+    <text x="42" y="551.75" font-size="21.5" font-weight="400" fill="#213F55" xml:space="preserve">времени видео.</text>
+    <path d="M1381 437 L1381 829 Q1381 838 1372 838 L1188 838" fill="none" stroke="#42667C" stroke-width="2.75" />
+    <polygon points="1176,838 1189,832 1189,844" fill="#42667C" />
+    <text x="1223.25" y="790" font-size="21" font-weight="600" fill="#42667C" xml:space="preserve">Текст, язык</text>
+    <text x="1208" y="816" font-size="21" font-weight="600" fill="#42667C" xml:space="preserve">и время строк</text>
+    <path d="M780 634 L780 723" fill="none" stroke="#42667C" stroke-width="3" />
+    <polygon points="780,735 774,722 786,722" fill="#42667C" />
+    <rect x="507" y="643" width="546" height="62.25" rx="4" fill="#ffffff" />
+    <text x="780" text-anchor="middle" y="668.25" font-size="23" font-weight="600" fill="#42667C" xml:space="preserve">Диспетчер передаёт ID и время реплики,</text>
+    <text x="780" text-anchor="middle" y="695.25" font-size="23" font-weight="600" fill="#42667C" xml:space="preserve">слова, признаки голосов, поколение и срок</text>
+    <rect x="93" y="761" width="241.25" height="154.25" rx="11" fill="#F6F9FA" stroke="#829CAF" stroke-width="2" />
+    <text x="122.5" y="798.75" font-size="23" font-weight="700" fill="#19364B" xml:space="preserve">Память диалога</text>
+    <text x="147" y="835.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">Предыдущие</text>
+    <text x="112" y="863" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">реплики и сведения</text>
+    <text x="148.75" y="890.5" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">о говорящих</text>
+    <path d="M335 838 L372 838" fill="none" stroke="#42667C" stroke-width="3" />
+    <polygon points="384,838 371,844 371,832" fill="#42667C" />
+    <rect x="385" y="736" width="790.25" height="203.25" rx="12" fill="#08665F" stroke="#085850" stroke-width="2" />
+    <rect x="406" y="749" width="43.25" height="42.25" rx="21" fill="#E2F4EF" />
+    <text x="420.5" y="778" font-size="24" font-weight="700" fill="#08665F" xml:space="preserve">4</text>
+    <text x="469" y="779.5" font-size="28" font-weight="700" fill="#ffffff" xml:space="preserve">Контроллер перевода</text>
+    <text x="913.5" y="777.25" font-size="21.5" font-weight="600" fill="#E9FFFA" xml:space="preserve">Сервис аудиоперевода</text>
+    <path d="M408 800 L1152 800" fill="none" stroke="#52968F" stroke-width="1.5" />
+    <text x="409" y="833.75" font-size="23" font-weight="400" fill="#ffffff" xml:space="preserve">Сверяет реплику с историей сцены и субтитрами по времени.</text>
+    <text x="409" y="862.75" font-size="23" font-weight="400" fill="#ffffff" xml:space="preserve">В цикле ReAct уточняет контекст и переводит реплику.</text>
+    <text x="409" y="891.75" font-size="23" font-weight="400" fill="#ffffff" xml:space="preserve">Evaluator–Optimizer решает, нужна ли доработка.</text>
+    <text x="409" y="920.75" font-size="23" font-weight="400" fill="#ffffff" xml:space="preserve">Передаёт на синтез одну версию текста.</text>
+    <path d="M780 940 L780 1011" fill="none" stroke="#08665F" stroke-width="3.5" />
+    <polygon points="780,1023 774,1010 786,1010" fill="#08665F" />
+    <rect x="471" y="957.5" width="618.25" height="35.25" rx="4" fill="#ffffff" />
+    <text x="476" y="982.75" font-size="23" font-weight="600" fill="#08665F" xml:space="preserve">Проверенный текст, голос диктора и интервал реплики</text>
+    <rect x="385" y="1024" width="790.25" height="285.25" rx="12" fill="#EAF3FA" stroke="#477DA0" stroke-width="2" />
+    <text x="409" y="1060.75" font-size="26" font-weight="700" fill="#19364B" xml:space="preserve">Обработчик медиа и речи</text>
+    <text x="935" y="1059" font-size="21" font-weight="600" fill="#214D70" xml:space="preserve">Из реплик в дорожку</text>
+    <path d="M409 1076 L1151 1076" fill="none" stroke="#C2D6E4" stroke-width="1.5" />
+    <rect x="406" y="1086" width="43.25" height="42.25" rx="21" fill="#D1E5F3" />
+    <text x="420.5" y="1115" font-size="24" font-weight="700" fill="#214D70" xml:space="preserve">5</text>
+    <text x="469" y="1113.5" font-size="25" font-weight="700" fill="#19364B" xml:space="preserve">Синтез речи без фона</text>
+    <text x="469" y="1144.5" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">Озвучивает каждую реплику и подгоняет длительность</text>
+    <text x="469" y="1172" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">речи диктора под отведённый интервал.</text>
+    <path d="M409 1189 L1151 1189" fill="none" stroke="#C2D6E4" stroke-width="1.5" />
+    <rect x="406" y="1199" width="43.25" height="42.25" rx="21" fill="#D1E5F3" />
+    <text x="420.5" y="1228" font-size="24" font-weight="700" fill="#214D70" xml:space="preserve">6</text>
+    <text x="469" y="1226.5" font-size="25" font-weight="700" fill="#19364B" xml:space="preserve">Сведение по времени видео</text>
+    <text x="469" y="1257.5" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">Размещает озвучку по меткам времени. Фон продолжается</text>
+    <text x="469" y="1285" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">и в паузах. Пока звучит диктор, исходная речь тише.</text>
+    <path d="M780 1310 L780 1377" fill="none" stroke="#08665F" stroke-width="3.5" />
+    <polygon points="780,1389 774,1376 786,1376" fill="#08665F" />
+    <rect x="534" y="1324.5" width="492.25" height="35.25" rx="4" fill="#ffffff" />
+    <text x="539" y="1349.75" font-size="23" font-weight="600" fill="#08665F" xml:space="preserve">Блоки сведённого звука с метками времени</text>
+    <rect x="385" y="1390" width="790.25" height="127.25" rx="12" fill="#F6F9FA" stroke="#829CAF" stroke-width="2" />
+    <rect x="406" y="1402" width="43.25" height="42.25" rx="21" fill="#D1E5F3" />
+    <text x="420.5" y="1431" font-size="24" font-weight="700" fill="#214D70" xml:space="preserve">7</text>
+    <text x="469" y="1431.5" font-size="25" font-weight="700" fill="#19364B" xml:space="preserve">Буфер  →  API сервиса аудиоперевода  →  плеер</text>
+    <text x="469" y="1468.5" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">Буфер выдаёт соседние блоки по порядку. Плеер получает</text>
+    <text x="469" y="1496.5" font-size="22.5" font-weight="400" fill="#213F55" xml:space="preserve">по HTTP одну непрерывную дорожку.</text>
+    <rect x="1216.875" y="940.875" width="318.5" height="576.5" rx="11.125" fill="#F6F9FA" stroke="#CBDADD" stroke-width="1.75" />
+    <text x="1236" y="980" font-size="21" font-weight="600" fill="#34576D" xml:space="preserve">Пример</text>
+    <text x="1236" y="1018" font-size="24" font-weight="700" fill="#19364B" xml:space="preserve">Одна реплика</text>
+    <text x="1236" y="1047" font-size="24" font-weight="700" fill="#19364B" xml:space="preserve">на стыке двух блоков</text>
+    <text x="1278.5" y="1098.75" font-size="20" font-weight="600" fill="#42667C" xml:space="preserve">Блок 1</text>
+    <text x="1413" y="1098.75" font-size="20" font-weight="600" fill="#42667C" xml:space="preserve">Блок 2</text>
+    <rect x="1241" y="1118" width="270.25" height="21.25" rx="2" fill="#D7E1E6" />
+    <rect x="1280" y="1118" width="192.25" height="21.25" rx="2" fill="#08665F" />
+    <path d="M1376 1078 L1376 1150" fill="none" stroke="#19364B" stroke-width="2" />
+    <path d="M1376 1118 L1376 1139" fill="none" stroke="#ffffff" stroke-width="2" />
+    <text x="1260.75" y="1174" font-size="20.75" font-weight="600" fill="#19364B" xml:space="preserve">22 с</text>
+    <text x="1356.5" y="1174" font-size="20.75" font-weight="600" fill="#19364B" xml:space="preserve">24 с</text>
+    <text x="1452.75" y="1174" font-size="20.75" font-weight="600" fill="#19364B" xml:space="preserve">26 с</text>
+    <text x="1236" y="1229.25" font-size="22" font-weight="400" fill="#213F55" xml:space="preserve">Реплика звучит с 22-й</text>
+    <text x="1236" y="1257.25" font-size="22" font-weight="400" fill="#213F55" xml:space="preserve">по 26-ю секунду. Её</text>
+    <text x="1236" y="1285.25" font-size="22" font-weight="400" fill="#213F55" xml:space="preserve">переводят и озвучивают</text>
+    <text x="1236" y="1313.25" font-size="22" font-weight="400" fill="#213F55" xml:space="preserve">целиком.</text>
+    <path d="M1236 1339 L1516 1339" fill="none" stroke="#CBDADD" stroke-width="1.5" />
+    <text x="1236" y="1379.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">В первый блок попадает</text>
+    <text x="1236" y="1407.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">начало озвучки, во второй</text>
+    <text x="1236" y="1435.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">переходит остаток после</text>
+    <text x="1236" y="1463.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">24-й секунды. Диктор</text>
+    <text x="1236" y="1491.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">продолжает без повтора.</text>
+    <path d="M26 1316 L26 1515" fill="none" stroke="#477DA0" stroke-width="3" />
+    <text x="44" y="1339" font-size="24" font-weight="700" fill="#19364B" xml:space="preserve">При перемотке</text>
+    <text x="44" y="1376.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">Диспетчер начинает</text>
+    <text x="44" y="1404.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">обработку с новой</text>
+    <text x="44" y="1432.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">позиции. Буфер отсекает</text>
+    <text x="44" y="1460.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">устаревшие блоки, даже</text>
+    <text x="44" y="1488.25" font-size="21.75" font-weight="400" fill="#213F55" xml:space="preserve">если они пришли позже.</text>
+  </g>
+</svg>

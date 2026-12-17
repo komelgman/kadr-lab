@@ -1,0 +1,71 @@
+%%{init: {"layout": "dagre", "flowchart": {"padding": 12, "nodeSpacing": 42, "rankSpacing": 58, "wrappingWidth": 380, "subGraphTitleMargin": {"top": 8, "bottom": 14}}}}%%
+flowchart TB
+    accTitle: Data Flow · Потоки данных при просмотре и отладке в лаборатории · Целевая архитектура · локальная обработка
+    accDescr: Движок передаёт итоговую дорожку плееру через API. Лаборатория показывает трассу реплики и сохранённый звук этапов.
+
+    %% Стрелки направлены от источника данных к получателю. Двусторонние связи обозначают чтение и запись.
+    Video["`**Локальный видеофайл или поток TorrServer**<br/>Видео, звук, встроенные субтитры при наличии`"]
+    Files["`**Локальные файлы субтитров**<br/>Один или несколько языков · по выбору`"]
+    subgraph Engine["Движок аудиоперевода"]
+        Media["`**Обработчик медиа и речи**<br/>Выделяет речь и фон. Синтезирует перевод без фона,<br/>подгоняет его по времени и сводит итоговую дорожку.`"]
+        Aug["`**Сервис обогащения контекста**<br/>Сопоставляет фразы по времени.<br/>Указывает источники и расхождения.`"]
+        Data[("`**Рабочее хранилище**<br/>Профили и кэш`")]
+        subgraph A["Сервис аудиоперевода"]
+            Buffer["`**Буфер и выдача озвучки**<br/>Выдаёт звук по времени.<br/>После перемотки отсеивает<br/>устаревшие фрагменты.`"]
+            Manage["`**Управление сеансом, перевод и диагностика**<br/>Диспетчер планирует выдачу звука.<br/>Ядро выбирает перевод.<br/>Диагностика связывает текст и трассу<br/>с доступными записями этапов.<br/>API принимает команды и возвращает<br/>состояние сеанса.<br/>**MVP · один диктор**`"]
+            Modes["`**После MVP**<br/>Два диктора или голоса персонажей`"]
+        end
+        Local["`**Локальный сервер LLM**<br/>Анализирует диалог.<br/>Предлагает перевод.`"]
+        History[("`**Хранилище диагностики**<br/>История · SQLite<br/>Записи этапов · WAV`")]
+    end
+    subgraph L["Лаборатория"]
+        subgraph UI["Просмотр и отладка"]
+            Player["`**Просмотр**<br/>Плеер в браузере.<br/>Просмотр потока<br/>через TorrServer и MPV.`"]
+            Card["`**Отладка · карточка реплики**<br/>Отдельно доступны фон, очищенная<br/>речь оригинала и перевод без фона.<br/>Один таймкод · Solo / Mute.`"]
+        end
+    end
+
+    Video -->|"Аудиодорожка,<br/>субтитры из видео"| Media
+    Video -->|"Видеоряд"| Player
+    Files -->|"Текст, языки,<br/>метки времени"| Aug
+    Media -->|"Встроенные<br/>субтитры"| Aug
+    Aug <-->|"Дорожки · JSON"| Data
+    Manage <-->|"Профили,<br/>кэш звука"| Data
+    Media -->|"Текст, время,<br/>ID говорящих"| Manage
+    Manage -->|"Перевод, голос,<br/>интервал"| Media
+    Manage -->|"Интервал,<br/>доступ к тексту"| Aug
+    Aug -->|"Подсказки<br/>или их отсутствие"| Manage
+    Manage -->|"Текст<br/>и контекст"| Local
+    Local -->|"Гипотезы,<br/>вариант перевода"| Manage
+    Manage -->|"Позиция"| Buffer
+    Buffer -->|"Запас<br/>в секундах"| Manage
+    Media ==>|"Сведённый звук<br/>с метками времени"| Buffer
+    Buffer ==>|"Итоговая дорожка<br/>через API"| Player
+    Media -.->|"Звук этапов,<br/>если включена запись"| Manage
+    Manage -.->|"Текст, трасса<br/>и звук этапа через API"| Card
+    Manage <-->|"Трассы, метрики,<br/>ссылки на записи"| History
+    UI -->|"Источники, режим,<br/>настройки записи,<br/>реплика и этап"| Manage
+
+    style Engine fill:#f1f9f8,stroke:#08695f,color:#09675f,stroke-width:3px
+    style A fill:#f0f6fb,stroke:#365e7b,color:#19354e,stroke-width:2px
+    style L fill:#f5f8fb,stroke:#728a9e,color:#19354e,stroke-width:2px
+    style UI fill:#ffffff,stroke:#365e7b,color:#19354e,stroke-width:1.5px
+    classDef input fill:#edf4f9,stroke:#365e7b,color:#19354e,stroke-width:1.5px
+    class Video,Files input
+    classDef process fill:#ffffff,stroke:#09675f,color:#19354e,stroke-width:1.5px
+    class Media,Aug,Local process
+    classDef store fill:#ffffff,stroke:#57788e,color:#19354e,stroke-width:1.5px
+    class Data,History store
+    classDef action fill:#ffffff,stroke:#365e7b,color:#19354e,stroke-width:1.5px
+    class Buffer,Manage action
+    classDef future fill:#f4f6f8,stroke:#4e697f,color:#334c63,stroke-width:2px,stroke-dasharray:8 6
+    class Modes future
+    classDef play fill:#e7f5f1,stroke:#7db5aa,color:#09675f,stroke-width:1.5px
+    class Player play
+    classDef debug fill:#f4effb,stroke:#a995c4,color:#754397,stroke-width:1.5px
+    class Card debug
+
+    %% Номера связей для linkStyle отсчитываются от нуля.
+    linkStyle default stroke:#365e7b,stroke-width:2px
+    linkStyle 14,15 stroke:#0b655f,stroke-width:4px,color:#0b655f
+    linkStyle 16,17 stroke:#8e5bad,stroke-width:2px,color:#754397,stroke-dasharray:6 5

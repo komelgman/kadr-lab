@@ -1,0 +1,19 @@
+flowchart TB
+    accTitle: Развёртывание движка и лаборатории на Windows x64
+ subgraph Windows["Windows x64 · loopback, локальные секреты"]
+   Lab["Лаборатория"]
+   Lab --> Player["Браузер или MPV"]
+   Lab -->|HTTP| Engine["Сервис аудиоперевода · LangGraph"]
+   Engine -->|HTTP · звук| Player
+   Engine -->|IPC| Context["Сервис контекста"]
+   Engine --> SSD[("Кэш дорожек · JSON, история · SQLite, звук · WAV")]
+   Engine -->|IPC| Media["Медиа и речь<br/>HTDemucs · Whisper · Nemotron<br/>ZONOS3-Mini · сведение"]
+   Media -->|Субтитры| Context
+   Context -->|"Кэш дорожек · JSON"| SSD
+   Engine -->|HTTP| LLM["Ollama · QVikhr Q8"]
+   Media --> GPU["Общая GPU"]
+   LLM --> GPU
+ end
+ Torr["TorrServer"] -.-> Player
+ Torr -.-> Media
+ Subs["Каталоги субтитров"] -.-> Context

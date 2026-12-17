@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="1420" viewBox="0 0 1240 710" role="img" aria-labelledby="t d" font-family="Segoe UI, Arial, sans-serif">
+<title id="t">Модель данных сеанса</title><desc id="d">У сеанса один источник и один снимок профиля. С источником связано одно или несколько поколений обработки. Версия результата хранит ссылки на свидетельства и участников.</desc>
+<defs>
+<marker id="green" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#086562" /></marker>
+<marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#365f81" /></marker>
+<marker id="purple" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="11" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#765590" /></marker>
+</defs>
+<rect x="0" y="0" width="1240" height="710" rx="0" fill="#f8fbfd" stroke="none" stroke-width="1.6" />
+<g id="diagram-heading" transform="scale(1.03333333)">
+  <rect width="1200" height="64" fill="#ffffff" />
+  <text x="26" y="42" font-size="20" font-weight="700" fill="#0b655f">ER</text>
+  <path d="M76 19V48" stroke="#acc5cc" stroke-width="1.6" />
+  <text x="96" y="43" font-size="27" font-weight="700" fill="#18354e">Модель данных сеанса</text>
+  <text x="1174" y="42" font-size="18" font-weight="400" fill="#23435c" text-anchor="end">Логическая модель</text>
+  <path d="M26 59H1174" stroke="#c6d6dc" stroke-width="1.5" />
+</g>
+<rect x="36" y="81" width="320" height="158" rx="10" fill="#086562" />
+<text x="196" y="109" font-size="21" font-weight="700" fill="white" text-anchor="middle">Сеанс · ID и клиент</text>
+<rect x="46" y="119" width="300" height="30" rx="6" fill="#e6f5f2" />
+<text x="196" y="140" font-size="18" font-weight="700" fill="#086562" text-anchor="middle">Источник · 1 на сеанс</text>
+<rect x="46" y="155" width="300" height="74" rx="6" fill="#e6f5f2" />
+<text x="196" y="176" font-size="18" font-weight="700" fill="#086562" text-anchor="middle">Снимок профиля · 1 на сеанс</text>
+<text x="196" y="198" font-size="16" fill="#123451" text-anchor="middle">ID профиля · хеш настроек</text>
+<text x="196" y="219" font-size="16" fill="#123451" text-anchor="middle">движок · параметры запуска</text>
+<rect x="460.0" y="101.0" width="320" height="118" rx="10" fill="#e6f5f2" stroke="#086562" stroke-width="1.6" />
+<text x="620" y="133.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Поколение</text>
+<path d="M476.0,148.0 L764.0,148.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="620" y="174.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">сеанс · номер поколения</text>
+<text x="620" y="199.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">позиция · дорожка</text>
+<rect x="884.0" y="101.0" width="320" height="118" rx="10" fill="white" stroke="#6a8ba5" stroke-width="1.6" />
+<text x="1044" y="133.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Операция</text>
+<path d="M900.0,148.0 L1188.0,148.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="1044" y="174.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">ID · этап · попытка</text>
+<text x="1044" y="199.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">время · исход</text>
+<rect x="36.0" y="299.0" width="320" height="118" rx="10" fill="white" stroke="#6a8ba5" stroke-width="1.6" />
+<text x="196" y="331.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Реплика</text>
+<path d="M52.0,346.0 L340.0,346.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="196" y="372.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">ID · начало · конец</text>
+<text x="196" y="397.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">слова · метки голосов</text>
+<rect x="460.0" y="299.0" width="320" height="118" rx="10" fill="#e6f5f2" stroke="#086562" stroke-width="1.6" />
+<text x="620" y="331.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Реплика в поколении</text>
+<path d="M476.0,346.0 L764.0,346.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="620" y="372.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">поколение · ID реплики</text>
+<text x="620" y="397.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">роль наблюдения</text>
+<rect x="884.0" y="299.0" width="320" height="118" rx="10" fill="white" stroke="#6a8ba5" stroke-width="1.6" />
+<text x="1044" y="331.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Участие в операции</text>
+<path d="M900.0,346.0 L1188.0,346.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="1044" y="372.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">операция · поколение</text>
+<text x="1044" y="397.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">ID реплики</text>
+<rect x="36.0" y="497.0" width="320" height="118" rx="10" fill="white" stroke="#6a8ba5" stroke-width="1.6" />
+<text x="196" y="529.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Свидетельство</text>
+<path d="M52.0,544.0 L340.0,544.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="196" y="570.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">источник · цитата · время</text>
+<text x="196" y="595.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">роль · уверенность</text>
+<rect x="460.0" y="497.0" width="320" height="118" rx="10" fill="#086562" stroke="#086562" stroke-width="1.6" />
+<text x="620" y="529.0" font-size="21" font-weight="700" fill="white" text-anchor="middle">Версия результата</text>
+<path d="M476.0,544.0 L764.0,544.0" fill="none" stroke="#78aba7" stroke-width="1.2" />
+<text x="620" y="570.0" font-size="18" font-weight="400" fill="white" text-anchor="middle">реплика · номер версии</text>
+<text x="620" y="595.0" font-size="18" font-weight="400" fill="white" text-anchor="middle">перевод · статус · голос</text>
+<rect x="884.0" y="497.0" width="320" height="118" rx="10" fill="white" stroke="#6a8ba5" stroke-width="1.6" />
+<text x="1044" y="529.0" font-size="21" font-weight="700" fill="#123451" text-anchor="middle">Участник или объект</text>
+<path d="M900.0,544.0 L1188.0,544.0" fill="none" stroke="#c6dbe5" stroke-width="1.2" />
+<text x="1044" y="570.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">роль · адресат · референт</text>
+<text x="1044" y="595.0" font-size="18" font-weight="400" fill="#365f81" text-anchor="middle">признаки · основание</text>
+<path d="M356.0,134 L460.0,134" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<text x="408.0" y="124" font-size="16" font-weight="600" fill="#365f81" text-anchor="middle">1 → 1..N</text>
+<path d="M780.0,160 L884.0,160" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<text x="832.0" y="150" font-size="16" font-weight="400" fill="#365f81" text-anchor="middle">1 → 0..N</text>
+<path d="M196,239 L196,299.0" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="156" y="256.0" width="80" height="25" rx="4" fill="#f8fbfd" stroke="none" stroke-width="1.6" />
+<text x="196" y="274.0" font-size="17" font-weight="400" fill="#365f81" text-anchor="middle">1 → 0..N</text>
+<path d="M620,219.0 L620,299.0" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="580" y="246.0" width="80" height="25" rx="4" fill="#f8fbfd" stroke="none" stroke-width="1.6" />
+<text x="620" y="264.0" font-size="17" font-weight="400" fill="#365f81" text-anchor="middle">1 → 0..N</text>
+<path d="M1044,219.0 L1044,299.0" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="1004" y="246.0" width="80" height="25" rx="4" fill="#f8fbfd" stroke="none" stroke-width="1.6" />
+<text x="1044" y="264.0" font-size="17" font-weight="400" fill="#365f81" text-anchor="middle">1 → 0..N</text>
+<path d="M356.0,358 L460.0,358" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<text x="408.0" y="348" font-size="16" font-weight="600" fill="#365f81" text-anchor="middle">1 → 1..N</text>
+<path d="M780.0,358 L884.0,358" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<text x="832.0" y="348" font-size="16" font-weight="400" fill="#365f81" text-anchor="middle">1 → 0..N</text>
+<path d="M620,417.0 L620,497.0" fill="none" stroke="#086562" stroke-width="2" marker-end="url(#green)" />
+<rect x="580" y="444.0" width="80" height="25" rx="4" fill="#f8fbfd" stroke="none" stroke-width="1.6" />
+<text x="620" y="462.0" font-size="17" font-weight="400" fill="#086562" text-anchor="middle">1 → 0..N</text>
+<path d="M460.0,556 L356.0,556" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<text x="408.0" y="546" font-size="16" font-weight="400" fill="#365f81" text-anchor="middle">1 → 0..N</text>
+<path d="M780.0,556 L884.0,556" fill="none" stroke="#365f81" stroke-width="2" marker-end="url(#arrow)" />
+<text x="832.0" y="546" font-size="16" font-weight="400" fill="#365f81" text-anchor="middle">1 → 0..N</text>
+<rect x="32" y="650" width="1176" height="42" rx="10" fill="#e6f5f2" />
+<text x="620" y="677" font-size="17" font-weight="600" fill="#086562" text-anchor="middle">1 → 1..N   ·   одна или несколько записей     |     1 → 0..N   ·   ноль или несколько записей</text>
+</svg>

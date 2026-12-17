@@ -1,30 +1,107 @@
-"""Build a portable static site from reviewed Markdown and release descriptors."""
+"""Build the public documentation with relative links for GitHub Pages."""
 import json
 import math
 import os
+import posixpath
 import re
 import shutil
-from urllib.request import urlopen
-from html.parser import HTMLParser
 from html import escape
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import quote, unquote, urlsplit, urlunsplit
+from urllib.request import urlopen
+
 from markdown_it import MarkdownIt
 
 
 def check(source, path):
-    if re.search(r"(?i)file:|[A-Z]:[\\/]|\.agents-home|task-context|\[!agent-", source.replace("https://", "")):
+    # Only the documented Windows examples may contain drive letters.
+    sample = re.sub(r"C:/Media/|D:\\Kadr(?:Test|Data|Release)\b|C:\\Program Files\\Inno Setup 7\\", "", source)
+    if re.search(r"(?i)file:/|(?<!\w)[a-z]:[\\/]|\.agents(?:-home)?\b|task-context|\[!agent-|"
+                 r"AGENTS\.md|\.codex\b|otus-ai-architect|nextcloud|/Users/|\\Users\\", sample):
         raise ValueError(f"Local reference in {path}")
 
 
+def external(url):
+    return url.startswith("https://") or re.fullmatch(r"http://127\.0\.0\.1:13000(?:/d/kadr-[a-z-]+)?", url)
+
+
 class Links(HTMLParser):
-    def __init__(self, pages):
+    """Validate rendered links, including navigation and cross-page anchors."""
+
+    def __init__(self, path, pages, anchors):
         super().__init__()
-        self.pages = pages
+        self.path, self.pages, self.anchors = path, pages, anchors
+        self.destinations = set()
 
     def handle_starttag(self, tag, attrs):
         for key, url in attrs:
-            if key in ("href", "src") and not url.startswith("https://") and url not in self.pages:
-                raise ValueError(f"Unknown link: {url}")
+            if key not in ("href", "src") or external(url):
+                continue
+            parts = urlsplit(url)
+            dest = posixpath.normpath(posixpath.join(posixpath.dirname(self.path), unquote(parts.path))) if parts.path else self.path
+            if (parts.scheme or parts.netloc or dest not in self.pages or
+                    (parts.fragment and unquote(parts.fragment) not in self.anchors.get(dest, set()))):
+                raise ValueError(f"{self.path}: unknown link {url}")
+            self.destinations.add(dest)
+
+
+def relative(page, target):
+    return quote(posixpath.relpath(target, posixpath.dirname(page) or "."))
+
+
+def rewrite(root, source, target, routes, github):
+    if external(target):
+        return target
+    parts = urlsplit(target)
+    path = unquote(parts.path)
+    if parts.scheme or parts.netloc or "\\" in path or path.startswith("/"):
+        raise ValueError(f"{source}: unexpected URL {target}")
+    resolved = (source.parent / path).resolve() if path else source
+    if not resolved.is_relative_to(root) or not resolved.exists():
+        raise ValueError(f"{source}: missing or private link {target}")
+    if resolved.is_dir() and resolved / "README.md" in routes:
+        resolved /= "README.md"
+    if resolved in routes:
+        href = relative(routes[source], routes[resolved]) if path else ""
+    else:
+        name = resolved.relative_to(root).as_posix()
+        if name != "LICENSE" and not name.startswith(("src/", "infra/", "assets/", ".github/workflows/")):
+            raise ValueError(f"{source}: unpublished link {target}")
+        kind = "tree" if resolved.is_dir() else "blob"
+        href = f"{github}/{kind}/main/{quote(name)}"
+    return urlunsplit(("", "", href, parts.query, parts.fragment))
+
+
+def render(source, root, routes, github):
+    raw = source.read_text("utf-8-sig")
+    check(raw, source)
+    raw = re.sub(r"\A---\n.*?\n---\n", "", raw, count=1, flags=re.S)
+    md = MarkdownIt("commonmark", {"html": False}).enable("table")
+    tokens = md.parse(raw)
+    anchors, toc = set(), []
+    title = ""
+    for i, token in enumerate(tokens):
+        if token.type == "heading_open":
+            text = "".join(x.content for x in tokens[i+1].children if x.type in ("text", "code_inline"))
+            base = re.sub(r"[^\w\- ]", "", text.lower()).replace(" ", "-")
+            slug, n = base, 0
+            while slug in anchors:
+                n += 1
+                slug = f"{base}-{n}"
+            token.attrSet("id", slug)
+            anchors.add(slug)
+            if token.tag == "h1":
+                title = text
+            if token.tag == "h2":
+                toc.append(f'<a href="#{escape(slug)}">{escape(text)}</a>')
+        for child in token.children or []:
+            if child.type in ("link_open", "image"):
+                key = "href" if child.type == "link_open" else "src"
+                child.attrSet(key, rewrite(root, source, child.attrGet(key), routes, github))
+    body = md.renderer.render(tokens, md.options, {})
+    body = body.replace("<table>", '<div class="scroll" tabindex="0"><table>').replace("</table>", "</table></div>")
+    return title, body, anchors, "".join(toc)
 
 
 def verify_release(repo, meta):
@@ -39,12 +116,6 @@ def verify_release(repo, meta):
             raise ValueError(f"Unverified public asset: {item['name']}")
 
 
-def render(path):
-    source = path.read_text("utf8")
-    check(source, path)
-    return MarkdownIt("commonmark", {"html": False}).enable("table").render(source)
-
-
 def artwork():
     bars = []
     for i in range(100):
@@ -55,26 +126,81 @@ def artwork():
 
 
 def build(root, out, repo=None, verify=False):
+    root = root.resolve()
     repo = repo or (root/"assets/repository.txt").read_text().strip()
     if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
         raise ValueError("Invalid GitHub repository")
     github = "https://github.com/" + repo
-    out.mkdir(exist_ok=True)
-    shutil.copyfile(Path(__file__).with_name("site.css"), out/"site.css")
+    docs = root / "docs"
+    routes = {}
+    for pattern in ("*.md", "adr/*.md", "api-reference/*.md", "images/*.svg", "images/*.mmd"):
+        for path in sorted(docs.glob(pattern)):
+            name = path.relative_to(docs)
+            if path.suffix == ".md":
+                name = name.with_name("index.html") if name.name == "README.md" else name.with_suffix(".html")
+            routes[path] = name.as_posix()
+    for source, name in {
+        "infra/README.md": "install.html", "infra/setup/README.md": "setup.html",
+        "infra/observability/README.md": "monitoring.html", "src/README.md": "source.html",
+        "src/lab/README.md": "lab.html",
+    }.items():
+        if (root/source).is_file():
+            routes[root/source] = name
 
-    def page(filename, title, content):
+    records = [(json.loads(p.read_text("utf8")), p.parent) for p in (root/"assets").glob("*/release.json")]
+    for _, folder in records:
+        routes[folder/"README.md"] = folder.name + ".html"
+    pages = {"site.css", "packages.html", *routes.values()}
+    if len(pages) != len(routes) + 2:
+        raise ValueError("Duplicate output name")
+    if out.is_symlink():
+        raise ValueError("Unexpected output link")
+    out.mkdir(exist_ok=True)
+    for path in out.rglob("*"):
+        if path.is_symlink() or (path.is_file() and path.relative_to(out).as_posix() not in pages):
+            raise ValueError(f"Unexpected file in site output: {path}")
+    shutil.copyfile(Path(__file__).with_name("site.css"), out/"site.css")
+    anchors = {}
+    navigation = [("install.html", "Установка"), ("architecture.html", "Архитектура"),
+                  ("api-reference/index.html", "API"), ("load-report.html", "Испытания"),
+                  ("packages.html", "Пакеты")]
+
+    def page(filename, title, body, toc=""):
+        def url(dest):
+            return relative(filename, dest)
+        menu = "".join(f'<a href="{url(dest)}">{label}</a>' for dest, label in navigation if dest in pages)
+        sidebar = ""
+        if filename == "index.html":
+            title = "Аудиоперевод видео"
+            intro, separator, rest = body.partition("<h2")
+            body = '<div class="hero">' + artwork() + intro + '</div>' + separator + rest
+        else:
+            sidebar = f'<aside><a href="{url("index.html")}">← Все документы</a>{toc}</aside>'
         html = f"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{escape(title)} · Кадр</title><link rel="stylesheet" href="site.css"></head>
-<body><header><nav><a class="logo" href="index.html"><i>▶</i> Кадр</a>
-<a href="{github}">GitHub ↗</a></nav></header><main>{content}</main>
+<title>{escape(title)} · Кадр</title><link rel="stylesheet" href="{url('site.css')}"></head>
+<body><header><nav><a class="logo" href="{url('index.html')}"><i>▶</i> Кадр</a>{menu}
+<a href="{github}">GitHub ↗</a></nav></header><main>{sidebar}<article>{body}</article></main>
 <footer><span>Кадр · Windows x64</span><a href="{github}/releases">Все выпуски ↗</a></footer></body></html>"""
-        Links(pages).feed(html)
-        (out/filename).write_text(html, "utf8")
+        dest = out / filename
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(html, "utf8")
+
+    for source, filename in routes.items():
+        if source.is_symlink() or not source.resolve().is_relative_to(root):
+            raise ValueError(source)
+        if source.suffix != ".md":
+            data = source.read_text("utf-8-sig")
+            check(data, source)
+            if re.search(r"(?i)<(?:script|foreignObject)\b|\bon\w+\s*=|(?:href|src)\s*=\s*['\"](?!#)", data):
+                raise ValueError(f"Active content in {source}")
+            (out/filename).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, out/filename)
+        elif not source.is_relative_to(root/"assets"):
+            title, body, anchors[filename], toc = render(source, root, routes, github)
+            page(filename, title, body, toc)
 
     cards = []
-    records = [(json.loads(p.read_text("utf8")), p.parent) for p in (root/"assets").glob("*/release.json")]
-    pages = {"index.html", "site.css"} | {folder.name + ".html" for _, folder in records}
     for meta, folder in sorted(records, key=lambda pair: pair[0]["order"]):
         for field in ("title", "summary", "tag"):
             check(meta[field], folder)
@@ -93,14 +219,27 @@ def build(root, out, repo=None, verify=False):
             weight = f"{size/1e6:.1f} МБ" if size >= 1000000 else f"{size/1000:.1f} КБ"
             links.append(f'<section><a href="{url}">↓ {asset}</a> · {weight}<small>SHA-256</small><code>{digest}</code></section>')
         cards.append(f'<a class="entry" href="{name}"><b>{title} ↗</b><span>{summary}</span></a>')
-        page(name, title, '<a href="index.html">← Все компоненты</a><article>' +
-             render(folder/"README.md") + '</article><h2>Скачать</h2>' + "".join(links) +
+        _, body, anchors[name], _ = render(folder/"README.md", root, routes, github)
+        page(name, title, '<a href="packages.html">← Все пакеты</a>' + body +
+             '<h2>Файлы выпуска</h2>' + "".join(links) +
              f'<a href="{github}/releases/tag/{tag}">Выпуск {tag} ↗</a>')
-    intro = render(root/"docs/README.md")
-    if cards:
-        first, sep, rest = intro.partition("<h2>")
-        intro = first + "<h2>Пакеты и примеры</h2>" + "".join(cards) + sep + rest
-    page("index.html", "Аудиоперевод видео", artwork() + intro)
+    page("packages.html", "Пакеты и примеры", "<h1>Пакеты и примеры</h1>" + "".join(cards))
+    links_by_page = {}
+    for filename in sorted(pages):
+        if filename.endswith(".html"):
+            document = (out/filename).read_text("utf8")
+            check(document, filename)
+            parser = Links(filename, pages, anchors)
+            parser.feed(document)
+            links_by_page[filename] = parser.destinations
+    reached = set()
+    pending = {"index.html"}
+    while pending:
+        current = pending.pop()
+        reached.add(current)
+        pending.update(links_by_page.get(current, set()) - reached)
+    if pages - reached:
+        raise ValueError(f"Unlinked files: {sorted(pages - reached)}")
 
 
 if __name__ == "__main__":

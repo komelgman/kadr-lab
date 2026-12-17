@@ -1,0 +1,195 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3200" height="4446" viewBox="0 0 3200 4446" role="img" aria-labelledby="title desc" font-family="Segoe UI, Arial, sans-serif">
+  <title id="title">Диаграмма последовательности обработки аудиопотока</title>
+  <desc id="desc">Обработчик передаёт реплики диспетчеру. Диспетчер задаёт срок и передаёт задачу ядру. Анализ, перевод с синтезом и разбор очереди готовой озвучки работают параллельно. Сведение обновляется по мере готовности реплик; выдаются только непрерывные готовые блоки актуального поколения.</desc>
+  <style>text { font-variant-numeric: tabular-nums }</style>
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#356C96" />
+    </marker>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#087F75" />
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8053A6" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="3200" height="4446" rx="0" fill="white" stroke="none" stroke-width="2" />
+  <defs>
+    <marker id="arrow-async" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 L9 5 L1 9" fill="none" stroke="#8053A6" stroke-width="1.6" />
+    </marker>
+  </defs>
+  <g id="diagram-heading" transform="scale(2.66666667)">
+  <rect width="1200" height="64" fill="#ffffff"/>
+  <text x="26" y="42" font-size="20" font-weight="700" fill="#0b655f">Sequence</text>
+  <path d="M139 19V48" stroke="#acc5cc" stroke-width="1.6"/>
+  <text x="159" y="43" font-size="27" font-weight="700" fill="#18354e">Диаграмма последовательности обработки аудиопотока</text>
+  <text x="1174" y="42" font-size="18" font-weight="400" fill="#23435c" text-anchor="end">Целевая архитектура</text>
+  <path d="M26 59H1174" stroke="#c6d6dc" stroke-width="1.5"/>
+</g>
+  <g transform="translate(0 56)">
+  <text x="69" y="178" font-size="35" fill="#456278" font-weight="500">Готовые реплики сводятся по мере поступления. PAR обозначает независимые ветви. Расстояния не показывают длительность.</text>
+  <rect x="46" y="205" width="308" height="136" rx="12" fill="#EFF3F6" stroke="#8CAEB9" stroke-width="2" />
+  <text x="200" y="242" font-size="25" fill="#19384B" font-weight="700" text-anchor="middle"><tspan x="200" dy="0">Источник</tspan><tspan x="200" dy="32.0">аудио</tspan></text>
+  <text x="200" y="316" font-size="19" fill="#537083" font-weight="400" text-anchor="middle"><tspan x="200" dy="0">Файл / поток</tspan></text>
+  <path d="M 200 345 L 200 4130" fill="none" stroke="#ADC4CF" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 10" />
+  <rect x="396" y="205" width="308" height="136" rx="12" fill="#EFF3F6" stroke="#8CAEB9" stroke-width="2" />
+  <text x="550" y="242" font-size="25" fill="#19384B" font-weight="700" text-anchor="middle"><tspan x="550" dy="0">Обработчик</tspan><tspan x="550" dy="32.0">медиа и речи</tspan></text>
+  <text x="550" y="316" font-size="19" fill="#537083" font-weight="400" text-anchor="middle"><tspan x="550" dy="0">Анализ, синтез, сведение</tspan></text>
+  <path d="M 550 345 L 550 4130" fill="none" stroke="#ADC4CF" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 10" />
+  <rect x="746" y="205" width="308" height="136" rx="12" fill="#EAF6F3" stroke="#8CAEB9" stroke-width="2" />
+  <text x="900" y="242" font-size="25" fill="#19384B" font-weight="700" text-anchor="middle"><tspan x="900" dy="0">Диспетчер</tspan><tspan x="900" dy="32.0">просмотра</tspan></text>
+  <text x="900" y="316" font-size="19" fill="#537083" font-weight="400" text-anchor="middle"><tspan x="900" dy="0">Позиция, срок, поколение</tspan></text>
+  <path d="M 900 345 L 900 4130" fill="none" stroke="#ADC4CF" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 10" />
+  <rect x="1096" y="205" width="308" height="136" rx="12" fill="#0D6966" stroke="#8CAEB9" stroke-width="2" />
+  <text x="1250" y="242" font-size="25" fill="white" font-weight="700" text-anchor="middle"><tspan x="1250" dy="0">Интеллектуальное</tspan><tspan x="1250" dy="32.0">ядро</tspan></text>
+  <text x="1250" y="316" font-size="19" fill="#E0F3EF" font-weight="400" text-anchor="middle"><tspan x="1250" dy="0">Контроллер и инструменты</tspan></text>
+  <path d="M 1250 345 L 1250 4130" fill="none" stroke="#ADC4CF" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 10" />
+  <rect x="1446" y="205" width="308" height="136" rx="12" fill="#EFF3F6" stroke="#8CAEB9" stroke-width="2" />
+  <text x="1600" y="242" font-size="25" fill="#19384B" font-weight="700" text-anchor="middle"><tspan x="1600" dy="0">Сервис обогащения</tspan><tspan x="1600" dy="32.0">контекста</tspan></text>
+  <text x="1600" y="316" font-size="19" fill="#537083" font-weight="400" text-anchor="middle"><tspan x="1600" dy="0">Готовые субтитры</tspan></text>
+  <path d="M 1600 345 L 1600 4130" fill="none" stroke="#ADC4CF" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 10" />
+  <rect x="1796" y="205" width="308" height="136" rx="12" fill="#EFF3F6" stroke="#8CAEB9" stroke-width="2" />
+  <text x="1950" y="242" font-size="25" fill="#19384B" font-weight="700" text-anchor="middle"><tspan x="1950" dy="0">Локальный</tspan><tspan x="1950" dy="32.0">сервер LLM</tspan></text>
+  <text x="1950" y="316" font-size="19" fill="#537083" font-weight="400" text-anchor="middle"><tspan x="1950" dy="0">Перевод и проверка</tspan></text>
+  <path d="M 1950 345 L 1950 4130" fill="none" stroke="#ADC4CF" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 10" />
+  <rect x="2146" y="205" width="308" height="136" rx="12" fill="#EAF6F3" stroke="#8CAEB9" stroke-width="2" />
+  <text x="2300" y="242" font-size="25" fill="#19384B" font-weight="700" text-anchor="middle"><tspan x="2300" dy="0">Буфер и выдача</tspan><tspan x="2300" dy="32.0">озвучки</tspan></text>
+  <text x="2300" y="316" font-size="19" fill="#537083" font-weight="400" text-anchor="middle"><tspan x="2300" dy="0">Актуальная дорожка</tspan></text>
+  <path d="M 2300 345 L 2300 4130" fill="none" stroke="#ADC4CF" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 10" />
+  <rect x="2496" y="205" width="308" height="136" rx="12" fill="#EAF6F3" stroke="#8CAEB9" stroke-width="2" />
+  <text x="2650" y="242" font-size="25" fill="#19384B" font-weight="700" text-anchor="middle"><tspan x="2650" dy="0">API и управление</tspan><tspan x="2650" dy="32.0">сеансами</tspan></text>
+  <text x="2650" y="316" font-size="19" fill="#537083" font-weight="400" text-anchor="middle"><tspan x="2650" dy="0">HTTP-доступ к звуку</tspan></text>
+  <path d="M 2650 345 L 2650 4130" fill="none" stroke="#ADC4CF" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 10" />
+  <rect x="2846" y="205" width="308" height="136" rx="12" fill="#EFF3F6" stroke="#8CAEB9" stroke-width="2" />
+  <text x="3000" y="242" font-size="25" fill="#19384B" font-weight="700" text-anchor="middle"><tspan x="3000" dy="0">Плеер</tspan></text>
+  <text x="3000" y="316" font-size="19" fill="#537083" font-weight="400" text-anchor="middle"><tspan x="3000" dy="0">Воспроизведение</tspan></text>
+  <path d="M 3000 345 L 3000 4130" fill="none" stroke="#ADC4CF" stroke-width="2" stroke-linecap="round" stroke-dasharray="7 10" />
+  <path d="M 3000 415 L 2650 415" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="2695.0" y="368.56" width="260.0" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="2825.0" y="398.0" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="2825.0" dy="0">Читать дорожку · HTTP</tspan></text>
+  <path d="M 2650 505 L 2300 505" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="2339.5" y="458.56" width="271.0" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="2475.0" y="488.0" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="2475.0" dy="0">Следующая часть звука</tspan></text>
+  <text x="1900" y="546" font-size="22" fill="#537083" font-weight="400" text-anchor="start"><tspan x="1900" dy="0">Чтение дорожки может ожидать данные; обработка продолжается.</tspan></text>
+  <rect x="40" y="580" width="3120" height="3590" rx="14" fill="none" stroke="#9671B1" stroke-width="2.5" />
+  <rect x="65" y="595" width="3060" height="45" rx="6" fill="#F4EFFA" stroke="none" stroke-width="2" />
+  <text x="90" y="627" font-size="26" fill="#8053A6" font-weight="700" text-anchor="start"><tspan x="90" dy="0">PAR · Три независимые ветви. Каждая продолжает работу по мере готовности данных.</tspan></text>
+  <rect x="70" y="660" width="3060" height="59" rx="8" fill="#EDF4FB" stroke="none" stroke-width="2" />
+  <text x="93" y="699" font-size="29" fill="#19384B" font-weight="700" text-anchor="start"><tspan x="93" dy="0">01   Чтение и анализ</tspan></text>
+  <text x="3100" y="699" font-size="23" fill="#537083" font-weight="400" text-anchor="end"><tspan x="3100" dy="0">loop · по мере поступления</tspan></text>
+  <rect x="80" y="740" width="3040" height="650" rx="12" fill="none" stroke="#B8D7D2" stroke-width="2" />
+  <text x="105" y="774" font-size="23" fill="#087F75" font-weight="700" text-anchor="start"><tspan x="105" dy="0">loop · пока поступает аудио и активен сеанс</tspan></text>
+  <path d="M 900 855 L 550 855" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="612.5078125" y="779.12" width="224.984375" height="67.88" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="725.0" y="808.56" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="725.0" dy="0">Источник, позиция</tspan><tspan x="725.0" dy="29.44">и поколение</tspan></text>
+  <path d="M 550 935 L 200 935" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="274.5078125" y="888.56" width="200.984375" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="375.0" y="918.0" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="375.0" dy="0">Прочитать аудио</tspan></text>
+  <path d="M 200 1005 L 550 1005" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#arrow-blue)" />
+  <rect x="264.5" y="958.56" width="221.0" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="375.0" y="988.0" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="375.0" dy="0">Доступные сэмплы</tspan></text>
+  <path d="M 550 1065 L 604 1065 Q 618 1065 618 1079 L 618 1100 Q 618 1114 604 1114 L 550 1114" fill="none" stroke="#356C96" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="741.0" y="1026.12" width="298.0" height="67.88" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="890.0" y="1055.56" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="890.0" dy="0">Разделить речь и фон;</tspan><tspan x="890.0" dy="29.44">распознать слова и время</tspan></text>
+  <path d="M 550 1155 L 604 1155 Q 618 1155 618 1169 L 618 1190 Q 618 1204 604 1204 L 550 1204" fill="none" stroke="#356C96" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="747.5078125" y="1116.12" width="434.984375" height="67.88" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="965.0" y="1145.56" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="965.0" dy="0">Собрать и зарегистрировать реплики;</tspan><tspan x="965.0" dy="29.44">зафиксировать границу анализа F</tspan></text>
+  <path d="M 550 1270 L 900 1270" fill="none" stroke="#8053A6" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-async)" />
+  <rect x="574" y="1209" width="302" height="54" rx="6" fill="white" />
+  <text x="725" y="1229" font-size="23" fill="#8053A6" text-anchor="middle"><tspan x="725">ID, время, слова</tspan><tspan x="725" dy="28">и признаки голосов</tspan></text>
+  <path d="M 900 1350 L 1250 1350" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="925" y="1280" width="300" height="60" rx="6" fill="white" />
+  <text x="1075" y="1304" font-size="23" fill="#356C96" text-anchor="middle"><tspan x="1075">Реплика, версия,</tspan><tspan x="1075" dy="28">поколение и срок</tspan></text>
+  <path d="M 55 1420 L 3145 1420" fill="none" stroke="#8053A6" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 7" />
+  <rect x="70" y="1460" width="3060" height="59" rx="8" fill="#EDF4FB" stroke="none" stroke-width="2" />
+  <text x="93" y="1499" font-size="29" fill="#19384B" font-weight="700" text-anchor="start"><tspan x="93" dy="0">02   Перевод и синтез</tspan></text>
+  <text x="3100" y="1499" font-size="23" fill="#537083" font-weight="400" text-anchor="end"><tspan x="3100" dy="0">and · независимо от разбора очереди в ветви 03</tspan></text>
+  <rect x="80" y="1540" width="3040" height="1240" rx="12" fill="none" stroke="#B8D7D2" stroke-width="2" />
+  <text x="105" y="1575" font-size="23" fill="#087F75" font-weight="700" text-anchor="start"><tspan x="105" dy="0">loop · по поступающим репликам</tspan></text>
+  <text x="1050" y="1575" font-size="22" fill="#537083" font-weight="400" text-anchor="start"><tspan x="1050" dy="0">Контроллер, память и инструменты свёрнуты в ядро; доступ проверяется кодом.</tspan></text>
+  <path d="M 1250 1650 L 1600 1650" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="1312.0" y="1603.56" width="226.0" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="1425.0" y="1633.0" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="1425.0" dy="0">Строки по времени</tspan></text>
+  <path d="M 1600 1725 L 1250 1725" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#arrow-blue)" />
+  <rect x="1285.0" y="1678.56" width="280.0" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="1425.0" y="1708.0" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="1425.0" dy="0">Подсказки с источником</tspan></text>
+  <path d="M 1250 1820 L 1950 1820" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="1300.0" y="1773.56" width="600.0" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="1600.0" y="1803.0" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="1600.0" dy="0">Перевести реплику с учётом контекста</tspan></text>
+  <path d="M 1950 1890 L 1250 1890" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#arrow-blue)" />
+  <rect x="1461.5" y="1843.56" width="277.0" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="1600.0" y="1873.0" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="1600.0" dy="0">Вариант русского текста</tspan></text>
+  <rect x="1010" y="1904" width="1180" height="45" rx="9" fill="#F4EFFA"/>
+  <text x="1600" y="1934" font-size="23" font-weight="600" text-anchor="middle" fill="#674382">Evaluator–Optimizer · Проверка правил и, если хватает времени, оценка смысла</text>
+  <rect x="1010" y="1960" width="1180" height="150" rx="12" fill="none" stroke="#765590" stroke-width="2" stroke-dasharray="8 5"/>
+  <rect x="1027" y="1968" width="732" height="34" rx="5" fill="white"/>
+  <text x="1041" y="1993" font-size="23" font-weight="700" fill="#765590">opt · Есть основание и время для доработки</text>
+  <path d="M 1250 2049 L 1950 2049" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <rect x="1320" y="2007" width="560" height="36" rx="6" fill="white"/>
+  <text x="1600" y="2033" font-size="23" fill="#356C96" text-anchor="middle">Повторить Translate один раз с черновиком</text>
+  <path d="M 1950 2098 L 1250 2098" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#arrow-blue)"/>
+  <rect x="1430" y="2056" width="340" height="35" rx="6" fill="white"/>
+  <text x="1600" y="2082" font-size="23" fill="#356C96" text-anchor="middle">Ответ переводчика</text>
+  <rect x="1010" y="2122" width="1180" height="63" rx="9" fill="#F4EFFA"/>
+  <text x="1600" y="2147" font-size="22" fill="#674382" font-weight="600" text-anchor="middle">Изменённый текст проходит обязательные проверки и повторную оценку модели.</text>
+  <text x="1600" y="2174" font-size="22" fill="#674382" text-anchor="middle">Если он не принят в срок, остаётся первый допустимый вариант. Без допуска синтез не запускается.</text>
+  <path d="M 1250 2230 L 1304 2230 Q 1318 2230 1318 2244 L 1318 2265 Q 1318 2279 1304 2279 L 1250 2279" fill="none" stroke="#356C96" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="1477.0" y="2191.12" width="256.0" height="67.88" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="1605.0" y="2220.56" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="1605.0" dy="0">Код: длительность,</tspan><tspan x="1605.0" dy="29.44">актуальность и допуск</tspan></text>
+  <path d="M 1250 2370 L 550 2370" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="692.0078125" y="2294.12" width="415.984375" height="67.88" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="900.0" y="2323.56" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="900.0" dy="0">Через интерфейс инструментов:</tspan><tspan x="900.0" dy="29.44">проверенный текст, голос и интервал</tspan></text>
+  <path d="M 550 2445 L 604 2445 Q 618 2445 618 2459 L 618 2480 Q 618 2494 604 2494 L 550 2494" fill="none" stroke="#356C96" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="737.5" y="2406.12" width="305.0" height="67.88" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="890.0" y="2435.56" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="890.0" dy="0">Один вызов TTS: весь текст</tspan><tspan x="890.0" dy="29.44">подготовленной реплики</tspan></text>
+  <path d="M 550 2540 L 604 2540 Q 618 2540 618 2554 L 618 2575 Q 618 2589 604 2589 L 550 2589" fill="none" stroke="#356C96" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="706.0" y="2530.56" width="368.0" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="890.0" y="2560.0" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="890.0" dy="0">Подогнать длительность озвучки</tspan></text>
+  <path d="M 550 2635 L 604 2635 Q 618 2635 618 2649 L 618 2670 Q 618 2684 604 2684 L 550 2684" fill="none" stroke="#8053A6" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-async)" />
+  <rect x="777.4921875" y="2596.12" width="385.015625" height="67.88" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="970.0" y="2625.56" font-size="23" fill="#8053A6" font-weight="400" text-anchor="middle"><tspan x="970.0" dy="0">В очередь сведения: готовый звук,</tspan><tspan x="970.0" dy="29.44">ID, интервал и поколение</tspan></text>
+  <path d="M 550 2730 L 1250 2730" fill="none" stroke="#356C96" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="10 7" marker-end="url(#arrow-blue)" />
+  <rect x="655.0234375" y="2683.56" width="489.953125" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="900.0" y="2713.0" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="900.0" dy="0">Результат синтеза; ждать сведения не нужно</tspan></text>
+  <path d="M 55 2820 L 3145 2820" fill="none" stroke="#8053A6" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 7" />
+  <rect x="70" y="2860" width="3060" height="59" rx="8" fill="#EDF4FB" stroke="none" stroke-width="2" />
+  <text x="93" y="2899" font-size="29" fill="#19384B" font-weight="700" text-anchor="start"><tspan x="93" dy="0">03   Очередь готовой озвучки → сведение → выдача</tspan></text>
+  <text x="3100" y="2899" font-size="23" fill="#537083" font-weight="400" text-anchor="end"><tspan x="3100" dy="0">and · работает одновременно с ветвями 01 и 02</tspan></text>
+  <rect x="80" y="2940" width="3040" height="1190" rx="12" fill="none" stroke="#B8D7D2" stroke-width="2" />
+  <text x="105" y="2975" font-size="23" fill="#087F75" font-weight="700" text-anchor="start"><tspan x="105" dy="0">loop · разбирать готовые результаты, пока активен сеанс</tspan></text>
+  <text x="105" y="3012" font-size="22" fill="#537083" font-weight="400" text-anchor="start"><tspan x="105" dy="0">Очередь — внутреннее состояние обработчика. Пробуждение: готовая озвучка или продвижение анализа.</tspan></text>
+  <path d="M 550 3070 L 604 3070 Q 618 3070 618 3084 L 618 3105 Q 618 3119 604 3119 L 550 3119" fill="none" stroke="#356C96" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="809.515625" y="3031.12" width="430.96875" height="67.88" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="1025.0" y="3060.56" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="1025.0" dy="0">Забрать очередной готовый результат;</tspan><tspan x="1025.0" dy="29.44">если изменений нет — ожидать</tspan></text>
+  <path d="M 550 3170 L 604 3170 Q 618 3170 618 3184 L 618 3205 Q 618 3219 604 3219 L 550 3219" fill="none" stroke="#356C96" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="737.0" y="3131.12" width="576.0" height="67.88" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="1025.0" y="3160.56" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="1025.0" dy="0">Проверить поколение и ID;</tspan><tspan x="1025.0" dy="29.44">разместить звук по времени, не по порядку прихода</tspan></text>
+  <path d="M 550 3270 L 604 3270 Q 618 3270 618 3284 L 618 3305 Q 618 3319 604 3319 L 550 3319" fill="none" stroke="#356C96" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="783.0" y="3231.12" width="484.0" height="67.88" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="1025.0" y="3260.56" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="1025.0" dy="0">Обновить сведение с фоном;</tspan><tspan x="1025.0" dy="29.44">сохранить готовый хвост за границей блока</tspan></text>
+  <rect x="95" y="3360" width="3010" height="620" rx="12" fill="#EAF6F3" stroke="#9ECBC2" stroke-width="2" />
+  <text x="120" y="3401" font-size="27" fill="#087F75" font-weight="700" text-anchor="start"><tspan x="120" dy="0">opt · Следующий непрерывный блок готов к выдаче</tspan></text>
+  <text x="120" y="3440" font-size="23" fill="#087F75" font-weight="400" text-anchor="start"><tspan x="120" dy="0">Анализ подтверждён до конца блока. Готовы все влияющие реплики. Пропусков до границы R нет.</tspan></text>
+  <path d="M 550 3540 L 2300 3540" fill="none" stroke="#087F75" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+  <rect x="1148.0" y="3493.56" width="554.0" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="1425.0" y="3523.0" font-size="23" fill="#087F75" font-weight="400" text-anchor="middle"><tspan x="1425.0" dy="0">Готовый блок: сведённый звук, время и поколение</tspan></text>
+  <path d="M 2300 3630 L 2354 3630 Q 2368 3630 2368 3644 L 2368 3665 Q 2368 3679 2354 3679 L 2300 3679" fill="none" stroke="#356C96" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow-blue)" />
+  <rect x="2495.0" y="3591.12" width="310.0" height="67.88" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="2650.0" y="3620.56" font-size="23" fill="#356C96" font-weight="400" text-anchor="middle"><tspan x="2650.0" dy="0">Принять только актуальное</tspan><tspan x="2650.0" dy="29.44">поколение</tspan></text>
+  <path d="M 2300 3790 L 2650 3790" fill="none" stroke="#087F75" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+  <rect x="2320.5" y="3743.56" width="309.0" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="2475.0" y="3773.0" font-size="23" fill="#087F75" font-weight="400" text-anchor="middle"><tspan x="2475.0" dy="0">Следующая часть дорожки</tspan></text>
+  <path d="M 2650 3890 L 3000 3890" fill="none" stroke="#087F75" stroke-width="3.2" stroke-linecap="round" marker-end="url(#arrow-teal)" />
+  <rect x="2745.5" y="3843.56" width="159.0" height="38.44" rx="6" fill="white" stroke="none" stroke-width="2" />
+  <text x="2825.0" y="3873.0" font-size="23" fill="#087F75" font-weight="400" text-anchor="middle"><tspan x="2825.0" dy="0">Звук по HTTP</tspan></text>
+  <text x="120" y="3945" font-size="23" fill="#087F75" font-weight="400" text-anchor="start"><tspan x="120" dy="0">Подтверждённая пауза выдаётся с фоном. Хвост одной озвучки используется в следующем блоке без повторного TTS.</tspan></text>
+  <text x="105" y="4030" font-size="23" fill="#537083" font-weight="400" text-anchor="start"><tspan x="105" dy="0">Если ранняя реплика ещё не готова, поздняя остаётся на временной шкале; выдача не перескакивает через пробел.</tspan></text>
+  <text x="105" y="4070" font-size="23" fill="#537083" font-weight="400" text-anchor="start"><tspan x="105" dy="0">После каждой итерации снова проверяются очередь и готовность следующего блока — завершения всего перевода не ждём.</tspan></text>
+  <path d="M 55 4210 L 3145 4210" fill="none" stroke="#ADC4CF" stroke-width="2" stroke-linecap="round" />
+  <text x="55" y="4252" font-size="23" fill="#537083" font-weight="400" text-anchor="start"><tspan x="55" dy="0">Синяя сплошная — вызов; синий пунктир — результат; зелёная — готовый звук; фиолетовая открытая — асинхронная передача.</tspan></text>
+  <text x="55" y="4295" font-size="23" fill="#8053A6" font-weight="400" text-anchor="start"><tspan x="55" dy="0">PAR обозначает независимое продвижение ветвей. Вызовы моделей могут по очереди занимать GPU.</tspan></text>
+  <text x="55" y="4338" font-size="23" fill="#537083" font-weight="400" text-anchor="start"><tspan x="55" dy="0">При отказе обязательного этапа клиент приостанавливает просмотр. После восстановления выдача продолжается с сохранённой позиции.</tspan></text>
+  </g>
+</svg>

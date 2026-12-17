@@ -1,0 +1,1818 @@
+{
+  "uid": "kadr-playback",
+  "title": "Кадр   /   Архив просмотра · Паузы и запас",
+  "tags": [
+    "Кадр",
+    "Архив"
+  ],
+  "schemaVersion": 39,
+  "timezone": "browser",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "refresh": "",
+  "editable": false,
+  "links": [
+    {
+      "type": "link",
+      "url": "/d/kadr-replay",
+      "title": "Производительность",
+      "includeVars": true,
+      "keepTime": true,
+      "icon": "external link"
+    },
+    {
+      "type": "link",
+      "url": "/d/kadr-traces",
+      "title": "Сбои и трассы",
+      "includeVars": true,
+      "keepTime": true,
+      "icon": "external link"
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "name": "batch",
+        "label": "Выгрузка · UTC",
+        "query": {
+          "query": "label_values(kadr_archive_sessions, batch)",
+          "refId": "batch"
+        },
+        "definition": "label_values(kadr_archive_sessions, batch)",
+        "refresh": 1,
+        "sort": 2,
+        "multi": false,
+        "includeAll": false,
+        "options": [],
+        "current": {}
+      },
+      {
+        "type": "query",
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "name": "archive",
+        "label": "Сеанс №",
+        "query": {
+          "query": "label_values(kadr_archive_session{batch=\"$batch\"}, archive)",
+          "refId": "arc"
+        },
+        "definition": "label_values(kadr_archive_session{batch=\"$batch\"}, archive)",
+        "refresh": 1,
+        "sort": 1,
+        "multi": false,
+        "includeAll": false,
+        "options": [],
+        "current": {}
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 22,
+      "title": "",
+      "type": "text",
+      "transparent": true,
+      "options": {
+        "mode": "markdown",
+        "content": "**АРХИВ  ·  Сеанс ${archive}**　Вверху указано время выгрузки. **Просмотр** расходует запас звука, **озвучка** его пополняет. 1× — секунда фильма за секунду работы."
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 2
+      }
+    },
+    {
+      "id": 21,
+      "title": "Тип сеанса",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_measurement{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 22
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#C6D1E3"
+          },
+          "noValue": "—",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Трасса движка"
+                },
+                "1": {
+                  "text": "Оценка MPV"
+                },
+                "2": {
+                  "text": "Имитация MPV"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "description": "На стенде контроллер читает реальный звук с имитацией плеера. Для замеров MPV без полной трассы темп оценивается по росту запаса готового звука."
+    },
+    {
+      "id": 2,
+      "title": "Просмотр",
+      "type": "stat",
+      "gridPos": {
+        "x": 4,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_rate{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:×",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#80B7FF"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      },
+      "description": "С какой скоростью в этом сеансе воспроизводился фильм. При 3× за 10 секунд просмотра расходуется 30 секунд фильма. Если скорость менялась, см. график ниже."
+    },
+    {
+      "id": 1,
+      "title": "Средний темп озвучки",
+      "type": "stat",
+      "gridPos": {
+        "x": 8,
+        "y": 2,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_pace{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:×",
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#55D4BE"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      },
+      "description": "Сколько секунд фильма с готовой озвучкой движок выдавал за одну секунду работы от первого до последнего блока. Раздельные отрезки учитываются по длительности."
+    },
+    {
+      "id": 4,
+      "title": "Пауз",
+      "type": "stat",
+      "gridPos": {
+        "x": 14,
+        "y": 2,
+        "w": 3,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_pause_count{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FFB664"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      },
+      "description": "Сколько раз просмотр прервался в ожидании видео или озвучки. Старт и ручные остановки исключены."
+    },
+    {
+      "id": 5,
+      "title": "Ждали",
+      "type": "stat",
+      "gridPos": {
+        "x": 17,
+        "y": 2,
+        "w": 3,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_pause_s{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:с",
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FFB664"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      },
+      "description": "Время, которое зритель ждал во время просмотра."
+    },
+    {
+      "id": 6,
+      "title": "Доля пауз",
+      "type": "stat",
+      "gridPos": {
+        "x": 20,
+        "y": 2,
+        "w": 4,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_pause_pct{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 36
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FF9073"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      },
+      "description": "Сумма пауз, делённая на длительность воспроизведения вместе с этими паузами. Период подготовки звука считается отдельно."
+    },
+    {
+      "id": 23,
+      "title": "",
+      "type": "text",
+      "transparent": true,
+      "options": {
+        "mode": "markdown",
+        "content": "**Доля времени подготовки с темпом ниже порога**　Считаем по отрезкам до 10 с при любой скорости просмотра. Доли пересекаются."
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 2
+      }
+    },
+    {
+      "id": 24,
+      "title": "Ниже 1×   ·   меньше 10 с озвучки за 10 с",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 8,
+        "h": 3
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_below_one_pct{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 32
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#BBA3FF"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      },
+      "description": "Доля времени подготовки, когда темп был строго ниже 1×. Сравнение выполняется при любой скорости просмотра. Например, 0,8× входит во все три доли. Короткий последний отрезок учитывается по фактической длине. Замедление подготовки не всегда приводит к паузе. Недостающее время может покрыть запас готового звука."
+    },
+    {
+      "id": 3,
+      "title": "Ниже 2×   ·   меньше 20 с озвучки за 10 с",
+      "type": "stat",
+      "gridPos": {
+        "x": 8,
+        "y": 8,
+        "w": 8,
+        "h": 3
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_below_two_pct{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 32
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#BBA3FF"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      },
+      "description": "Доля времени подготовки, когда темп был строго ниже 2×. Сравнение выполняется при любой скорости просмотра. Например, 0,8× входит во все три доли. Короткий последний отрезок учитывается по фактической длине. Замедление подготовки не всегда приводит к паузе. Недостающее время может покрыть запас готового звука."
+    },
+    {
+      "id": 26,
+      "title": "Ниже 3×   ·   меньше 30 с озвучки за 10 с",
+      "type": "stat",
+      "gridPos": {
+        "x": 16,
+        "y": 8,
+        "w": 8,
+        "h": 3
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_below_three_pct{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 32
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#BBA3FF"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      },
+      "description": "Доля времени подготовки, когда темп был строго ниже 3×. Сравнение выполняется при любой скорости просмотра. Например, 0,8× входит во все три доли. Короткий последний отрезок учитывается по фактической длине. Замедление подготовки не всегда приводит к паузе. Недостающее время может покрыть запас готового звука."
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{service_name=\"kadr-playback\"} | kadr_batch=\"$batch\" | archive=\"$archive\" | chart=\"tempo\"",
+          "queryType": "range",
+          "maxLines": 1000
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Line",
+            "format": "json",
+            "replace": true,
+            "keepTime": false
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "seq",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "clock",
+                "pace"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "clock": 0,
+              "pace": 1
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:×",
+          "min": 0,
+          "decimals": 2,
+          "custom": {
+            "fillOpacity": 86,
+            "lineWidth": 0,
+            "axisSoftMin": 0,
+            "axisPlacement": "auto",
+            "gradientMode": "none"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pace"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Темп подготовки"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#55D4BE"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "type": "barchart",
+      "options": {
+        "xField": "clock",
+        "orientation": "vertical",
+        "groupWidth": 0.8,
+        "barWidth": 0.92,
+        "barRadius": 0.12,
+        "showValue": "auto",
+        "stacking": "none",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 80,
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": false
+        }
+      },
+      "id": 7,
+      "title": "Темп подготовки звука  ·  время от начала выдачи",
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Каждый столбец показывает темп в одном отрезке. Если темп ниже скорости просмотра, плеер расходует запас. В длинных записях соседние отрезки объединены. Последний отрезок может быть короче."
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{service_name=\"kadr-playback\"} | kadr_batch=\"$batch\" | archive=\"$archive\" | chart=\"buffer\"",
+          "queryType": "range",
+          "maxLines": 1000
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Line",
+            "format": "json",
+            "replace": true,
+            "keepTime": false
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "seq",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "clock",
+                "audio",
+                "video"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "clock": 0,
+              "audio": 1,
+              "video": 2
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:с",
+          "min": 0,
+          "decimals": 2,
+          "custom": {
+            "fillOpacity": 86,
+            "lineWidth": 0,
+            "axisSoftMin": 0,
+            "axisPlacement": "auto",
+            "gradientMode": "none"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "audio"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Озвучка"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB664"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "video"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Кэш MPV"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#80B7FF"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "type": "barchart",
+      "options": {
+        "xField": "clock",
+        "orientation": "vertical",
+        "groupWidth": 0.9,
+        "barWidth": 0.92,
+        "barRadius": 0.12,
+        "showValue": "never",
+        "stacking": "none",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 80,
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "id": 8,
+      "title": "Запас перед плеером  ·  секунды фильма",
+      "gridPos": {
+        "x": 12,
+        "y": 11,
+        "w": 12,
+        "h": 8
+      },
+      "description": "Готовый звук и видео в кэше MPV с начала наблюдения. При 2× запаса в 12 секунд хватит на 6 секунд просмотра. На стенде PCM есть только замеры звука при выдаче блоков."
+    },
+    {
+      "id": 9,
+      "title": "Пауз из-за озвучки",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 4,
+        "h": 3
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_audio_count{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 26
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FFB664"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 10,
+      "title": "Пауз из-за данных",
+      "type": "stat",
+      "gridPos": {
+        "x": 4,
+        "y": 19,
+        "w": 4,
+        "h": 3
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_source_count{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 26
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#80B7FF"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 11,
+      "title": "Смешанных пауз",
+      "type": "stat",
+      "gridPos": {
+        "x": 8,
+        "y": 19,
+        "w": 4,
+        "h": 3
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_mixed_count{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 26
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#C0A0FF"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 12,
+      "title": "Причина неясна",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 19,
+        "w": 4,
+        "h": 3
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_unknown_count{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 26
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#B9C1D5"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 13,
+      "title": "Макс. пауза",
+      "type": "stat",
+      "gridPos": {
+        "x": 16,
+        "y": 19,
+        "w": 4,
+        "h": 3
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_longest_s{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 26
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 2,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#FF9073"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 14,
+      "title": "Кэш ≤ 12 с, %",
+      "type": "stat",
+      "gridPos": {
+        "x": 20,
+        "y": 19,
+        "w": 4,
+        "h": 3
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "last_over_time(kadr_archive_low_cache_pct{batch=\"$batch\",archive=\"$archive\"}[$__range])",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "graphMode": "none",
+        "colorMode": "value",
+        "textMode": "value",
+        "justifyMode": "center",
+        "text": {
+          "valueSize": 26
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#80B7FF"
+          },
+          "noValue": "—"
+        },
+        "overrides": []
+      }
+    },
+    {
+      "type": "table",
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{service_name=\"kadr-playback\"} | kadr_batch=\"$batch\" | archive=\"$archive\" | chart=\"pause\"",
+          "queryType": "range",
+          "maxLines": 1000
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Line",
+            "format": "json",
+            "replace": true,
+            "keepTime": false
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "n",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "n",
+                "video",
+                "pos",
+                "cause",
+                "duration"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "n": 0,
+              "video": 1,
+              "pos": 2,
+              "cause": 3,
+              "duration": 4
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left"
+          },
+          "decimals": 2
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "n"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "№"
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.width",
+                "value": 60
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "video"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "В фильме"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "pos"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Позиция, с"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "cause"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Причина"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "duration"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Пауза, с"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB664"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "id": 15,
+      "title": "Паузы  ·  позиция в фильме",
+      "gridPos": {
+        "x": 0,
+        "y": 22,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{service_name=\"kadr-playback\"} | kadr_batch=\"$batch\" | archive=\"$archive\" | chart=\"pausemap\"",
+          "queryType": "range",
+          "maxLines": 1000
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Line",
+            "format": "json",
+            "replace": true,
+            "keepTime": false
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "seq",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "clock",
+                "audio",
+                "source",
+                "mixed",
+                "unknown"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "clock": 0,
+              "audio": 1,
+              "source": 2,
+              "mixed": 3,
+              "unknown": 4
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "min": 0,
+          "decimals": 2,
+          "custom": {
+            "fillOpacity": 86,
+            "lineWidth": 0,
+            "axisSoftMin": 0,
+            "axisPlacement": "auto",
+            "gradientMode": "none"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "audio"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Озвучка"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#FFB664"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "source"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Данные"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#80B7FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "mixed"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Смешанная"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0A0FF"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "unknown"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Неясно"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#B9C1D5"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "type": "barchart",
+      "options": {
+        "xField": "clock",
+        "orientation": "vertical",
+        "groupWidth": 0.9,
+        "barWidth": 0.92,
+        "barRadius": 0.12,
+        "showValue": "never",
+        "stacking": "normal",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 80,
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "id": 16,
+      "title": "Секунды ожидания по позиции в фильме",
+      "gridPos": {
+        "x": 12,
+        "y": 22,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "text",
+      "transparent": true,
+      "options": {
+        "mode": "markdown",
+        "content": "**Паузы** учитываются после старта, без ручной остановки. Прочерк означает отсутствие замера или переменную скорость просмотра. Для старых выгрузок без порогов 1× и 3× повторите импорт."
+      },
+      "id": 19,
+      "title": "",
+      "gridPos": {
+        "x": 0,
+        "y": 30,
+        "w": 24,
+        "h": 3
+      }
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{service_name=\"kadr-playback\"} | kadr_batch=\"$batch\" | archive=\"$archive\" | chart=\"torrent\"",
+          "queryType": "range",
+          "maxLines": 1000
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Line",
+            "format": "json",
+            "replace": true,
+            "keepTime": false
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "seq",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "clock",
+                "mbps"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "clock": 0,
+              "mbps": 1
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "min": 0,
+          "decimals": 2,
+          "custom": {
+            "fillOpacity": 86,
+            "lineWidth": 0,
+            "axisSoftMin": 0,
+            "axisPlacement": "auto",
+            "gradientMode": "none"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "mbps"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Получено"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#80B7FF"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "type": "barchart",
+      "options": {
+        "xField": "clock",
+        "orientation": "vertical",
+        "groupWidth": 0.9,
+        "barWidth": 0.92,
+        "barRadius": 0.12,
+        "showValue": "never",
+        "stacking": "none",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 80,
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "id": 17,
+      "title": "TorrServer  ·  скорость загрузки раздачи, МБ/с",
+      "gridPos": {
+        "x": 0,
+        "y": 33,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "datasource": {
+        "type": "loki",
+        "uid": "loki"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{service_name=\"kadr-playback\"} | kadr_batch=\"$batch\" | archive=\"$archive\" | chart=\"buffer\"",
+          "queryType": "range",
+          "maxLines": 1000
+        }
+      ],
+      "transformations": [
+        {
+          "id": "extractFields",
+          "options": {
+            "source": "Line",
+            "format": "json",
+            "replace": true,
+            "keepTime": false
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "seq",
+                "desc": false
+              }
+            ]
+          }
+        },
+        {
+          "id": "filterFieldsByName",
+          "options": {
+            "include": {
+              "names": [
+                "clock",
+                "rate"
+              ]
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "indexByName": {
+              "clock": 0,
+              "rate": 1
+            }
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "suffix:×",
+          "min": 0,
+          "decimals": 2,
+          "custom": {
+            "fillOpacity": 86,
+            "lineWidth": 0,
+            "axisSoftMin": 0,
+            "axisPlacement": "auto",
+            "gradientMode": "none"
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "rate"
+            },
+            "properties": [
+              {
+                "id": "displayName",
+                "value": "Плеер"
+              },
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "#C0A0FF"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "type": "barchart",
+      "options": {
+        "xField": "clock",
+        "orientation": "vertical",
+        "groupWidth": 0.9,
+        "barWidth": 0.92,
+        "barRadius": 0.12,
+        "showValue": "never",
+        "stacking": "none",
+        "xTickLabelRotation": 0,
+        "xTickLabelSpacing": 80,
+        "tooltip": {
+          "mode": "multi"
+        },
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        }
+      },
+      "id": 18,
+      "title": "Скорость воспроизведения",
+      "gridPos": {
+        "x": 12,
+        "y": 33,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 20,
+      "title": "Средний темп подготовки звука по сеансам",
+      "type": "bargauge",
+      "gridPos": {
+        "x": 0,
+        "y": 41,
+        "w": 24,
+        "h": 7
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sort_desc(last_over_time(kadr_archive_pace{batch=\"$batch\"}[$__range]))",
+          "legendFormat": "{{archive}}",
+          "instant": true,
+          "range": false
+        }
+      ],
+      "options": {
+        "orientation": "vertical",
+        "displayMode": "gradient",
+        "showUnfilled": false,
+        "valueMode": "color",
+        "namePlacement": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 13,
+          "valueSize": 14
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "#BA9AF8"
+          },
+          "unit": "suffix:×",
+          "min": 0,
+          "decimals": 2
+        },
+        "overrides": []
+      }
+    }
+  ],
+  "description": "Выбранный завершённый сеанс. Время в правом верхнем углу относится к загрузке архива."
+}

@@ -1,0 +1,78 @@
+name: Windows installer
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    name: Build, install and uninstall (Windows x64)
+    runs-on: windows-2022
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      PYTHONUTF8: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.11'
+          architecture: x64
+
+      - name: Build KadrSetup from source
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $setup = Join-Path $env:RUNNER_TEMP 'innosetup.exe'
+          $compiler = Join-Path $env:RUNNER_TEMP 'inno'
+          $url = 'https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe'
+          Invoke-WebRequest -Uri $url -OutFile $setup
+          if ((Get-FileHash -LiteralPath $setup).Hash -ne '8a5a6711c3766a6e5fb74f280ba0e3551e719ce94538d901fdbd1f8f9920b3f0') {
+            throw 'Inno Setup checksum mismatch'
+          }
+          $install = Start-Process -FilePath $setup -Wait -PassThru -WindowStyle Hidden -ArgumentList "/PORTABLE=1 /VERYSILENT /SUPPRESSMSGBOXES /SP- /NORESTART /CURRENTUSER /DIR=`"$compiler`""
+          if ($install.ExitCode) { throw "Inno Setup failed ($($install.ExitCode))" }
+          python -I -B -X utf8 infra/setup/build.py --compiler "$compiler\ISCC.exe" --out "$env:RUNNER_TEMP\release"
+
+      - name: Verify manifests, prerequisites and package selection
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:TEMP = $env:TMP = $env:RUNNER_TEMP
+          $env:KADR_ISCC = "$env:RUNNER_TEMP\inno\ISCC.exe"
+          python -B -m unittest discover -s infra/setup -v
+          $env:KADR_SETUP = "$env:RUNNER_TEMP\release\KadrSetup.exe"
+          Set-Location infra/setup
+          python -B -m unittest -v test_setup.Setup.test_invalid test_setup.Setup.test_reject_partial_choice test_setup.Setup.test_protect_existing test_setup.Setup.test_corrupt_archive test_setup.Setup.test_no_network_consent
+
+      - name: Install from the network, launch the lab and uninstall
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $env:TEMP = $env:TMP = $env:RUNNER_TEMP
+          $target = Join-Path $env:RUNNER_TEMP 'Кадр Lab'
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\KadrCourse015_is1'
+          $setup = Join-Path $env:RUNNER_TEMP 'release\KadrSetup.exe'
+          if ((Test-Path -LiteralPath $target) -or (Test-Path -LiteralPath $key)) { throw 'Expected a fresh runner' }
+          $install = Start-Process -FilePath $setup -Wait -PassThru -WindowStyle Hidden -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /SP- /NORESTART /COMPONENTS=lab,fleurs /DIR=`"$target`" /LOG=`"$env:RUNNER_TEMP\setup.log`""
+          if ($install.ExitCode) {
+            Get-Content -LiteralPath "$env:RUNNER_TEMP\setup.log" -Tail 40
+            throw "Setup failed ($($install.ExitCode))"
+          }
+          $registration = Get-ItemProperty -LiteralPath $key
+          if ($registration.InstallLocation.TrimEnd('\') -ne $target) { throw 'Unexpected app registration' }
+          $dataset = Join-Path $target 'datasets\fleurs-v1\manifest.json'
+          $hash = (Get-FileHash -LiteralPath $dataset).Hash
+          if ((Test-Path "$target\ai") -or (Test-Path "$target\models")) { throw 'Unexpected engine runtime' }
+          python -I -B -X utf8 infra/setup/verify.py $target
+          $uninstall = Start-Process -FilePath "$target\unins000.exe" -Wait -PassThru -WindowStyle Hidden -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART'
+          if ($uninstall.ExitCode) { throw "Uninstall failed ($($uninstall.ExitCode))" }
+          foreach ($path in @($key, "$target\launch.py", "$target\runtime\python.exe", "$target\bin\mpv.exe")) {
+            if (Test-Path -LiteralPath $path) { throw "Not removed: $path" }
+          }
+          if ((Get-FileHash -LiteralPath $dataset).Hash -ne $hash) { throw 'Dataset changed on uninstall' }

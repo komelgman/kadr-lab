@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.cache/
+.data/
+data/
+.checks/
+.backups/
+*.log
+.env
+.env.*
+!.env.example
+engine-runtime.json
+installation.json

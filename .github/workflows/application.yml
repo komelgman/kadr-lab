@@ -1,0 +1,64 @@
+name: Application
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  application:
+    name: Application (Windows x64)
+    runs-on: windows-2022
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: src
+    env:
+      PYTHONUTF8: '1'
+      PYTHONNOUSERSITE: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.11'
+          architecture: x64
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Prepare an isolated test environment
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $venv = Join-Path $env:RUNNER_TEMP 'app-tests'
+          python -I -m venv $venv
+          $python = Join-Path $venv 'Scripts/python.exe'
+          & $python -I -m pip --isolated install --disable-pip-version-check --only-binary=:all: --require-hashes -r ../.github/ci/windows-py314.txt -r requirements-test.txt
+          & $python -I -m pip check
+
+      - name: Compile Python and check JavaScript syntax
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -I -m compileall -q engine lab evals tests
+          foreach ($file in Get-ChildItem -Path engine,lab,evals,tests -Recurse -File -Include *.js,*.cjs) {
+            node --check $file.FullName
+          }
+
+      - name: Test engine, laboratory and evaluation tools
+        env:
+          # Keep temporary paths canonical on Windows, including paths resolved by the application.
+          TMP: ${{ runner.temp }}
+          TEMP: ${{ runner.temp }}
+        run: |
+          $python = Join-Path $env:RUNNER_TEMP 'app-tests/Scripts/python.exe'
+          & $python -B -X utf8 -m unittest discover -s tests -v
+
+      - name: Test playback and interface logic
+        run: |
+          node --test tests/experiment_profile.cjs tests/participants_details.cjs tests/processing_defaults.cjs tests/retired_profiles.cjs tests/waiting_details.cjs tests/watch-tracks.cjs

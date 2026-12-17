@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кадр · Лаборатория</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/studio.css">
+  <script src="/tracks.js" defer></script>
+  <script src="/app.js" defer></script>
+  <script src="/playback.js" defer></script>
+  <script src="/settings.js" defer></script>
+  <script src="/execution.js" defer></script>
+  <script src="/waiting.js" defer></script>
+  <script src="/participants.js" defer></script>
+  <script src="/processing.js" defer></script>
+  <script src="/continuous.js" defer></script>
+  <script src="/subtitles.js" defer></script>
+  <script src="/history.js" defer></script>
+  <script src="/history-audio.js" defer></script>
+  <script src="/history-filters.js" defer></script>
+  <script src="/experiments.js" defer></script>
+  <script src="/experiment-runtime.js" defer></script>
+  <script src="/evaluation.js" defer></script>
+  <script src="/studio.js" defer></script>
+  <script src="/bootstrap.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#watch" aria-label="Кадр, лаборатория"><span class="brand-mark">К</span><span>кадр<small>лаборатория</small></span></a>
+    <nav aria-label="Разделы">
+      <a href="#watch" data-page="watch" aria-current="page">Просмотр</a>
+      <a href="#history" data-page="history">История</a>
+      <a href="#experiments" data-page="experiments" data-evaluation-only hidden>Оценка</a>
+      <a href="#settings" data-page="settings">Настройки</a>
+    </nav>
+    <button id="shutdown" class="subtle">Завершить работу</button>
+  </header>
+  <main>
+    <div id="alert" role="alert" class="alert" hidden></div>
+    <section id="watch-page" aria-label="Просмотр">
+      <div class="lab-layout">
+        <aside class="studio-setup" aria-label="Источник и обработка">
+          <h2>Источник</h2>
+          <section class="source-panel" aria-label="Источник и проигрыватель">
+            <form id="source-form">
+              <div class="source-switch" role="group" aria-label="Тип источника">
+                <button type="button" id="local-tab" aria-pressed="true" data-source="local">Локальное видео</button>
+                <button type="button" id="torrent-tab" aria-pressed="false" data-source="torrent">Magnet-ссылка</button>
+              </div>
+              <div id="local-form">
+                <label for="local-path">Видеофайл</label>
+                <div class="source-line">
+                  <input id="local-path" name="path" placeholder="Выберите файл или вставьте полный путь" required spellcheck="false" autocomplete="off">
+                  <button type="button" id="select-file">Выбрать файл</button>
+                </div>
+              </div>
+              <div id="torrent-form" hidden>
+                <label for="magnet">Magnet-ссылка</label>
+                <div class="source-line">
+                  <input id="magnet" name="magnet" placeholder="magnet:?xt=urn:btih:…" required disabled spellcheck="false" autocomplete="off">
+                </div>
+                <div id="torrent-examples" aria-label="Примеры Blender Foundation">
+                  <span>Примеры</span>
+                  <button type="button" id="magnet-sintel" data-example="08ada5a7a6183aae1e09d831df6748d566095a10" aria-label="Подставить Sintel">Sintel</button>
+                  <button type="button" data-example="209c8226b299b308beaf2b9cd3fb49212dbd13ec">Tears of Steel</button>
+                  <button type="button" data-example="dd8255ecdc7ca55fb0bbf81323d87062db1f6d1c">Big Buck Bunny</button>
+                  <span>Blender Foundation · CC BY 3.0</span>
+                </div>
+                <label id="torrent-dub-option" hidden><input id="torrent-dub" type="checkbox" checked> Сразу включить перевод в MPV</label>
+                <p class="field-help"><a href="#settings" id="torrent-source-mode">Настройки TorrServer</a> · При открытии трекеры и пиры могут видеть IP сервера и идентификатор раздачи.</p>
+              </div>
+              <div class="output-line">
+                <label for="playback-target">Открыть в</label>
+                <select id="playback-target" aria-label="Проигрыватель"><option value="browser">Браузере</option><option value="mpv">MPV</option></select>
+                <button type="submit" class="primary start-button">Открыть</button>
+              </div>
+            </form>
+            <div id="torrent-progress" hidden>
+              <div><strong id="torrent-step"></strong><span id="torrent-measure"></span></div>
+              <progress id="torrent-bar" aria-label="Начальная буферизация видео"></progress>
+              <div><span id="torrent-stats"></span><button type="button" id="torrent-cancel">Отменить</button></div>
+            </div>
+            <div id="file-picker" hidden>
+              <label for="torrent-file">Видео в раздаче</label>
+              <div class="source-line"><select id="torrent-file"></select><button type="button" id="choose-file" class="primary">Запустить выбранное</button></div>
+            </div>
+          </section>
+          <h2>Перевод</h2>
+            <div class="recording-toolbar"><label class="checkbox"><input id="save-history-text" type="checkbox" checked> Сохранять тексты следующего запуска</label><label class="checkbox"><input id="save-history-inputs" type="checkbox" checked> Записывать входы и ответы моделей</label><label class="checkbox"><input id="save-history-audio" type="checkbox"> Сохранять звук шести этапов</label><span id="history-live-status" role="status">Метаданные сохраняются автоматически.</span><a href="#history">Открыть историю</a></div>
+            <div class="watch-toolbar"><button id="start-watch" class="primary" disabled>Смотреть с переводом</button><button id="watch-toggle" disabled>Пауза</button><label for="source-audio-stream">Исходная дорожка</label><select id="source-audio-stream" disabled><option>Откройте видео</option></select><span id="dub-buffer" role="status">Озвучка готовится постепенно во время просмотра.</span>
+              <button id="cancel-processing" disabled hidden>Остановить перевод</button>
+              <span id="processing-message" role="status"></span>
+            </div>
+        </aside>
+        <div class="working-area">
+          <section class="playback-panel" aria-label="Предпросмотр">
+            <div class="panel-top"><h1 id="media-name">Видео</h1><span id="stage" class="stage" data-stage="idle">Готово к запуску</span></div>
+            <div class="monitor">
+              <span id="mix-tag">Исходный микс</span>
+              <video id="video" playsinline preload="metadata" hidden aria-label="Исходное видео"></video>
+              <div id="video-placeholder"><span class="placeholder-mark" aria-hidden="true">▷</span><p id="placeholder-text">Откройте подготовленное видео</p></div>
+            </div>
+            <div class="studio-transport">
+              <button id="studio-play" class="primary" aria-label="Воспроизвести" disabled>▶</button>
+              <span class="studio-clock"><span id="position">00:00</span><span id="duration"> / —</span></span>
+              <select id="studio-speed" aria-label="Скорость" disabled><option value="0.75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
+              <label><input type="checkbox" id="studio-loop" disabled> Повтор</label>
+              <select id="studio-range" aria-label="Режим прослушивания" disabled><option value="all">Всё видео</option><option value="segment">Только фрагмент</option></select>
+              <button id="studio-mute" aria-label="Выключить звук" disabled>Звук</button>
+              <input id="studio-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Громкость" disabled>
+              <button id="studio-full" aria-label="На весь экран" disabled>⛶</button>
+              <button id="stop" disabled>Остановить</button>
+            </div>
+            <div class="timeline-track"><div id="dub-ready-range" hidden></div><div id="selection-range" hidden></div><input id="timeline" type="range" min="0" max="1" step="0.01" value="0" aria-label="Позиция воспроизведения" disabled></div>
+
+            <div class="studio-status"><span id="buffer">Буфер —</span>
+            <p id="playback-message" role="status">Выберите видео для просмотра.</p></div>
+            <p id="mpv-hint" class="field-help" hidden>Пауза, перемотка и скорость доступны в окне MPV.</p>
+          </section>
+          <section class="timeline-panel" aria-labelledby="timeline-heading">
+            <div class="timeline-toolbar"><h2 id="timeline-heading">Таймлайн</h2><span id="timeline-scope">Видео не открыто</span>
+            <button id="focus-render" hidden title="Показать обработанный отрезок"></button>
+            <div class="studio-filter">
+              <input type="search" id="track-search" placeholder="Текст реплики, перевод или ID" aria-label="Поиск реплики">
+              <button id="track-prev" aria-label="Предыдущая реплика">←</button>
+              <button id="track-next">Следующая →</button>
+            </div>
+            </div>
+            <p id="experiment-live-access" class="timeline-note" hidden></p>
+          <details id="subtitle-panel" class="subtitle-panel">
+            <summary><button id="subtitle-auto" type="button" title="Сбросить выбор к рекомендациям движка">Сбросить к рекомендациям</button>Подсказки · <span id="subtitle-count">нет</span></summary>
+            <p class="field-help">Подсказки применятся при следующем запуске просмотра с переводом. Выберите файл или подходящий релиз. Подготовка не запускает модели.</p>
+            <p id="subtitle-current" class="field-help" role="status"></p>
+            <div class="subtitle-options">
+              <label>Использовать<select id="subtitle-mode"><option value="none">Без подсказок</option><option value="original">Только оригинальные</option><option value="original_target">Оригинальные и русские</option><option value="all" selected>Все выбранные языки</option></select></label>
+              <label>Доступ к тексту<select id="subtitle-access"><option value="window">В пределах открытого окна</option><option value="full">Полные субтитры заранее</option></select></label>
+              <label>Смещение, с<input id="subtitle-offset" type="number" step="0.001" min="-86400" max="86400" value="0"></label>
+            </div>
+            <p class="field-help">Язык оригинала определяется по аудио. Положительное смещение сдвигает строки позже. Полный доступ к тексту не расширяет доступ к звуку.</p>
+            <label class="checkbox"><input id="subtitle-confirm" type="checkbox"> Я проверил, что выбранные субтитры относятся к этому видео и его версии монтажа</label>
+            <div class="subtitle-options">
+              <label>Оригинал для подбора языков<select id="subtitle-original"><option value="">Автоматически</option></select></label>
+              <label>Языки поиска, до четырёх<input id="subtitle-languages"></label>
+            </div>
+            <p class="field-help" id="subtitle-plan">Языки можно изменить вручную.</p>
+            <div id="subtitle-nearby" class="subtitle-list"></div>
+            <button type="button" id="subtitle-apply-nearby" hidden>Подготовить выбранные дорожки</button>
+            <div class="subtitle-acquisition">
+              <section><h3>Локальный файл</h3><label for="subtitle-path">SRT, VTT, ASS или SSA · UTF-8 / UTF-16</label><div class="source-line"><input id="subtitle-path" placeholder="Полный путь к субтитрам"><button id="subtitle-select-file" type="button">Выбрать файл</button></div><label for="subtitle-language">Язык файла</label><input id="subtitle-language" value="en" maxlength="6" placeholder="en, ru, fr…"><button id="subtitle-prepare-file" type="button">Подготовить файл</button></section>
+              <section><h3>Каталог</h3><label for="subtitle-catalog">Источник</label><select id="subtitle-catalog" disabled></select>
+                <p class="field-help" id="subtitle-permission" role="status">Внешний поиск выключен.</p>
+                <label><input id="subtitle-consent" type="checkbox" disabled> Разрешаю поиск в этом каталоге для текущего видео</label>
+                <label for="subtitle-title">Название произведения</label><input id="subtitle-title" placeholder="Оригинальное название"><div class="subtitle-numbers"><label>Год<input id="subtitle-year" type="number" min="1888" max="2200" placeholder="Необязательно"></label><label>Сезон<input id="subtitle-season" type="number" min="0" value="1"></label><label>Серия<input id="subtitle-episode" type="number" min="1" value="1"></label></div><button id="subtitle-search" type="button" disabled>Найти субтитры</button></section>
+            </div>
+            <p id="subtitle-status" class="field-help" role="status">Откройте локальное видео. Выбор сохраняется до смены источника.</p>
+            <div id="subtitle-results" class="subtitle-list"></div><div id="subtitle-selected" class="subtitle-list" aria-label="Подготовленные источники"></div>
+          </details>
+            <div class="listening-line"><label for="listening-mode">Звук видео</label><select id="listening-mode" disabled><option value="original">Исходный микс</option><option value="layers" id="layer-mode" disabled>Выбранные дорожки</option><option id="mix-mode-option" value="mix" disabled>Русская озвучка + фон</option></select><label id="mix-volume-label" hidden>Громкость RU<input id="mix-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Громкость русской озвучки"></label><span id="listening-status">Нажмите «Смотреть с переводом» для озвучки.</span></div>
+              <audio id="mix-audio" preload="metadata" hidden aria-label="Готовая озвучка сцены"></audio>
+
+            <input id="timeline-window" type="range" min="0" max="1" value="0" step="1" hidden
+              aria-label="Прокрутка таймлайна" aria-controls="live-lanes" title="Переместить видимую область без перемотки видео">
+            <div class="lane-viewport" id="live-lanes"><div class="track-board">
+              <div class="track ruler"><div class="track-label">Время</div><div id="timeline-ruler" class="ruler-lane"></div></div>
+              <div class="track audio-track"><div class="track-label"><button id="original-solo" aria-pressed="true">Исходный микс</button></div><div id="source-wave" class="lane"></div></div>
+              <div id="audio-tracks"></div>
+              <div id="cast-bar" hidden><strong>Озвучка RU</strong><button id="cast-all">Все</button><button id="cast-none">Никто</button><span id="cast-count"></span></div>
+              <div id="cast-tracks"></div>
+              <div id="cue-tracks"></div>
+              <div class="track" id="source-text"><div class="track-label">Исходная речь<small id="asr-count">нет данных</small></div><div id="asr-lane" class="lane"><p class="lane-empty">Здесь появятся распознанные реплики с настоящими временными границами.</p></div></div>
+              <div id="translation-track" class="track" hidden><div class="track-label">Перевод RU<small>после проверки</small></div><div id="translation-lane" class="lane"></div></div>
+              <div id="synthesis-track" class="track" hidden><div class="track-label">Синтез RU<small>длительность звука</small></div><div id="synthesis-lane" class="lane"></div></div>
+              <div id="bound-r" class="processing-cursor ready-mark" hidden></div>
+              <div id="bound-a" class="processing-cursor access-mark" hidden></div>
+              <div id="processing-cursor" class="processing-cursor" hidden></div></div>
+            </div>
+            <div id="watch-marks" hidden><span id="mark-p"></span><span id="mark-r"></span><span id="mark-a"></span></div>
+            <p id="processing-hint" class="timeline-note">Колесо мыши меняет масштаб шкалы относительно указателя.</p>
+          </section>
+          <details class="session-log"><summary>Исполнение и события</summary>
+          <section id="live-execution" class="execution-panel" aria-label="Исполнение текущего сеанса"></section>
+          <details class="activity"><summary>События запуска</summary><ol id="events"><li>События появятся после открытия видео.</li></ol></details>
+          </details>
+        </div>
+        <aside class="inspector" aria-labelledby="segment-heading">
+          <p class="eyebrow">ВЫБРАННЫЙ ОТРЕЗОК</p>
+          <h2 id="segment-heading">Отрезок видео</h2>
+          <p id="segment-summary" class="segment-summary">Выберите видео и задайте границы на шкале.</p>
+          <section class="local-preview" aria-label="Прослушивание выбранного интервала">
+            <div class="fragment-heading">Фрагмент <output id="fragment-position">00:00.000</output></div>
+            <div class="fragment-tools"><div class="mark-buttons"><button id="mark-start" disabled aria-label="Начало здесь" title="Начало здесь">Начало</button><button id="mark-end" disabled aria-label="Конец здесь" title="Конец здесь">Конец</button></div>
+              <button id="fragment-out" aria-label="Уменьшить масштаб фрагмента">−</button>
+              <button id="fragment-fit">Весь фрагмент</button>
+              <button id="fragment-in" aria-label="Увеличить масштаб фрагмента">+</button>
+            </div>
+            <div class="fragment-row">
+              <div id="fragment-wave"><canvas></canvas><i id="fragment-start">Н</i><i id="fragment-end">К</i><i id="fragment-head"></i></div>
+              <button id="play-segment" class="primary" disabled aria-label="Воспроизвести отрезок" title="Воспроизвести отрезок">▶</button>
+            </div>
+            <div class="fragment-scale"><span id="fragment-left"></span><span id="fragment-span"></span><span id="fragment-right"></span></div>
+            <p id="fragment-note" role="status">Нажмите на волну, чтобы слушать с выбранной точки.</p>
+          </section>
+          <div class="segment-fields">
+            <div><label for="segment-start">Начало, с</label><input id="segment-start" type="number" min="0" step="0.001" value="0" disabled></div>
+            <div><label for="segment-end">Конец, с</label><input id="segment-end" type="number" min="0" step="0.001" value="0" disabled></div>
+          </div>
+          <p id="segment-error" class="segment-error" role="status"></p>
+
+          <div class="processing-state"><h3>Распознанная реплика</h3><p id="utterance-id" class="item-id">Реплика не выбрана</p><p id="asr-text">Запустите просмотр с переводом, чтобы увидеть реплики.</p><div id="translation-card" hidden><h3>Исходный текст после сверки</h3><p id="verified-text"></p><h3>Перевод RU</h3><p id="ru-text"></p><p id="translation-check" class="hint"></p></div><section id="live-detail" hidden>
+              <div class="compare-clips"><button id="clip-before" type="button">▶ До укладки</button><button id="clip-after" type="button">▶ После укладки</button></div>
+              <details><summary>Участники, контекст и решения</summary><div id="live-participants" hidden></div></details>
+              <details><summary>Распознавание, голос и укладка</summary><dl id="live-acoustics"></dl></details>
+              <button id="live-history" type="button">Вызовы и события реплики →</button>
+            </section>
+            <div id="synthesis-card" hidden><h3>Русский синтез</h3><p id="synthesis-info" class="hint"></p><audio id="utterance-audio" hidden controls preload="metadata" aria-label="Синтез выбранной реплики"></audio></div></div>
+        </aside>
+      </div>
+    </section>
+    <section id="history-page" aria-labelledby="history-heading" hidden>
+      <header class="history-header"><div><p class="eyebrow">АРХИВ ЛАБОРАТОРИИ</p><h1 id="history-heading">История сеансов</h1><p>Разбор сохранённых запусков без открытия видео и повторной обработки.</p></div>
+        <button id="history-refresh">Обновить список</button>
+      </header>
+      <section class="monitoring" aria-labelledby="monitoring-title">
+        <div>
+          <strong id="monitoring-title">Архивный мониторинг</strong>
+          <p id="monitoring-status" role="status" aria-live="polite">При первом запуске Docker скачает образ LGTM. История выгружается отдельно.</p>
+        </div>
+        <div class="telemetry-actions">
+          <a id="monitoring-link" href="http://127.0.0.1:13000/d/kadr-replay" target="_blank" rel="noopener noreferrer" hidden>Открыть Grafana ↗</a>
+          <button id="monitoring-start">Запустить мониторинг</button>
+          <button id="telemetry-open">Выгрузить в Grafana</button>
+        </div>
+      </section>
+      <dialog id="telemetry" aria-labelledby="telemetry-title">
+        <p class="eyebrow">ЛОКАЛЬНЫЙ МОНИТОРИНГ</p>
+        <h2 id="telemetry-title">Выгрузка телеметрии</h2>
+        <p>В локальный контейнер на 127.0.0.1:14318 попадут трассы, показатели пауз, скорости и буферов без текстов реплик, входов моделей и звука.</p>
+        <fieldset id="telemetry-fields">
+          <legend>Какие сеансы включить</legend>
+          <select id="telemetry-mode" aria-label="Выбор сеансов">
+            <option value="one">Выбранный сеанс целиком</option>
+            <option value="dates">Все за период</option>
+          </select>
+          <p id="telemetry-session"></p>
+          <div id="telemetry-period">
+            <label>С начала дня<input id="telemetry-from" type="date"></label>
+            <label>По конец дня<input id="telemetry-to" type="date"></label>
+          </div>
+        </fieldset>
+        <p id="telemetry-info" role="status" aria-live="polite"></p>
+        <div class="telemetry-actions">
+          <button id="telemetry-close">Закрыть</button>
+          <button class="primary" id="telemetry-submit">Проверить выборку</button>
+          <a id="telemetry-result" target="_blank" rel="noopener noreferrer" hidden>Производительность ↗</a>
+          <a id="telemetry-playback" target="_blank" rel="noopener noreferrer" hidden>Паузы и запас ↗</a>
+        </div>
+      </dialog>
+      <p id="history-message" class="field-help" role="status"></p>
+      <div class="history-layout">
+        <aside class="history-sidebar" aria-label="Сохранённые сеансы"><label for="history-state-filter">Состояние обработки</label><select id="history-state-filter"><option value="">Все сеансы</option value="ready">Готово</option><option value="failed">С ошибкой</option><option value="__interrupted">Прерванные</option><option value="cancelled">Остановленные</option><option value="processing">В обработке</option><option value="active">Активный просмотр</option></select>
+          <div class="history-actions">
+            <button type="button" id="history-delete" disabled>Удалить выбранный</button>
+            <button type="button" id="history-clear">Очистить историю</button>
+          </div>
+          <div id="history-confirm" role="group" aria-labelledby="history-question" hidden>
+            <p id="history-question"></p>
+            <p>Из истории удалятся тексты, трассы и архивный звук. Отменить действие нельзя. Исходное видео, активные и защищённые от удаления сеансы сохранятся.</p>
+            <div class="history-actions">
+              <button type="button" id="history-cancel">Отмена</button>
+              <button type="button" id="history-accept">Удалить</button>
+            </div>
+          </div>
+          <div id="history-list"></div><button id="history-more" hidden>Загрузить ещё</button></aside>
+        <p id="history-empty" class="history-empty">Выберите сохранённый сеанс слева.<br>Здесь появятся его поколения, реплики и версии.</p>
+        <div id="history-detail" class="history-detail" hidden>
+          <section class="history-analysis" aria-label="Таймлайн истории">
+            <div class="history-summary"><h2 id="history-title"></h2><p id="history-card-state"></p><p id="history-started"></p><p id="history-session-id" class="item-id"></p></div>
+            <div class="history-generation-line"><label for="history-generation">Поколение обработки</label><select id="history-generation"></select></div>
+            <p id="history-policy" class="history-policy"></p>
+            <fieldset class="history-filters"><legend>Отбор по исходной речи</legend><label>Грамматическая метка говорящего<select id="history-filter-grammar"><option value="">Все значения</option><option value="female">Женская</option><option value="male">Мужская</option><option value="unknown">Не определена</option><option value="not_applicable">Не применима</option></select></label><label>Акустический класс исходного голоса<select id="history-filter-acoustic"><option value="">Все значения</option><option value="female">Женский</option><option value="male">Мужской</option><option value="unknown">Не определён</option></select></label><label>Исходный говорящий<select id="history-filter-speaker"><option value="">Все говорящие</option><option value="unknown">Не определён</option></select></label><label>Перекрытие исходных голосов<select id="history-filter-overlap"><option value="">Все участки</option><option value="yes">Обнаружено</option><option value="no">Не обнаружено</option><option value="unknown">Не определено</option></select></label><button id="history-filter-reset" type="button">Сбросить отбор</button><span id="history-filter-count"></span><p>Отбор заглушает исключённые речевые интервалы, сохраняя исходную шкалу. В перекрытиях на оригинале и миксе могут оставаться другие голоса.</p></fieldset>
+            <div class="history-track-header"><h3>Реплики на таймлайне</h3><span id="history-range"></span></div>
+            <div id="history-utterances" class="lane-viewport"></div><div id="history-replicas"></div>
+            <section class="history-audio-panel" aria-label="Сравнение звука"><div class="history-track-header"><h3>Сравнение звука</h3><span id="history-audio-position">0.00 с</span></div><label class="history-audio-scope-label">Сравниваем<select id="history-audio-scope"><option value="replica">Выбранную версию реплики</option><option value="interval">Интервал · последние версии поколения</option></select></label><div class="history-audio-controls"><button id="history-audio-play" disabled>Слушать интервал</button><label>От, с<input id="history-audio-from" type="number" min="0" step="0.01" value="0"></label><label>До, с<input id="history-audio-to" type="number" min="0" step="0.01" value="0"></label></div><input id="history-audio-seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Общая позиция сравнения" disabled><div id="history-audio-tracks"></div><p id="history-audio-status" role="status">Выберите сеанс.</p></section>
+            <section id="history-execution" class="execution-panel" aria-label="Исполнение сохранённого сеанса"></section>
+            <section class="history-trace-panel" aria-label="Ход обработки"><div class="history-track-header"><h3>Ход обработки</h3><button id="history-trace-session">Весь сеанс</button></div><div class="history-trace-actions"><button id="history-trace-replica" disabled>Все версии реплики</button><button id="history-trace-interval">Заданный интервал</button></div><p id="history-trace-scope"></p><p id="history-trace-status" role="status">Выберите сеанс.</p><div id="history-trace"></div><button id="history-trace-more" hidden>Ещё события</button><pre id="history-operation-details" hidden></pre></section>
+            <details class="history-conditions"><summary>Зафиксированные условия запуска</summary><pre id="history-config"></pre></details>
+          </section>
+          <aside class="inspector history-inspector" aria-label="Сохранённая реплика"><p class="eyebrow">ВЕРСИЯ РЕПЛИКИ · ТОЛЬКО ЧТЕНИЕ</p><h2>Разбор реплики</h2><p id="history-replica-id" class="item-id">Реплика не выбрана</p><label for="history-versions">Сохранённая версия</label><select id="history-versions" disabled></select><p id="history-replica-meta" class="field-help"></p><p id="history-source-metadata" class="field-help"></p><div id="history-participants" hidden></div><h3>Распознано ASR</h3><p id="history-asr-text">Выберите реплику на таймлайне.</p>
+            <h3>После сверки источника</h3><p id="history-verified-text"></p>
+            <h3>Первый перевод</h3><p id="history-draft-text"></p>
+            <h3>Перевод RU</h3><p id="history-translation-text"></p>
+            <p id="history-decision" class="field-help"></p>
+            <details class="history-replica-diagnostics"><summary>ASR, голос и укладка</summary><dl id="history-replica-diagnostics"></dl></details></aside>
+        </div>
+      </div>
+    </section>
+    <section id="experiments-page" aria-labelledby="experiments-heading" hidden>
+      <header class="history-header"><div><p class="eyebrow">GOLDEN DATASET</p><h1 id="experiments-heading">Оценка перевода</h1><p>Выберите сцену, запустите перевод и сравните результат с эталоном.</p></div><button id="experiment-refresh" type="button">Обновить список</button></header>
+      <p class="experiment-scope">Движок получает только видео и разрешённые подсказки. Эталон доступен только оценщику.</p>
+      <div class="experiment-layout">
+        <form id="experiment-form" aria-label="Параметры сцены">
+          <fieldset id="experiment-fields">
+            <legend>Новая сцена</legend>
+            <label for="experiment-path">Локальное видео</label>
+            <div class="source-line"><input id="experiment-path" required spellcheck="false" autocomplete="off" placeholder="Полный путь к видео сцены"><button id="experiment-select-file" type="button">Выбрать файл</button></div>
+            <div class="experiment-numbers">
+              <label>Начало, с<input id="experiment-from" type="number" min="0" step="0.001" value="0" required></label>
+              <label>Конец, с<input id="experiment-to" type="number" min="0" step="0.001" value="10" required></label>
+            </div>
+            <p class="field-help">Одна сцена — до 60 секунд. Таймкоды относятся к выбранному файлу.</p>
+            <label for="experiment-track">Индекс исходной аудиодорожки</label><input id="experiment-track" type="number" min="0" step="1" placeholder="Определить при запуске">
+            <p class="field-help">Каждая сцена обрабатывается с чистой памятью. Доступ к звуку задаётся в <a href="#settings">настройках</a>.</p>
+            <label class="checkbox"><input id="experiment-use-subtitles" type="checkbox"> Использовать подготовленные подсказки из раздела «Просмотр»</label><p class="field-help">Видео должно совпадать с тем, для которого подготовлены субтитры. Режим языков и доступ к тексту сохранятся в условиях оценки.</p>
+            <div class="experiment-recording"><label class="checkbox"><input id="experiment-save-text" type="checkbox"> Сохранять тексты</label><label class="checkbox"><input id="experiment-save-inputs" type="checkbox"> Сохранять входы и ответы моделей</label><label class="checkbox"><input id="experiment-save-audio" type="checkbox"> Сохранять звук шести этапов</label></div>
+            <button id="experiment-create" class="primary" type="submit">Сохранить условия</button>
+          </fieldset>
+          <p id="experiment-status" role="status" aria-live="polite">Выберите исходник. Сохранение не меняет текущий просмотр.</p>
+        </form>
+        <aside class="experiment-list-panel" aria-labelledby="experiment-list-heading"><h2 id="experiment-list-heading">Сохранённые сцены</h2><p id="experiment-list-status" role="status"></p><div id="experiment-list"></div><button id="experiment-more" type="button" hidden>Показать ещё</button></aside>
+        <section id="experiment-details" aria-labelledby="experiment-detail-heading"><h2 id="experiment-detail-heading">Снимок условий</h2><p id="experiment-detail-status" role="status">Выберите сохранённую сцену.</p><div id="experiment-snapshot" hidden><p id="experiment-badge" class="experiment-badge">Подготовлен · обработка не запускалась</p><dl id="experiment-summary"></dl><div class="experiment-run-controls"><button id="experiment-start" class="primary" type="button">Запустить перевод</button><button id="experiment-open-watch" type="button" hidden>Открыть просмотр</button><p id="experiment-access" role="status"></p></div><details><summary>Полный снимок условий</summary><pre id="experiment-json"></pre></details></div></section>
+      </div>
+    </section>
+    <section id="evaluation-panel" aria-labelledby="evaluation-heading" hidden>
+      <header class="history-header"><div><p class="eyebrow">НЕЗАВИСИМАЯ ОЦЕНКА</p><h2 id="evaluation-heading">Результаты оценки</h2><p>Шесть показателей с собственными выборками. Отсутствие данных не означает отсутствие ошибок.</p></div><button id="evaluation-refresh" type="button">Обновить отчёты</button></header>
+      <div class="evaluation-setup"><label>Каталог Golden Dataset<input id="evaluation-root" placeholder="Каталог с manifest.json" spellcheck="false"></label><button id="evaluation-select" type="button">Выбрать manifest.json</button><button id="evaluation-load-scenes" type="button">Проверить набор</button><label>Сцена<select id="evaluation-clip" disabled><option value="">Сначала проверьте набор</option></select></label><button id="evaluation-use-scene" type="button" disabled>Взять видео сцены</button><button id="evaluation-run" type="button" disabled>Рассчитать показатели</button></div>
+      <p id="evaluation-status" role="status">Выберите обработанную сцену и эталон либо откройте сохранённый отчёт.</p>
+      <div class="evaluation-layout"><aside><h3>Сохранённые отчёты</h3><div id="evaluation-reports"></div><label>До<select id="evaluation-before"></select></label><label>После<select id="evaluation-after"></select></label><button id="evaluation-compare" type="button">Сравнить отчёты</button><pre id="evaluation-comparison" hidden></pre></aside><section id="evaluation-result" hidden><div class="history-track-header"><h3>Измерения</h3><span id="evaluation-report-id"></span></div><p id="evaluation-provenance"></p><div class="evaluation-table"><table id="evaluation-metrics"><thead><tr><th>Показатель</th><th>Значение</th><th>Подсчёт</th><th>Покрытие</th></tr></thead><tbody></tbody></table></div><h3>Затраты и время</h3><pre id="evaluation-execution"></pre><p class="field-help">Моменты решений по позиции просмотра приведены в протоколе. Общий балл не рассчитывается.</p><p class="field-help">Для участников: верные / выданные ответы; покрытие — выданные / оценимые. Для ASR: ошибочные / оценимые интервалы.</p><div class="evaluation-case-layout"><div><label>Случаи<select id="evaluation-filter"><option value="all">Все поля</option><option value="speaker">Говорящий</option><option value="speaker_gender">Род говорящего</option><option value="addressee">Адресат</option><option value="addressee_gender">Род адресата</option><option value="asr_miss">Пропуски ASR</option><option value="asr_hallucination">Галлюцинации ASR</option></select></label><div id="evaluation-cases"></div></div><section><h3>Разбор случая</h3><pre id="evaluation-case-details">Выберите интервал.</pre><button id="evaluation-open-history" type="button" disabled>Открыть историю обработки</button></section></div><details><summary>Протокол, исключения и ограничения</summary><ul id="evaluation-limitations"></ul><pre id="evaluation-protocol"></pre></details></section></div>
+    </section>
+    <section id="settings-page" aria-labelledby="settings-title" hidden>
+      <header class="page-header"><h1 id="settings-title">Настройки</h1><p>Подключение к TorrServer и внешний проигрыватель.</p></header>
+      <form id="settings-form" class="settings-panel">
+        <fieldset data-evaluation-only hidden><legend>Оценка на эталоне</legend>
+          <label for="settings-lookahead">На сколько секунд вперёд открывать звук движку</label>
+          <input id="settings-lookahead" name="lookahead_s" type="number" min="0" max="86400" step="any" required aria-describedby="lookahead-help">
+          <p id="lookahead-help" class="field-help">При значении 10 с на отметке 01:00 движок получит звук максимум до 01:10. Настройка действует только для заново сохранённых сцен. Прежние условия и обычный просмотр не меняются.</p>
+        </fieldset>
+        <fieldset><legend>TorrServer</legend>
+          <label for="torrent-mode">Источник видео по magnet-ссылкам</label>
+          <select name="torrserver_mode" id="torrent-mode">
+            <option value="safe">Безопасный режим · рекомендуется</option>
+            <option value="standard">Стандартный режим · настройки разработчика</option>
+            <option value="external">Свой сервер по адресу</option>
+          </select>
+          <div class="torrent-policy">
+            <p id="torrent-mode-help"></p>
+            <p>При запуске сервер может загрузить список трекеров. Трекеры и пиры могут видеть внешний IP сервера и идентификатор раздачи. Пароль управления может не защищать прямую ссылку на видео.</p>
+            <label class="checkbox" id="torrent-consent-row" hidden><input type="checkbox" id="torrent-consent">Я понимаю риски и разрешаю запуск стандартного TorrServer из лаборатории.</label>
+            <button type="button" id="torrent-revoke" hidden>Отозвать согласие и остановить стандартный сервер</button>
+          </div>
+          <fieldset id="torrent-external">
+          <label for="server-url">Адрес сервера</label>
+          <input id="server-url" name="torrserver_url" type="url" placeholder="http://127.0.0.1:8090" spellcheck="false" autocomplete="url">
+          <p class="field-help">Для локального видео подключение не требуется.</p>
+          <div class="credentials">
+            <div><label for="username">Логин, если нужен</label><input id="username" name="username" autocomplete="username"></div>
+            <div><label for="password">Пароль, если нужен</label><input id="password" name="password" type="password" autocomplete="new-password"><p id="password-hint" class="field-help"></p></div>
+          </div>
+          <label id="clear-password-row" class="checkbox" hidden><input id="clear-password" type="checkbox"> Удалить сохранённый пароль</label>
+          </fieldset>
+        </fieldset>
+        <fieldset><legend>MPV</legend>
+          <label for="mpv-path">Путь к mpv.exe</label>
+          <input id="mpv-path" name="mpv_path" required spellcheck="false" autocomplete="off">
+          <p class="field-help">После установки выбран проигрыватель из комплекта.</p>
+        </fieldset>
+        <div class="settings-actions"><button type="submit" class="primary">Сохранить настройки</button><button id="check-settings" type="button">Проверить подключение</button></div>
+        <p id="settings-message" role="status"></p>
+      </form>
+      <p class="field-help">Смена режима останавливает текущий просмотр раздачи и только тот сервер, который запустила лаборатория. Настройки MPV применяются при следующем открытии.</p>
+    </section>
+  </main>
+</body>
+</html>

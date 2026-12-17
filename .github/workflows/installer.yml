@@ -60,7 +60,10 @@ jobs:
           $setup = Join-Path $env:RUNNER_TEMP 'release\KadrSetup.exe'
           if ((Test-Path -LiteralPath $target) -or (Test-Path -LiteralPath $key)) { throw 'Expected a fresh runner' }
           $install = Start-Process -FilePath $setup -Wait -PassThru -WindowStyle Hidden -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /SP- /NORESTART /COMPONENTS=lab,fleurs /DIR=`"$target`" /LOG=`"$env:RUNNER_TEMP\setup.log`""
-          if ($install.ExitCode) {
+          if ($install.ExitCode -or !(Test-Path -LiteralPath "$target\engine-runtime.json" -PathType Leaf)) {
+            if (Test-Path -LiteralPath "$target\setup-check.log") {
+              Get-Content -LiteralPath "$target\setup-check.log" -Tail 30
+            }
             Get-Content -LiteralPath "$env:RUNNER_TEMP\setup.log" -Tail 40
             throw "Setup failed ($($install.ExitCode))"
           }
